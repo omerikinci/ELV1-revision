@@ -1,0 +1,1740 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Electron" version="32.7.4">
+  <diagram id="view0" name="Eşleşme yüzü">
+    <mxGraphModel grid="1" gridSize="10" guides="1" connect="1" arrows="1" page="1" pageScale="1" pageWidth="1120" pageHeight="990">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="caption-1" value="ELV1 Revision · Konnektörler" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=27;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="56" y="29" width="1008" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-2" value="Eşleşme yüzü  /  Parçaya doğrudan eşleşme yüzünden bakılır. Sol ve sağ çizimler karşılıklı bakışlardır." vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#434343;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="72" width="1008" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-3" value="" vertex="1" parent="1" style="rounded=0;strokeColor=#161616;fillColor=#161616;" connectable="0">
+          <mxGeometry x="56" y="106" width="1008" height="1" as="geometry" />
+        </mxCell>
+        <object id="i0-part" label="" manufacturer="DEGSON" partNumber="2EDGK-5.08-02P-13-00AH" view="Eşleşme yüzü" description="Kablo tipi vidalı fiş" pitch="2 • 5,08 mm" datasheet="https://asset.conrad.com/media10/add/160267/c1/-/en/001620325DS01/karta-katalogowa-1620325-degson-obudowa-zlacza-pin-meskiego-na-kabel-2edgk-ilosc-pinow-9-wymiary-siatki-5-mm-2edgk-50-09p-14-00ah-100-100-szt.pdf" note="A/B, eşleşen konum kodları." tooltip="2EDGK-5.08-02P-13-00AH — Eşleşme yüzü">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="192" y="123" width="232" height="132" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i0-detail-1" value="" vertex="1" parent="i0-part" style="shape=stencil(bdFbDoMgEAXQrZDZgPjCmgB7oYqFlIoBqu3uq9gPSfgjJ8MFLtQrsUi0MegJIMWA1ICEX+QQGKzCaXE3EpAPzj7lpsewj+hZSacDcDpZJx/OvueR00UExenLrhJ9GGBAXwblHlZwavQcsYnYJXaM7FglWLURcYJ1l5lsSCazxTnsM9u7MnPQLXelvspk9iT3zL+SVPEVB2O9PBbFWdukjTk7jnjttYg/xH8=);strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="68" y="31" width="96" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="i0-detail-2" value="" vertex="1" parent="i0-part" style="shape=stencil(TY5RCgIxDESvEnKB6o8gpLlLdKMNrm1J667eXu2C+DMfj+HNUEtSFdaIxwNCirhHkFb13CMu4ianWRFa93LT1ab+aVhO6taR6VJcr14eeWKq0hPTvSwKz4g7hNfIwDRbHuw78INh62/iAf5lYbziNw==);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="68" y="78" width="96" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i0-detail-3" value="" vertex="1" parent="i0-part" style="shape=stencil(dc/BDoMgDAbgV2n6ArjbTArvwrSORgYEmLq338SLO3hpmi9N/r9UnE0Mq8bbHcFp7BFsSTxUjYvNYh+eEUrNceZVxvq7kOA4S0VDU8z8zPEdRkPJVmfoFReGTWOH8GlTGfISmu0BV9j/YXeywcfC+6KOhEm8P+o0PFdQ7RfzBQ==);strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="76" y="81" width="18" height="9" as="geometry" />
+        </mxCell>
+        <mxCell id="i0-detail-4" value="" vertex="1" parent="i0-part" style="ellipse;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="79.0" y="48.0" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="i0-detail-5" value="" vertex="1" parent="i0-part" style="ellipse;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="84.0" y="53.0" width="18" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="i0-detail-6" value="" vertex="1" parent="i0-part" style="ellipse;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="125.0" y="48.0" width="28" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="i0-detail-7" value="" vertex="1" parent="i0-part" style="ellipse;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="130.0" y="53.0" width="18" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="i0-detail-8" value="A" vertex="1" parent="i0-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="83" y="101" width="20" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i0-detail-9" value="B" vertex="1" parent="i0-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="129" y="101" width="20" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-4" value="DEGSON  2EDGK-5.08-02P-13-00AH" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="56" y="291" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-5" value="Kablo tipi vidalı fiş  ·  2 • 5,08 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="312" width="504" height="16" as="geometry" />
+        </mxCell>
+        <object id="i1-part" label="" manufacturer="DEGSON" partNumber="2EDGVC-5.08-02P-13-00AH" view="Eşleşme yüzü" description="Dikey PCB, erkek kontak" pitch="2 • 5,08 mm" datasheet="https://degson-zlacza.pl/PDF/2edgvc-5.08.pdf" note="A/B, eşleşen konum kodları." tooltip="2EDGVC-5.08-02P-13-00AH — Eşleşme yüzü">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="714" y="123" width="232" height="132" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i1-detail-1" value="" vertex="1" parent="i1-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="60" y="23" width="112" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="i1-detail-2" value="" vertex="1" parent="i1-part" style="shape=stencil(dZFhDoMgDIWvQnoBdeqcCXAXpnWQMTGAut1+Cn80Y39I+fLy2r5SJ8WEZGVQ5DkQyeBaABFuws4zWIRV4q4RiPPWPHFVvd8kapRolQdOB2PxYc089pxOwktOX2ZB8mawmX3Cm3Gq1RhYaPGX1tUJt2WK3upI2xNtonYf/UD376+2TvpWTYqWbcrh0qS6FenJUranfTttHO5FFgMclNYx7QCPCWfhWPwL);strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="66" y="34" width="100" height="61" as="geometry" />
+        </mxCell>
+        <mxCell id="i1-detail-3" value="" vertex="1" parent="i1-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="85" y="23" width="16" height="11" as="geometry" />
+        </mxCell>
+        <mxCell id="i1-detail-4" value="" vertex="1" parent="i1-part" style="ellipse;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="81.0" y="50.0" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="i1-detail-5" value="" vertex="1" parent="i1-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="89.0" y="58.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i1-detail-6" value="" vertex="1" parent="i1-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="131" y="23" width="16" height="11" as="geometry" />
+        </mxCell>
+        <mxCell id="i1-detail-7" value="" vertex="1" parent="i1-part" style="ellipse;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="127.0" y="50.0" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="i1-detail-8" value="" vertex="1" parent="i1-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="135.0" y="58.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i1-detail-9" value="B" vertex="1" parent="i1-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="83" y="101" width="20" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i1-detail-10" value="A" vertex="1" parent="i1-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="129" y="101" width="20" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-6" value="DEGSON  2EDGVC-5.08-02P-13-00AH" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="578" y="291" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-7" value="Dikey PCB, erkek kontak  ·  2 • 5,08 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="578" y="312" width="504" height="16" as="geometry" />
+        </mxCell>
+        <object id="i2-part" label="" manufacturer="CONNFLY" partNumber="I-DS1066-SCW003" view="Eşleşme yüzü" description="Kablo tipi krimp gövde" pitch="1×3 • 2,00 mm" datasheet="https://en.connfly.com/static/upload/file//DS1066.pdf" note="Pin 1 üçgenle işaretli." tooltip="I-DS1066-SCW003 — Eşleşme yüzü">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="192" y="327" width="232" height="132" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i2-detail-1" value="" vertex="1" parent="i2-part" style="shape=stencil(dY/RDsIgDEV/pekPDBZ9A/4Ft04aEQjgNv9ex162RF+a5uSmPVcVZxPBolHKHsFpvEoEWxINVeNsM9ubJ4RSc3zQwmP9Rjg4ylzRqClmuuf4CqNRyVZn1DPOBKtGgfBuszPKc2isvfhLL/0ZC9nw5nNK/6LieGHwsdC2dLvSxN7v/g0enbtW33wA);strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="60" y="44" width="112" height="51" as="geometry" />
+        </mxCell>
+        <mxCell id="i2-detail-2" value="" vertex="1" parent="i2-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="63" y="42" width="10" height="9" as="geometry" />
+        </mxCell>
+        <mxCell id="i2-detail-3" value="" vertex="1" parent="i2-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="159" y="42" width="10" height="9" as="geometry" />
+        </mxCell>
+        <mxCell id="i2-detail-4" value="" vertex="1" parent="i2-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="79.5" y="64.5" width="17" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="i2-detail-5" value="" vertex="1" parent="i2-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="81.5" y="66.5" width="13" height="13" as="geometry" />
+        </mxCell>
+        <mxCell id="i2-detail-6" value="" vertex="1" parent="i2-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="107.5" y="64.5" width="17" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="i2-detail-7" value="" vertex="1" parent="i2-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="109.5" y="66.5" width="13" height="13" as="geometry" />
+        </mxCell>
+        <mxCell id="i2-detail-8" value="" vertex="1" parent="i2-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="135.5" y="64.5" width="17" height="17" as="geometry" />
+        </mxCell>
+        <mxCell id="i2-detail-9" value="" vertex="1" parent="i2-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="137.5" y="66.5" width="13" height="13" as="geometry" />
+        </mxCell>
+        <mxCell id="i2-detail-10" value="1" vertex="1" parent="i2-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="79" y="20" width="18" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="i2-detail-11" value="" vertex="1" parent="i2-part" style="shape=stencil(bc4xDsIwDAXQq1i+QBio1CHJXULrNhYhiRLTwu2h7sLAYllPX/62PYZKsDscEaLDASH0SpM43ELjcEuE0KWVO+08yzfBOVJjQW+X0mht5Zlnb2uQ6O2jbAQvhxeEt07jbeKsNv6xq9qgNqXS6VjMeWvhlM5ixd8yo0/7Dw==);strokeColor=#161616;fillColor=#161616;" connectable="0">
+          <mxGeometry x="84" y="35" width="8" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="i2-detail-12" value="2" vertex="1" parent="i2-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="107" y="20" width="18" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="i2-detail-13" value="3" vertex="1" parent="i2-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="135" y="20" width="18" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-8" value="CONNFLY  I-DS1066-SCW003" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="56" y="495" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-9" value="Kablo tipi krimp gövde  ·  1×3 • 2,00 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="516" width="504" height="16" as="geometry" />
+        </mxCell>
+        <object id="i3-part" label="" manufacturer="CONNFLY" partNumber="DS1066-3MVW6X" view="Eşleşme yüzü" description="Dikey THT, erkek kontak" pitch="1×3 • 2,00 mm" datasheet="https://en.connfly.com/static/upload/file//DS1066.pdf" note="Pin 1 üçgenle işaretli." tooltip="DS1066-3MVW6X — Eşleşme yüzü">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="714" y="327" width="232" height="132" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i3-detail-1" value="" vertex="1" parent="i3-part" style="shape=stencil(fdBdDsIgDAfwq5BeADB+vAB3wa0TIgIB3PT2DvaCJvOlbX4hTf+IbHREskjg/AzESDitTeeIQ5Ew62T11SGQXFK442LHsj6x3mCyBZSYQsJbCk8/KhF1MUo8wozkJYEBebdKlXDWN+OHfbx8Izv+0Z8F9fBdrXE6Zj0OLmSsA91un6xzW9CGfTja/kl9AA==);strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="58" y="41" width="116" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="i3-detail-2" value="" vertex="1" parent="i3-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="65" y="53" width="102" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="i3-detail-3" value="" vertex="1" parent="i3-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="67" y="53" width="10" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="i3-detail-4" value="" vertex="1" parent="i3-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="155" y="53" width="10" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="i3-detail-5" value="" vertex="1" parent="i3-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="84.5" y="69.5" width="7" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i3-detail-6" value="" vertex="1" parent="i3-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="112.5" y="69.5" width="7" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i3-detail-7" value="" vertex="1" parent="i3-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="140.5" y="69.5" width="7" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i3-detail-8" value="3" vertex="1" parent="i3-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="79" y="20" width="18" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="i3-detail-9" value="2" vertex="1" parent="i3-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="107" y="20" width="18" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="i3-detail-10" value="1" vertex="1" parent="i3-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="135" y="20" width="18" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="i3-detail-11" value="" vertex="1" parent="i3-part" style="shape=stencil(bc4xDsIwDAXQq1i+QBio1CHJXULrNhYhiRLTwu2h7sLAYllPX/62PYZKsDscEaLDASH0SpM43ELjcEuE0KWVO+08yzfBOVJjQW+X0mht5Zlnb2uQ6O2jbAQvhxeEt07jbeKsNv6xq9qgNqXS6VjMeWvhlM5ixd8yo0/7Dw==);strokeColor=#161616;fillColor=#161616;" connectable="0">
+          <mxGeometry x="140" y="35" width="8" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-10" value="CONNFLY  DS1066-3MVW6X" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="578" y="495" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-11" value="Dikey THT, erkek kontak  ·  1×3 • 2,00 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="578" y="516" width="504" height="16" as="geometry" />
+        </mxCell>
+        <object id="i4-part" label="" manufacturer="AMASS" partNumber="XT60-F" view="Eşleşme yüzü" description="Kablo tipi, dişi lehim kontağı" pitch="2 • 7,20 mm" datasheet="https://www.tme.eu/Document/2d152ced3b7a446066e6c419d84bb460/XT60+SPEC.pdf" note="Artı düz uçta, eksi pahlı uçta." tooltip="XT60-F — Eşleşme yüzü">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="192" y="531" width="232" height="181" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i4-detail-1" value="" vertex="1" parent="i4-part" style="shape=stencil(bc9RDsIgDIDhq5BeYGwGfQHuglsnjQgEcNPbuzEftugTzZc2+ZHZmohsVnA5A7MK2tPymhyxLwomk8hcHQLLJYU7zjSUZYe8xUQFtBxDwlsKTz9oGU2xWj7ChOylgAN7K+gEsEZLR75i11blBxTiD641v/dfrY075gftXci4Ds1WNJJzW37FfXJTf68/);strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="78" y="24" width="76" height="136" as="geometry" />
+        </mxCell>
+        <mxCell id="i4-detail-2" value="" vertex="1" parent="i4-part" style="shape=stencil(bc9RDoMgDIDhq5BeQCVm2QNwF6Z1NGNAgKm7/RD3oNme2nyB5K9IRgdki4QLB2YkdLxMnQIOWcKsI+mbRWApR//AhcZc3pAzGCmDEpOPeI/+5UYlgs5Giaefka0SWmBvCbyMRglLrmJ3rXrGvv+DW83v/6/WxgO3Jx2sT7gtzV40kbV7fsVjclOvVx8=);strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="85" y="31" width="62" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="i4-detail-3" value="" vertex="1" parent="i4-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="98" y="86" width="36" height="11" as="geometry" />
+        </mxCell>
+        <mxCell id="i4-detail-4" value="" vertex="1" parent="i4-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="85" y="89" width="13" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="i4-detail-5" value="" vertex="1" parent="i4-part" style="ellipse;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="97.5" y="42.5" width="37" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="i4-detail-6" value="" vertex="1" parent="i4-part" style="ellipse;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="101.5" y="46.5" width="29" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="i4-detail-7" value="" vertex="1" parent="i4-part" style="ellipse;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="104.0" y="49.0" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="i4-detail-8" value="−" vertex="1" parent="i4-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="160" y="51" width="24" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="i4-detail-9" value="" vertex="1" parent="i4-part" style="ellipse;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="97.5" y="104.5" width="37" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="i4-detail-10" value="" vertex="1" parent="i4-part" style="ellipse;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="101.5" y="108.5" width="29" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="i4-detail-11" value="" vertex="1" parent="i4-part" style="ellipse;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="104.0" y="111.0" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="i4-detail-12" value="+" vertex="1" parent="i4-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="160" y="113" width="24" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-12" value="AMASS  XT60-F" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="56" y="699" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-13" value="Kablo tipi, dişi lehim kontağı  ·  2 • 7,20 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="720" width="504" height="16" as="geometry" />
+        </mxCell>
+        <object id="i5-part" label="" manufacturer="AMASS" partNumber="XT60-M" view="Eşleşme yüzü" description="Kablo tipi, erkek lehim kontağı" pitch="2 • 7,20 mm" datasheet="https://www.tme.eu/Document/2d152ced3b7a446066e6c419d84bb460/XT60+SPEC.pdf" note="Artı düz uçta, eksi pahlı uçta." tooltip="XT60-M — Eşleşme yüzü">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="714" y="531" width="232" height="181" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i5-detail-1" value="" vertex="1" parent="i5-part" style="shape=stencil(bc9RDsIgDIDhq5BeYGwGfQHuglsnjQgEcNPbuzEftugTzZc2+ZHZmohsVnA5A7MK2tPymhyxLwomk8hcHQLLJYU7zjSUZYe8xUQFtBxDwlsKTz9oGU2xWj7ChOylgAN7K+gEsEZLR75i11blBxTiD641v/dfrY075gftXci4Ds1WNJJzW37FfXJTf68/);strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="78" y="24" width="76" height="136" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-2" value="" vertex="1" parent="i5-part" style="shape=stencil(bc9RDoMgDIDhq5BeQCVm2QNwF6Z1NGNAgKm7/RD3oNme2nyB5K9IRgdki4QLB2YkdLxMnQIOWcKsI+mbRWApR//AhcZc3pAzGCmDEpOPeI/+5UYlgs5Giaefka0SWmBvCbyMRglLrmJ3rXrGvv+DW83v/6/WxgO3Jx2sT7gtzV40kbV7fsVjclOvVx8=);strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="85" y="31" width="62" height="122" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-3" value="" vertex="1" parent="i5-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="98" y="86" width="36" height="11" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-4" value="" vertex="1" parent="i5-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="134" y="89" width="13" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-5" value="" vertex="1" parent="i5-part" style="ellipse;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="97.5" y="42.5" width="37" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-6" value="" vertex="1" parent="i5-part" style="ellipse;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="101.5" y="46.5" width="29" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-7" value="" vertex="1" parent="i5-part" style="ellipse;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="104.5" y="49.5" width="23" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-8" value="" vertex="1" parent="i5-part" style="shape=stencil(TY5BDsIwDAS/YvkDgZ4d/8VQQyxKEjmhhd9TpZde9jAajZZakqqwRZwuCCniFUFa1XuPuIqb3BZFaN3LSzeb+25YTurWkelRXJ9ePnlmqtIT07usCt+Ie+s3NjAtlgebzjAc/hEe4BwL4xX/AQ==);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="106" y="61" width="20" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-9" value="" vertex="1" parent="i5-part" style="shape=stencil(TY5BDsMgDAS/YvkDpDkb/uI2bkFNABk3aX/fCC657GE0Gi21yFXg8HhDiB7nCYFblYd53FkT31dBaKblLUda7FRSjqLJMNCzqLy0fPISqLLFQFvZBb4ez8qvrwu0pnxh84Bu+CPcwTXm+qvwBw==);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="116" y="51" width="1" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-10" value="−" vertex="1" parent="i5-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="160" y="51" width="24" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-11" value="" vertex="1" parent="i5-part" style="ellipse;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="97.5" y="104.5" width="37" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-12" value="" vertex="1" parent="i5-part" style="ellipse;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="101.5" y="108.5" width="29" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-13" value="" vertex="1" parent="i5-part" style="ellipse;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="104.5" y="111.5" width="23" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-14" value="" vertex="1" parent="i5-part" style="shape=stencil(TY5BDsIwDAS/YvkDgZ4d/8VQQyxKEjmhhd9TpZde9jAajZZakqqwRZwuCCniFUFa1XuPuIqb3BZFaN3LSzeb+25YTurWkelRXJ9ePnlmqtIT07usCt+Ie+s3NjAtlgebzjAc/hEe4BwL4xX/AQ==);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="106" y="123" width="20" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-15" value="" vertex="1" parent="i5-part" style="shape=stencil(TY5BDsMgDAS/YvkDpDkb/uI2bkFNABk3aX/fCC657GE0Gi21yFXg8HhDiB7nCYFblYd53FkT31dBaKblLUda7FRSjqLJMNCzqLy0fPISqLLFQFvZBb4ez8qvrwu0pnxh84Bu+CPcwTXm+qvwBw==);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="116" y="113" width="1" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-16" value="+" vertex="1" parent="i5-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="160" y="113" width="24" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-14" value="AMASS  XT60-M" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="578" y="699" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-15" value="Kablo tipi, erkek lehim kontağı  ·  2 • 7,20 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="578" y="720" width="504" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-part" label="" manufacturer="KLS" partNumber="L-KLS1-XL4-2.00-2X10-H" view="Eşleşme yüzü" description="Kablo tipi kilitli krimp gövde" pitch="2×10 • 2,00 mm" datasheet="https://www.klsconnector.com/wp-content/uploads/20220615112531L-KLS1-XL4-2.00.pdf" note="A/B, eşleşme yüzündeki sıralar. 01, işaretli uç. Kodlar fiziksel konumu tanımlar." tooltip="L-KLS1-XL4-2.00-2X10-H — Eşleşme yüzü">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="159" y="735" width="298" height="141" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-1" value="" vertex="1" parent="i6-part" style="shape=stencil(dc9RDsIgDAbgq5BegLnIEhPgLrh10ohAgG16ex17wURfmuZL0/6V2ZqIbFPQCwHMKhh6YCZHHIuC1SQyV4fAcknhjhtN5TNC3mKiAlrOIeEthcVPWkZTrJaPsCJ7KuiAvWrlWjry1eqJvypO33weKu95Gr78wq5dMLqQcW/4kWgm5474FdvIvH6v3w==);strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="21" y="36" width="255" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-2" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="16" y="81" width="10" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-3" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="271" y="81" width="10" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-4" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="81" y="98" width="134" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-5" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="95" y="98" width="106" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-6" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="41" y="37" width="8" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-7" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="41" y="91" width="8" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-8" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="39.0" y="51.0" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-9" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="41.0" y="53.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-10" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="39.0" y="74.0" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-11" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="41.0" y="76.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-12" value="01" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="34" y="8" width="22" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-13" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="64" y="37" width="8" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-14" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="64" y="91" width="8" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-15" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="62.0" y="51.0" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-16" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="64.0" y="53.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-17" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="62.0" y="74.0" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-18" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="64.0" y="76.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-19" value="02" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="57" y="8" width="22" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-20" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="87" y="37" width="8" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-21" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="87" y="91" width="8" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-22" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="85.0" y="51.0" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-23" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="87.0" y="53.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-24" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="85.0" y="74.0" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-25" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="87.0" y="76.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-26" value="03" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="80" y="8" width="22" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-27" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="110" y="37" width="8" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-28" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="110" y="91" width="8" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-29" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="108.0" y="51.0" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-30" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="110.0" y="53.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-31" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="108.0" y="74.0" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-32" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="110.0" y="76.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-33" value="04" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="103" y="8" width="22" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-34" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="133" y="37" width="8" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-35" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="133" y="91" width="8" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-36" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="131.0" y="51.0" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-37" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="133.0" y="53.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-38" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="131.0" y="74.0" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-39" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="133.0" y="76.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-40" value="05" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="126" y="8" width="22" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-41" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="156" y="37" width="8" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-42" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="156" y="91" width="8" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-43" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="154.0" y="51.0" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-44" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="156.0" y="53.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-45" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="154.0" y="74.0" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-46" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="156.0" y="76.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-47" value="06" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="149" y="8" width="22" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-48" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="179" y="37" width="8" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-49" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="179" y="91" width="8" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-50" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="177.0" y="51.0" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-51" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="179.0" y="53.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-52" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="177.0" y="74.0" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-53" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="179.0" y="76.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-54" value="07" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="172" y="8" width="22" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-55" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="202" y="37" width="8" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-56" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="202" y="91" width="8" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-57" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="200.0" y="51.0" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-58" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="202.0" y="53.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-59" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="200.0" y="74.0" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-60" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="202.0" y="76.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-61" value="08" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="195" y="8" width="22" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-62" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="225" y="37" width="8" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-63" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="225" y="91" width="8" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-64" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="223.0" y="51.0" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-65" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="225.0" y="53.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-66" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="223.0" y="74.0" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-67" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="225.0" y="76.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-68" value="09" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="218" y="8" width="22" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-69" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="248" y="37" width="8" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-70" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="248" y="91" width="8" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-71" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="246.0" y="51.0" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-72" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="248.0" y="53.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-73" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="246.0" y="74.0" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-74" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="248.0" y="76.0" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-75" value="10" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="241" y="8" width="22" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-76" value="A" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="1" y="50" width="19" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-77" value="B" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="1" y="73" width="19" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-78" value="" vertex="1" parent="i6-part" style="shape=stencil(bc4xDsIwDAXQq1i+QBio1CHJXULrNhYhiRLTwu2h7sLAYllPX/62PYZKsDscEaLDASH0SpM43ELjcEuE0KWVO+08yzfBOVJjQW+X0mht5Zlnb2uQ6O2jbAQvhxeEt07jbeKsNv6xq9qgNqXS6VjMeWvhlM5ixd8yo0/7Dw==);strokeColor=#161616;fillColor=#161616;" connectable="0">
+          <mxGeometry x="41" y="22" width="8" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-16" value="KLS  L-KLS1-XL4-2.00-2X10-H" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="56" y="903" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-17" value="Kablo tipi kilitli krimp gövde  ·  2×10 • 2,00 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="924" width="504" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-part" label="" manufacturer="KLS" partNumber="L-KLS1-XL4-2.00-2X10-S" view="Eşleşme yüzü" description="Dikey THT, erkek kontak" pitch="2×10 • 2,00 mm" datasheet="https://www.klsconnector.com/wp-content/uploads/20220615112531L-KLS1-XL4-2.00.pdf" note="A/B, eşleşme yüzündeki sıralar. 01, işaretli uç. Kodlar fiziksel konumu tanımlar." tooltip="L-KLS1-XL4-2.00-2X10-S — Eşleşme yüzü">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="681" y="735" width="298" height="141" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-1" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="22" y="27" width="253" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-2" value="" vertex="1" parent="i7-part" style="shape=stencil(dc9dDsIgDAfwqzS9wObX9gLcBbdOiAgE2Ka313UvxOhL0/zStP+KbHQkWCUeTz2CkdidEXSONBSJi05WXx0h5JLCnVY7ls+I9YaSLajEFBLdUpj9qETUxSjxCAvBU2KL8OLaKOGsZ+MTf/XSf/GBectTcfcL23rB4EKmrWn2RJN1bo/PWEdu+Hv1Bg==);strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="30" y="34" width="237" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-3" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="103" y="105" width="92" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-4" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="258" y="99" width="8" height="7" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-5" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="42.0" y="54.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-6" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="42.0" y="77.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-7" value="10" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="34" y="8" width="22" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-8" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="65.0" y="54.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-9" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="65.0" y="77.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-10" value="09" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="57" y="8" width="22" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-11" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="88.0" y="54.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-12" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="88.0" y="77.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-13" value="08" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="80" y="8" width="22" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-14" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="111.0" y="54.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-15" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="111.0" y="77.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-16" value="07" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="103" y="8" width="22" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-17" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="134.0" y="54.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-18" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="134.0" y="77.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-19" value="06" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="126" y="8" width="22" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-20" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="157.0" y="54.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-21" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="157.0" y="77.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-22" value="05" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="149" y="8" width="22" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-23" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="180.0" y="54.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-24" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="180.0" y="77.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-25" value="04" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="172" y="8" width="22" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-26" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="203.0" y="54.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-27" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="203.0" y="77.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-28" value="03" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="195" y="8" width="22" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-29" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="226.0" y="54.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-30" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="226.0" y="77.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-31" value="02" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="218" y="8" width="22" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-32" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="249.0" y="54.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-33" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="249.0" y="77.0" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-34" value="01" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="241" y="8" width="22" height="15" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-35" value="A" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="1" y="50" width="19" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-36" value="B" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=10;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="1" y="73" width="19" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-37" value="" vertex="1" parent="i7-part" style="shape=stencil(bc4xDsIwDAXQq1i+QBio1CHJXULrNhYhiRLTwu2h7sLAYllPX/62PYZKsDscEaLDASH0SpM43ELjcEuE0KWVO+08yzfBOVJjQW+X0mht5Zlnb2uQ6O2jbAQvhxeEt07jbeKsNv6xq9qgNqXS6VjMeWvhlM5ixd8yo0/7Dw==);strokeColor=#161616;fillColor=#161616;" connectable="0">
+          <mxGeometry x="248" y="22" width="8" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-18" value="KLS  L-KLS1-XL4-2.00-2X10-S" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="578" y="903" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-19" value="Dikey THT, erkek kontak  ·  2×10 • 2,00 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="578" y="924" width="504" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-20" value="" vertex="1" parent="1" style="rounded=0;strokeColor=#161616;fillColor=#161616;" connectable="0">
+          <mxGeometry x="56" y="955" width="1008" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-21" value="DEGSON A/B ve KLS A01–B10 eşleşme konumlarıdır. Üretici pin numarasıyla eşleme montajda doğrulanır." vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="963" width="1008" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="view1" name="Yan görünüş">
+    <mxGraphModel grid="1" gridSize="10" guides="1" connect="1" arrows="1" page="1" pageScale="1" pageWidth="1120" pageHeight="990">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="caption-1" value="ELV1 Revision · Konnektörler" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=27;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="56" y="29" width="1008" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-2" value="Yan görünüş  /  Kablo çıkışını veya lehim bacaklarını gösteren ölçek dışı gövde profilleri." vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#434343;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="72" width="1008" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-3" value="" vertex="1" parent="1" style="rounded=0;strokeColor=#161616;fillColor=#161616;" connectable="0">
+          <mxGeometry x="56" y="106" width="1008" height="1" as="geometry" />
+        </mxCell>
+        <object id="i0-part" label="" manufacturer="DEGSON" partNumber="2EDGK-5.08-02P-13-00AH" view="Yan görünüş" description="Kablo tipi vidalı fiş" pitch="2 • 5,08 mm" datasheet="https://asset.conrad.com/media10/add/160267/c1/-/en/001620325DS01/karta-katalogowa-1620325-degson-obudowa-zlacza-pin-meskiego-na-kabel-2edgk-ilosc-pinow-9-wymiary-siatki-5-mm-2edgk-50-09p-14-00ah-100-100-szt.pdf" note="A/B, eşleşen konum kodları." tooltip="2EDGK-5.08-02P-13-00AH — Yan görünüş">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="192" y="123" width="232" height="176" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i0-detail-1" value="" vertex="1" parent="i0-part" style="shape=stencil(fdHRDoIgFAbgV2HnBRQszQ14F1IMFokD0nr7Em6kaTeMffuBsx/qlZgkWhjgqgWkGLQVIOEn2QUGs3BaXI0E5IOzd7noPnwjelTS6QCcDtbJm7PPsed0EkFx+rCzRC8GJaB3XAtOjR6j1fUxnjO8pOM4j7YpiptcSVRCMm3SDWT3MdLs6QlnGgs55svPxNUfXTvdaLnFzlgv102RChy0MantiNuGi/hZ/AM=);strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="42" y="45" width="139" height="93" as="geometry" />
+        </mxCell>
+        <mxCell id="i0-detail-2" value="" vertex="1" parent="i0-part" style="shape=stencil(fc9BEsIgDAXQq2RyAWy7qIvAXdBGYazAQGzr7VW6EDdusnjzZ/4PFWcTw6qxG3oEp/HYIdiS+CwaF5u9Pc2MUCTHG69+knfEB8fZCxq6xMzXHB9hMpSsOEP3uDBsGg8Iz3qVodmHxj4FDY79Hx2HH60bv6z2yn1bhXaPqq+ZFw==);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="49" y="49" width="132" height="81" as="geometry" />
+        </mxCell>
+        <mxCell id="i0-detail-3" value="" vertex="1" parent="i0-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="168" y="94" width="13" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-4" value="DEGSON  2EDGK-5.08-02P-13-00AH" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="56" y="291" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-5" value="Kablo tipi vidalı fiş  ·  2 • 5,08 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="312" width="504" height="16" as="geometry" />
+        </mxCell>
+        <object id="i1-part" label="" manufacturer="DEGSON" partNumber="2EDGVC-5.08-02P-13-00AH" view="Yan görünüş" description="Dikey PCB, erkek kontak" pitch="2 • 5,08 mm" datasheet="https://degson-zlacza.pl/PDF/2edgvc-5.08.pdf" note="A/B, eşleşen konum kodları." tooltip="2EDGVC-5.08-02P-13-00AH — Yan görünüş">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="714" y="123" width="232" height="176" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i1-detail-1" value="" vertex="1" parent="i1-part" style="shape=stencil(dc/BDsIgDIDhV2n6Amxe5hLgXXDrpBGBAG769gq7zMMuTfOlh78yWxMJNoXjgGAVDj2CyZGmonA1ic3NEUIuKTxo47n8TthbSlxQyyUkuqfw8rOW0RSr5TOsBG+FHcKnTaGlY9/sOp5jf/nTGnOqNfGg3REnFzLVRew9Czu3xzc8Bov2uv4C);strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="64" y="32" width="97" height="71" as="geometry" />
+        </mxCell>
+        <mxCell id="i1-detail-2" value="" vertex="1" parent="i1-part" style="shape=stencil(TY5RCgIxDESvEnKB6pcIae4S3WiDa1vSuqu3V7sg/szHY3gz1JJUhTXi8YCQIu4RpFU994iLuMlpVoTWvdx0tal/GpaTunVkuhTXq5dHnpiq9MR0L4vCM+IO4TUyMM2WB/sO/GDY+pt4gH9ZGK/4DQ==);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="64" y="88" width="97" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i1-detail-3" value="" vertex="1" parent="i1-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="105" y="103" width="9" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="i1-detail-4" value="" vertex="1" parent="i1-part" style="shape=stencil(bc9RCsMgDAbgq4RcwDEooxC9i2vTGeZU1LXd7bfZlxb6EsJHEv5QcTYxLBp7BKexQ7Al8VA1zjaLvXtGKDXHJy8y1t+EBMdZKhqaYuZHju8wGkq2OkOvODOsGi8In1aVIS+h2bVZd7DbifW73cHHwv9Gbfcn8X4L03AfQLVHzBc=);strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="105" y="134" width="9" height="5" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-6" value="DEGSON  2EDGVC-5.08-02P-13-00AH" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="578" y="291" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-7" value="Dikey PCB, erkek kontak  ·  2 • 5,08 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="578" y="312" width="504" height="16" as="geometry" />
+        </mxCell>
+        <object id="i2-part" label="" manufacturer="CONNFLY" partNumber="I-DS1066-SCW003" view="Yan görünüş" description="Kablo tipi krimp gövde" pitch="1×3 • 2,00 mm" datasheet="https://en.connfly.com/static/upload/file//DS1066.pdf" note="Pin 1 üçgenle işaretli." tooltip="I-DS1066-SCW003 — Yan görünüş">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="192" y="327" width="232" height="176" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i2-detail-1" value="" vertex="1" parent="i2-part" style="shape=stencil(fdBbDsIgEAXQrZDZQG2tVhNgL9hOhYilAWx19/L4aRP0j5zAHeZSJ8WMZGVQ1wcgksG1AyLcjL1nsAirxE0jEOeteeCqBh+uqEmiVR44HY3FuzWvaeB0Fl5y+jQLkneIa4F8GITMilOtpoxxxk+97LntSnpsksZfbiPaP9qcd5qH1acCFp9n7LVxGA9V3nNUWudSEm6LqFKn/As=);strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="52" y="40" width="110" height="97" as="geometry" />
+        </mxCell>
+        <mxCell id="i2-detail-2" value="" vertex="1" parent="i2-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="75" y="31" width="70" height="9" as="geometry" />
+        </mxCell>
+        <mxCell id="i2-detail-3" value="" vertex="1" parent="i2-part" style="shape=stencil(TY5BDsIwDAS/YvkDgQsSkuO/BGqI1TaJnNCW31PSSy97GK1ml2oMRWD1eEWIHm93hFCLPJvHJZiGxyQItVkeZdWh7RVNUUwbMr2yydvyJw1MJbTINOdFYPN4Qfj2dEyTphP7D+zQHf1D3MFZ5vor/gE=);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="154" y="45" width="1" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="i2-detail-4" value="" vertex="1" parent="i2-part" style="shape=stencil(dc4xDsMgDAXQq1i+ABkqVZEMd3EbN6CmgMBN0tu3IQtLFw9P1v+fqucssFkcEbzFyxWBa5a7Wly5BL4tglC1pKdsYdLfS4heSlB09EhF5pLecXKUWb2jV1oFdosDwqdd42gJsdn4147SDocezRl8LmjQt5o2330B);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="67" y="72" width="9" height="47" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-8" value="CONNFLY  I-DS1066-SCW003" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="56" y="495" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-9" value="Kablo tipi krimp gövde  ·  1×3 • 2,00 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="516" width="504" height="16" as="geometry" />
+        </mxCell>
+        <object id="i3-part" label="" manufacturer="CONNFLY" partNumber="DS1066-3MVW6X" view="Yan görünüş" description="Dikey THT, erkek kontak" pitch="1×3 • 2,00 mm" datasheet="https://en.connfly.com/static/upload/file//DS1066.pdf" note="Pin 1 üçgenle işaretli." tooltip="DS1066-3MVW6X — Yan görünüş">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="714" y="327" width="232" height="176" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i3-detail-1" value="" vertex="1" parent="i3-part" style="shape=stencil(fdBdDoMgDAfwq5BeQPedJcBdmNbRjAEB1O32E3zBh/nSNr+Qpn941MojmwXcL8C0gNvSVPTYJQGTCqQeBoHFFNwLZ+rT8oSsxkAJJB9cwGdwo+0l9yppyd9uQvYR0AL7ltpIbsgWO+7g6brR82FHtwvy3f8wh6m0rbEzLmIemvXygYxZYxasozXlk+QP);strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="66" y="38" width="95" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="i3-detail-2" value="" vertex="1" parent="i3-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="99" y="113" width="9" height="31" as="geometry" />
+        </mxCell>
+        <mxCell id="i3-detail-3" value="" vertex="1" parent="i3-part" style="shape=stencil(bY9NDsIgEIWvMpkLUGMTNsBdsJ3KRAQC2Nbbq2VDE3cvX17ejyrOJoJNo0RwGi8jgi2JpqpxtZntzRNCqTk+aOO5fi0cHGWuaNQSM91zfIXZqGSrM+oZV4Jd44DwbmHCKM+hg9cTGw82nJj845N94ORjoZ8QrXVh79vEA/azxPHPfAA=);strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="100" y="60" width="7" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-10" value="CONNFLY  DS1066-3MVW6X" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="578" y="495" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-11" value="Dikey THT, erkek kontak  ·  1×3 • 2,00 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="578" y="516" width="504" height="16" as="geometry" />
+        </mxCell>
+        <object id="i4-part" label="" manufacturer="AMASS" partNumber="XT60-F" view="Yan görünüş" description="Kablo tipi, dişi lehim kontağı" pitch="2 • 7,20 mm" datasheet="https://www.tme.eu/Document/2d152ced3b7a446066e6c419d84bb460/XT60+SPEC.pdf" note="Artı düz uçta, eksi pahlı uçta." tooltip="XT60-F — Yan görünüş">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="192" y="531" width="232" height="176" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i4-detail-1" value="" vertex="1" parent="i4-part" style="shape=stencil(ddBRDsIgDADQq5BegM1E3RLgLrh10ohAADe9vZP9bIn8tM1L07QVyeiAbJHQnjpgRkK/Jp0CDlnCrCPpm0VgKUf/wIXGvLaQMxgpgxKTj3iP/uVGJYLORomnn5G9JTTAPiVyJSy5YpdzHa8HLMtUtW//Tahod9Bmj4P1CX8F33afyNrt0IL743j5k/oC);strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="50" y="39" width="128" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="i4-detail-2" value="" vertex="1" parent="i4-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="179" y="58" width="28" height="11" as="geometry" />
+        </mxCell>
+        <mxCell id="i4-detail-3" value="" vertex="1" parent="i4-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="179" y="108" width="28" height="11" as="geometry" />
+        </mxCell>
+        <mxCell id="i4-detail-4" value="" vertex="1" parent="i4-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="184" y="62" width="23" height="3" as="geometry" />
+        </mxCell>
+        <mxCell id="i4-detail-5" value="" vertex="1" parent="i4-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="184" y="112" width="23" height="3" as="geometry" />
+        </mxCell>
+        <mxCell id="i4-detail-6" value="" vertex="1" parent="i4-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="72" y="63" width="33" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="i4-detail-7" value="XT60" vertex="1" parent="i4-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=9;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="72" y="70" width="33" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="i4-detail-8" value="" vertex="1" parent="i4-part" style="shape=stencil(TY5BDsIwDAS/YvkDgQvi4PgvgRpitU0iJ7Tl95T00sseRqvZpRpDEVg9XhGix/sNIdQiz+ZxCabhMQlCbZZHWXVoe0VTFNOGTK9s8rb8SQNTCS0yzXkR2DxeEL49HdOk6cT+Azt0R/8Qd3CWuf6Kfw==);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="55" y="45" width="1" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-12" value="AMASS  XT60-F" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="56" y="699" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-13" value="Kablo tipi, dişi lehim kontağı  ·  2 • 7,20 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="720" width="504" height="16" as="geometry" />
+        </mxCell>
+        <object id="i5-part" label="" manufacturer="AMASS" partNumber="XT60-M" view="Yan görünüş" description="Kablo tipi, erkek lehim kontağı" pitch="2 • 7,20 mm" datasheet="https://www.tme.eu/Document/2d152ced3b7a446066e6c419d84bb460/XT60+SPEC.pdf" note="Artı düz uçta, eksi pahlı uçta." tooltip="XT60-M — Yan görünüş">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="714" y="531" width="232" height="176" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i5-detail-1" value="" vertex="1" parent="i5-part" style="shape=stencil(fdBRCsMgDADQq0guoA7GWlDv4tp0ypyK2na7/Vr708K6nyQ8QkgistERySyBXxogRkK7JJ0jdkXCpJPVd4dAcknhibPty9JivcFkCygxhISPFEbfKxF1MUq8woTkLYEB+dRIlXDWV+Ps+kdvR13XOdWW/xxxxs2B2R47FzKuBd32H6xz27EV9wfS+iv1BQ==);strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="50" y="39" width="128" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-2" value="" vertex="1" parent="i5-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="179" y="58" width="28" height="11" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-3" value="" vertex="1" parent="i5-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="179" y="108" width="28" height="11" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-4" value="" vertex="1" parent="i5-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="184" y="62" width="23" height="3" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-5" value="" vertex="1" parent="i5-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="184" y="112" width="23" height="3" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-6" value="" vertex="1" parent="i5-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="112" y="63" width="33" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-7" value="XT60" vertex="1" parent="i5-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=9;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="112" y="70" width="33" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-8" value="" vertex="1" parent="i5-part" style="shape=stencil(TY5BDsIwDAS/YvkDgQvi4PgvgRpitU0iJ7Tl95T00sseRqvZpRpDEVg9XhGix/sNIdQiz+ZxCabhMQlCbZZHWXVoe0VTFNOGTK9s8rb8SQNTCS0yzXkR2DxeEL49HdOk6cT+Azt0R/8Qd3CWuf6Kfw==);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="55" y="45" width="1" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-14" value="AMASS  XT60-M" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="578" y="699" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-15" value="Kablo tipi, erkek lehim kontağı  ·  2 • 7,20 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="578" y="720" width="504" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-part" label="" manufacturer="KLS" partNumber="L-KLS1-XL4-2.00-2X10-H" view="Yan görünüş" description="Kablo tipi kilitli krimp gövde" pitch="2×10 • 2,00 mm" datasheet="https://www.klsconnector.com/wp-content/uploads/20220615112531L-KLS1-XL4-2.00.pdf" note="A/B, eşleşme yüzündeki sıralar. 01, işaretli uç. Kodlar fiziksel konumu tanımlar." tooltip="L-KLS1-XL4-2.00-2X10-H — Yan görünüş">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="192" y="735" width="232" height="176" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-1" value="" vertex="1" parent="i6-part" style="shape=stencil(fdBdDsIgDADgq5BegGlM3ANwF9w6aUQggNu8/Qa8zER9aZsvTfojktEB2SKhvwAzLekUcMgSZh1J3ywCSzn6By405r2FnMFIGZSYfMR79C83KhF0Nko8/YxsldABe9fIlbDkql3/4On8oWWLov03Lemg3W9sowbrE5aCtx0nsrYdVPF4BK/vUBs=);strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="92" y="39" width="84" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-2" value="" vertex="1" parent="i6-part" style="shape=stencil(fdBLDoMgFIXhrZC7AR/4GgB7oXotpFQMoLa7b5WJJLYz8oWcm/zMKzkj2Tg0LRDFoWuASD9jHzis0ml5MwjEB2cfuOkhfL/oSaHTAQQbrcO7s8s0CDbLoAR72hXJK669OeRAMsGMns64nzgppX+07RLNf2NRJVi0V1rWh5b0SmmqRdyl+ZXW6W6VaG+sx/2RxSijNiYWPPBcLTv6iw8=);strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="52" y="40" width="67" height="86" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-3" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#ffffff;" connectable="0">
+          <mxGeometry x="138" y="52" width="17" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-16" value="KLS  L-KLS1-XL4-2.00-2X10-H" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="56" y="903" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-17" value="Kablo tipi kilitli krimp gövde  ·  2×10 • 2,00 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="924" width="504" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-part" label="" manufacturer="KLS" partNumber="L-KLS1-XL4-2.00-2X10-S" view="Yan görünüş" description="Dikey THT, erkek kontak" pitch="2×10 • 2,00 mm" datasheet="https://www.klsconnector.com/wp-content/uploads/20220615112531L-KLS1-XL4-2.00.pdf" note="A/B, eşleşme yüzündeki sıralar. 01, işaretli uç. Kodlar fiziksel konumu tanımlar." tooltip="L-KLS1-XL4-2.00-2X10-S — Yan görünüş">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="714" y="735" width="232" height="176" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-1" value="" vertex="1" parent="i7-part" style="shape=stencil(fdBtDoMgDAbgq5BeQJiZHwlwF6Z1kDExwHS7/Rz+kcT5h5InTZu+PGg1IVkEsAsDogW0a1Fhwi4KmJU36mYRSIjePXAxfVxbzKjRmwiSD87j3bvX2Es+qaglf7oZyVsABfJJbyG5NWOykh1hnbA5wqrM9NqcaD6gqg9WpRP/asNypvUZtznTPXbWBfx9ii2TwVi7BZhwH1qR8pdf);strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="48" y="45" width="121" height="91" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-2" value="" vertex="1" parent="i7-part" style="shape=stencil(TY5BDsMgDAS/YvkDJMdKhr/QxClWKSCgSfP7JpBDTl6NVjum4mxi2DSOI4I7zgPBlsRT1bjaLPbpGaHUHN+8yVyPigTHWSoaWmLmV47fMBtKtjpDn7gy/PrarnFAUIa8hAaHxk7DDV7Ni04+Fj6D6nuLeN/lDd6Fqr1u/g==);strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="37" y="74" width="11" height="19" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-3" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="73" y="136" width="8" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-4" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="106" y="136" width="8" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-5" value="" vertex="1" parent="i7-part" style="shape=stencil(bY9BDsIgEEWvQuYClEQTF8BdsJ3KRAQC2Nbbi7ApiauZvPy8+SOzNRHZrkBMwGwdN2AmR5yLgs0kMneHwHJJ4Yk7LaVGyFtMVEDLNSR8pPD2i5bRFKvlK2zIDgVV9ukyrqUjf4KXgV0bmwYm/gXFoJxdyPhbeL+7knO9ZIPnYry9qL8=);strokeColor=#161616;fillColor=#bcbcbc;" connectable="0">
+          <mxGeometry x="94" y="90" width="10" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-18" value="KLS  L-KLS1-XL4-2.00-2X10-S" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="578" y="903" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-19" value="Dikey THT, erkek kontak  ·  2×10 • 2,00 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="578" y="924" width="504" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-20" value="" vertex="1" parent="1" style="rounded=0;strokeColor=#161616;fillColor=#161616;" connectable="0">
+          <mxGeometry x="56" y="955" width="1008" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-21" value="DEGSON A/B ve KLS A01–B10 eşleşme konumlarıdır. Üretici pin numarasıyla eşleme montajda doğrulanır." vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="963" width="1008" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="view2" name="Bağlantı sembolü">
+    <mxGraphModel grid="1" gridSize="10" guides="1" connect="1" arrows="1" page="1" pageScale="1" pageWidth="1120" pageHeight="1035">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="caption-1" value="ELV1 Revision · Konnektörler" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=27;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="56" y="29" width="1008" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-2" value="Bağlantı sembolü  /  Her siyah terminale ayrı kablo bağlanabilir. J? alanını konnektör referansıyla değiştir." vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#434343;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="72" width="1008" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-3" value="" vertex="1" parent="1" style="rounded=0;strokeColor=#161616;fillColor=#161616;" connectable="0">
+          <mxGeometry x="56" y="106" width="1008" height="1" as="geometry" />
+        </mxCell>
+        <object id="i0-part" label="" manufacturer="DEGSON" partNumber="2EDGK-5.08-02P-13-00AH" view="Bağlantı sembolü" description="Kablo tipi vidalı fiş" pitch="2 • 5,08 mm" datasheet="https://asset.conrad.com/media10/add/160267/c1/-/en/001620325DS01/karta-katalogowa-1620325-degson-obudowa-zlacza-pin-meskiego-na-kabel-2edgk-ilosc-pinow-9-wymiary-siatki-5-mm-2edgk-50-09p-14-00ah-100-100-szt.pdf" note="A/B, eşleşen konum kodları." tooltip="2EDGK-5.08-02P-13-00AH — Bağlantı sembolü">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="192" y="123" width="232" height="105" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i0-detail-1" value="" vertex="1" parent="i0-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="46" y="36" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="i0-detail-2" value="J?" vertex="1" parent="i0-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="46" y="10" width="140" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="i0-detail-3" value="A" vertex="1" parent="i0-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="38.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i0-detail-4" label="" terminal="A">
+          <mxCell vertex="1" parent="i0-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="44.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i0-detail-5" value="B" vertex="1" parent="i0-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="58.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i0-detail-6" label="" terminal="B">
+          <mxCell vertex="1" parent="i0-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="64.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i0-detail-7" value="" vertex="1" parent="i0-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="56.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-4" value="DEGSON  2EDGK-5.08-02P-13-00AH" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="56" y="232" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-5" value="Kablo tipi vidalı fiş  ·  2 • 5,08 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="253" width="504" height="16" as="geometry" />
+        </mxCell>
+        <object id="i1-part" label="" manufacturer="DEGSON" partNumber="2EDGVC-5.08-02P-13-00AH" view="Bağlantı sembolü" description="Dikey PCB, erkek kontak" pitch="2 • 5,08 mm" datasheet="https://degson-zlacza.pl/PDF/2edgvc-5.08.pdf" note="A/B, eşleşen konum kodları." tooltip="2EDGVC-5.08-02P-13-00AH — Bağlantı sembolü">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="714" y="123" width="232" height="105" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i1-detail-1" value="" vertex="1" parent="i1-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="46" y="36" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="i1-detail-2" value="J?" vertex="1" parent="i1-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="46" y="10" width="140" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="i1-detail-3" value="A" vertex="1" parent="i1-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="38.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i1-detail-4" label="" terminal="A">
+          <mxCell vertex="1" parent="i1-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="44.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i1-detail-5" value="B" vertex="1" parent="i1-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="58.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i1-detail-6" label="" terminal="B">
+          <mxCell vertex="1" parent="i1-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="64.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i1-detail-7" value="" vertex="1" parent="i1-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="56.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-6" value="DEGSON  2EDGVC-5.08-02P-13-00AH" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="578" y="232" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-7" value="Dikey PCB, erkek kontak  ·  2 • 5,08 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="578" y="253" width="504" height="16" as="geometry" />
+        </mxCell>
+        <object id="i2-part" label="" manufacturer="CONNFLY" partNumber="I-DS1066-SCW003" view="Bağlantı sembolü" description="Kablo tipi krimp gövde" pitch="1×3 • 2,00 mm" datasheet="https://en.connfly.com/static/upload/file//DS1066.pdf" note="Pin 1 üçgenle işaretli." tooltip="I-DS1066-SCW003 — Bağlantı sembolü">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="192" y="311" width="232" height="105" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i2-detail-1" value="" vertex="1" parent="i2-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="46" y="36" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="i2-detail-2" value="J?" vertex="1" parent="i2-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="46" y="10" width="140" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="i2-detail-3" value="1" vertex="1" parent="i2-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="38.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i2-detail-4" label="" terminal="1">
+          <mxCell vertex="1" parent="i2-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="44.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i2-detail-5" value="2" vertex="1" parent="i2-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="58.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i2-detail-6" label="" terminal="2">
+          <mxCell vertex="1" parent="i2-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="64.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i2-detail-7" value="" vertex="1" parent="i2-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="56.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i2-detail-8" value="3" vertex="1" parent="i2-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="78.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i2-detail-9" label="" terminal="3">
+          <mxCell vertex="1" parent="i2-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="84.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i2-detail-10" value="" vertex="1" parent="i2-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="76.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-8" value="CONNFLY  I-DS1066-SCW003" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="56" y="420" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-9" value="Kablo tipi krimp gövde  ·  1×3 • 2,00 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="441" width="504" height="16" as="geometry" />
+        </mxCell>
+        <object id="i3-part" label="" manufacturer="CONNFLY" partNumber="DS1066-3MVW6X" view="Bağlantı sembolü" description="Dikey THT, erkek kontak" pitch="1×3 • 2,00 mm" datasheet="https://en.connfly.com/static/upload/file//DS1066.pdf" note="Pin 1 üçgenle işaretli." tooltip="DS1066-3MVW6X — Bağlantı sembolü">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="714" y="311" width="232" height="105" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i3-detail-1" value="" vertex="1" parent="i3-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="46" y="36" width="140" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="i3-detail-2" value="J?" vertex="1" parent="i3-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="46" y="10" width="140" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="i3-detail-3" value="1" vertex="1" parent="i3-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="38.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i3-detail-4" label="" terminal="1">
+          <mxCell vertex="1" parent="i3-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="44.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i3-detail-5" value="2" vertex="1" parent="i3-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="58.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i3-detail-6" label="" terminal="2">
+          <mxCell vertex="1" parent="i3-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="64.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i3-detail-7" value="" vertex="1" parent="i3-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="56.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i3-detail-8" value="3" vertex="1" parent="i3-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="78.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i3-detail-9" label="" terminal="3">
+          <mxCell vertex="1" parent="i3-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="84.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i3-detail-10" value="" vertex="1" parent="i3-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="76.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-10" value="CONNFLY  DS1066-3MVW6X" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="578" y="420" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-11" value="Dikey THT, erkek kontak  ·  1×3 • 2,00 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="578" y="441" width="504" height="16" as="geometry" />
+        </mxCell>
+        <object id="i4-part" label="" manufacturer="AMASS" partNumber="XT60-F" view="Bağlantı sembolü" description="Kablo tipi, dişi lehim kontağı" pitch="2 • 7,20 mm" datasheet="https://www.tme.eu/Document/2d152ced3b7a446066e6c419d84bb460/XT60+SPEC.pdf" note="Artı düz uçta, eksi pahlı uçta." tooltip="XT60-F — Bağlantı sembolü">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="192" y="499" width="232" height="105" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i4-detail-1" value="" vertex="1" parent="i4-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="46" y="36" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="i4-detail-2" value="J?" vertex="1" parent="i4-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="46" y="10" width="140" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="i4-detail-3" value="+" vertex="1" parent="i4-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="38.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i4-detail-4" label="" terminal="+">
+          <mxCell vertex="1" parent="i4-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="44.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i4-detail-5" value="−" vertex="1" parent="i4-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="58.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i4-detail-6" label="" terminal="−">
+          <mxCell vertex="1" parent="i4-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="64.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i4-detail-7" value="" vertex="1" parent="i4-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="56.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-12" value="AMASS  XT60-F" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="56" y="608" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-13" value="Kablo tipi, dişi lehim kontağı  ·  2 • 7,20 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="629" width="504" height="16" as="geometry" />
+        </mxCell>
+        <object id="i5-part" label="" manufacturer="AMASS" partNumber="XT60-M" view="Bağlantı sembolü" description="Kablo tipi, erkek lehim kontağı" pitch="2 • 7,20 mm" datasheet="https://www.tme.eu/Document/2d152ced3b7a446066e6c419d84bb460/XT60+SPEC.pdf" note="Artı düz uçta, eksi pahlı uçta." tooltip="XT60-M — Bağlantı sembolü">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="714" y="499" width="232" height="105" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i5-detail-1" value="" vertex="1" parent="i5-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="46" y="36" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-2" value="J?" vertex="1" parent="i5-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="46" y="10" width="140" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="i5-detail-3" value="+" vertex="1" parent="i5-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="38.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i5-detail-4" label="" terminal="+">
+          <mxCell vertex="1" parent="i5-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="44.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i5-detail-5" value="−" vertex="1" parent="i5-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="58.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i5-detail-6" label="" terminal="−">
+          <mxCell vertex="1" parent="i5-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="64.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i5-detail-7" value="" vertex="1" parent="i5-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="56.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-14" value="AMASS  XT60-M" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="578" y="608" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-15" value="Kablo tipi, erkek lehim kontağı  ·  2 • 7,20 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="578" y="629" width="504" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-part" label="" manufacturer="KLS" partNumber="L-KLS1-XL4-2.00-2X10-H" view="Bağlantı sembolü" description="Kablo tipi kilitli krimp gövde" pitch="2×10 • 2,00 mm" datasheet="https://www.klsconnector.com/wp-content/uploads/20220615112531L-KLS1-XL4-2.00.pdf" note="A/B, eşleşme yüzündeki sıralar. 01, işaretli uç. Kodlar fiziksel konumu tanımlar." tooltip="L-KLS1-XL4-2.00-2X10-H — Bağlantı sembolü">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="192" y="687" width="232" height="247" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-1" value="" vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="46" y="36" width="140" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-2" value="J?" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="46" y="10" width="140" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-3" value="A01" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="38.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-detail-4" label="" terminal="A01">
+          <mxCell vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="44.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-5" value="B01" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="38.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-detail-6" label="" terminal="B01">
+          <mxCell vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="44.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-7" value="A02" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="58.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-detail-8" label="" terminal="A02">
+          <mxCell vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="64.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-9" value="" vertex="1" parent="i6-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="56.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-10" value="B02" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="58.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-detail-11" label="" terminal="B02">
+          <mxCell vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="64.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-12" value="" vertex="1" parent="i6-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="56.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-13" value="A03" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="78.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-detail-14" label="" terminal="A03">
+          <mxCell vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="84.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-15" value="" vertex="1" parent="i6-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="76.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-16" value="B03" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="78.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-detail-17" label="" terminal="B03">
+          <mxCell vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="84.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-18" value="" vertex="1" parent="i6-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="76.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-19" value="A04" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="98.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-detail-20" label="" terminal="A04">
+          <mxCell vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="104.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-21" value="" vertex="1" parent="i6-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="96.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-22" value="B04" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="98.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-detail-23" label="" terminal="B04">
+          <mxCell vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="104.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-24" value="" vertex="1" parent="i6-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="96.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-25" value="A05" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="118.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-detail-26" label="" terminal="A05">
+          <mxCell vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="124.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-27" value="" vertex="1" parent="i6-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="116.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-28" value="B05" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="118.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-detail-29" label="" terminal="B05">
+          <mxCell vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="124.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-30" value="" vertex="1" parent="i6-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="116.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-31" value="A06" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="138.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-detail-32" label="" terminal="A06">
+          <mxCell vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="144.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-33" value="" vertex="1" parent="i6-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="136.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-34" value="B06" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="138.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-detail-35" label="" terminal="B06">
+          <mxCell vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="144.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-36" value="" vertex="1" parent="i6-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="136.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-37" value="A07" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="158.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-detail-38" label="" terminal="A07">
+          <mxCell vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="164.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-39" value="" vertex="1" parent="i6-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="156.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-40" value="B07" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="158.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-detail-41" label="" terminal="B07">
+          <mxCell vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="164.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-42" value="" vertex="1" parent="i6-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="156.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-43" value="A08" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="178.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-detail-44" label="" terminal="A08">
+          <mxCell vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="184.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-45" value="" vertex="1" parent="i6-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="176.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-46" value="B08" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="178.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-detail-47" label="" terminal="B08">
+          <mxCell vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="184.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-48" value="" vertex="1" parent="i6-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="176.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-49" value="A09" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="198.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-detail-50" label="" terminal="A09">
+          <mxCell vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="204.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-51" value="" vertex="1" parent="i6-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="196.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-52" value="B09" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="198.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-detail-53" label="" terminal="B09">
+          <mxCell vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="204.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-54" value="" vertex="1" parent="i6-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="196.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-55" value="A10" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="218.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-detail-56" label="" terminal="A10">
+          <mxCell vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="224.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-57" value="" vertex="1" parent="i6-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="216.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i6-detail-58" value="B10" vertex="1" parent="i6-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="218.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i6-detail-59" label="" terminal="B10">
+          <mxCell vertex="1" parent="i6-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="224.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i6-detail-60" value="" vertex="1" parent="i6-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="216.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-16" value="KLS  L-KLS1-XL4-2.00-2X10-H" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="56" y="931" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-17" value="Kablo tipi kilitli krimp gövde  ·  2×10 • 2,00 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="952" width="504" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-part" label="" manufacturer="KLS" partNumber="L-KLS1-XL4-2.00-2X10-S" view="Bağlantı sembolü" description="Dikey THT, erkek kontak" pitch="2×10 • 2,00 mm" datasheet="https://www.klsconnector.com/wp-content/uploads/20220615112531L-KLS1-XL4-2.00.pdf" note="A/B, eşleşme yüzündeki sıralar. 01, işaretli uç. Kodlar fiziksel konumu tanımlar." tooltip="L-KLS1-XL4-2.00-2X10-S — Bağlantı sembolü">
+          <mxCell parent="1" vertex="1" connectable="0" style="group;html=1;recursiveResize=0;">
+            <mxGeometry x="714" y="687" width="232" height="247" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-1" value="" vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#f1f1f1;" connectable="0">
+          <mxGeometry x="46" y="36" width="140" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-2" value="J?" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="46" y="10" width="140" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-3" value="A01" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="38.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-detail-4" label="" terminal="A01">
+          <mxCell vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="44.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-5" value="B01" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="38.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-detail-6" label="" terminal="B01">
+          <mxCell vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="44.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-7" value="A02" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="58.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-detail-8" label="" terminal="A02">
+          <mxCell vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="64.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-9" value="" vertex="1" parent="i7-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="56.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-10" value="B02" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="58.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-detail-11" label="" terminal="B02">
+          <mxCell vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="64.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-12" value="" vertex="1" parent="i7-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="56.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-13" value="A03" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="78.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-detail-14" label="" terminal="A03">
+          <mxCell vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="84.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-15" value="" vertex="1" parent="i7-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="76.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-16" value="B03" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="78.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-detail-17" label="" terminal="B03">
+          <mxCell vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="84.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-18" value="" vertex="1" parent="i7-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="76.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-19" value="A04" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="98.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-detail-20" label="" terminal="A04">
+          <mxCell vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="104.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-21" value="" vertex="1" parent="i7-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="96.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-22" value="B04" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="98.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-detail-23" label="" terminal="B04">
+          <mxCell vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="104.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-24" value="" vertex="1" parent="i7-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="96.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-25" value="A05" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="118.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-detail-26" label="" terminal="A05">
+          <mxCell vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="124.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-27" value="" vertex="1" parent="i7-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="116.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-28" value="B05" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="118.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-detail-29" label="" terminal="B05">
+          <mxCell vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="124.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-30" value="" vertex="1" parent="i7-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="116.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-31" value="A06" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="138.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-detail-32" label="" terminal="A06">
+          <mxCell vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="144.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-33" value="" vertex="1" parent="i7-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="136.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-34" value="B06" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="138.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-detail-35" label="" terminal="B06">
+          <mxCell vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="144.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-36" value="" vertex="1" parent="i7-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="136.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-37" value="A07" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="158.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-detail-38" label="" terminal="A07">
+          <mxCell vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="164.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-39" value="" vertex="1" parent="i7-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="156.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-40" value="B07" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="158.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-detail-41" label="" terminal="B07">
+          <mxCell vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="164.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-42" value="" vertex="1" parent="i7-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="156.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-43" value="A08" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="178.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-detail-44" label="" terminal="A08">
+          <mxCell vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="184.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-45" value="" vertex="1" parent="i7-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="176.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-46" value="B08" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="178.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-detail-47" label="" terminal="B08">
+          <mxCell vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="184.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-48" value="" vertex="1" parent="i7-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="176.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-49" value="A09" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="198.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-detail-50" label="" terminal="A09">
+          <mxCell vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="204.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-51" value="" vertex="1" parent="i7-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="196.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-52" value="B09" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="198.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-detail-53" label="" terminal="B09">
+          <mxCell vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="204.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-54" value="" vertex="1" parent="i7-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="196.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-55" value="A10" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="148" y="218.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-detail-56" label="" terminal="A10">
+          <mxCell vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=east;points=[[1,0.5]];" connectable="1">
+            <mxGeometry x="186" y="224.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-57" value="" vertex="1" parent="i7-part" style="shape=stencil(TY5BDgIxCEWvQjiA1eiScpfqoCWObUPrjN7e2tnMBpKX/x9QjaEIrB7PF4To8YQQapFb87gE03CdBaE2y09ZdWo9oSmKaUOmezZ5WH6niamEFpleeRH4eDwifPs89O2YZk2D/k/ssNs6m3yAvdCNz/gH);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="151" y="216.0" width="34" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="i7-detail-58" value="B10" vertex="1" parent="i7-part" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="49" y="218.0" width="35" height="16" as="geometry" />
+        </mxCell>
+        <object id="i7-detail-59" label="" terminal="B10">
+          <mxCell vertex="1" parent="i7-part" style="rounded=0;strokeColor=#161616;fillColor=#161616;portConstraint=west;points=[[0,0.5]];" connectable="1">
+            <mxGeometry x="26" y="224.5" width="20" height="3" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="i7-detail-60" value="" vertex="1" parent="i7-part" style="shape=stencil(TY5BDsIwDAS/YvkBBNRr4r8YaohFSSIntPB7QnrpxZZGu2P7GrkIbAGnCSEGvCBwLXJrAVc25esiCLVZfsqmc+sJTVFMG5K/Z5OH5XeayRdukfwrrwKfgGeEb5+nvh35RdOg/xMH7PbOLh/gKHTjM/oB);strokeColor=#161616;fillColor=none;" connectable="0">
+          <mxGeometry x="47" y="216.0" width="33" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-18" value="KLS  L-KLS1-XL4-2.00-2X10-S" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="578" y="931" width="504" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-19" value="Dikey THT, erkek kontak  ·  2×10 • 2,00 mm" vertex="1" parent="1" style="text;html=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=11;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="578" y="952" width="504" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-20" value="" vertex="1" parent="1" style="rounded=0;strokeColor=#161616;fillColor=#161616;" connectable="0">
+          <mxGeometry x="56" y="987" width="1008" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="caption-21" value="DEGSON A/B ve KLS A01–B10 eşleşme konumlarıdır. Üretici pin numarasıyla eşleme montajda doğrulanır." vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="995" width="1008" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="sources" name="Kaynaklar">
+    <mxGraphModel grid="1" gridSize="10" guides="1" connect="1" arrows="1" page="1" pageScale="1" pageWidth="1120" pageHeight="885">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="source-1" value="Çizim kaynakları ve görünüş yönleri" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=26;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="56" y="29" width="1008" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="source-2" value="" vertex="1" parent="1" style="rounded=0;strokeColor=#161616;fillColor=#161616;" connectable="0">
+          <mxGeometry x="56" y="101" width="1008" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="source-3" value="DEGSON" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="56" y="112" width="1008" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="source-4" value="2EDGK ve 2EDGVC, 02P, 5,08 mm. 2EDGK için 00A(H) D0, 2EDGVC için E06 üretici çizimi kullanıldı. A/B aynı eşleşme konumlarını gösterir. Çizimlerde mutlak pin numarası tanımlanmadığından A/B’yi kartın 1/2 numaralarına montaj öncesi eşleştir." vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="140" width="1008" height="55" as="geometry" />
+        </mxCell>
+        <object id="source-5" label="2EDGK üretici çizimi" link="https://asset.conrad.com/media10/add/160267/c1/-/en/001620325DS01/karta-katalogowa-1620325-degson-obudowa-zlacza-pin-meskiego-na-kabel-2edgk-ilosc-pinow-9-wymiary-siatki-5-mm-2edgk-50-09p-14-00ah-100-100-szt.pdf">
+          <mxCell vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#235691;fontStyle=1;" connectable="0">
+            <mxGeometry x="56" y="203" width="245" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="source-6" label="2EDGVC üretici çizimi" link="https://degson-zlacza.pl/PDF/2edgvc-5.08.pdf">
+          <mxCell vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#235691;fontStyle=1;" connectable="0">
+            <mxGeometry x="308" y="203" width="245" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="source-7" label="2EDGK tam ürün kodu" link="https://www.ozdisan.com/en/p/pluggable-terminal-blocks-411/degson-2edgk-5-08-02p-13-00ah-597376">
+          <mxCell vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#235691;fontStyle=1;" connectable="0">
+            <mxGeometry x="560" y="203" width="245" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="source-8" label="2EDGVC tam ürün kodu" link="https://www.ozdisan.com/en/p/pluggable-terminal-blocks-411/degson-2edgvc-5-08-02p-13-00ah-597375">
+          <mxCell vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#235691;fontStyle=1;" connectable="0">
+            <mxGeometry x="812" y="203" width="245" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="source-9" value="" vertex="1" parent="1" style="rounded=0;strokeColor=#161616;fillColor=#161616;" connectable="0">
+          <mxGeometry x="56" y="265" width="1008" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="source-10" value="CONNFLY" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="56" y="276" width="1008" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="source-11" value="DS1066 çizimi, 1. sayfa dik erkek başlık, 2. sayfa dişi gövde. Üçgen 1. kontağı gösterir. I-DS1066-SCW003 krimp temas elemanları ayrı takılan gövdedir." vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="304" width="1008" height="55" as="geometry" />
+        </mxCell>
+        <object id="source-12" label="DS1066 üretici çizimi" link="https://en.connfly.com/static/upload/file//DS1066.pdf">
+          <mxCell vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#235691;fontStyle=1;" connectable="0">
+            <mxGeometry x="56" y="367" width="245" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="source-13" label="SCW003 ürün kaydı" link="https://www.tme.eu/en/details/i-ds1066-scw03/raster-signal-connectors-2-00mm/connfly/i-ds1066-scw003/">
+          <mxCell vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#235691;fontStyle=1;" connectable="0">
+            <mxGeometry x="308" y="367" width="245" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="source-14" label="3MVW6X ürün kaydı" link="https://www.ozdisan.com/en/p/pcb-connectors-310/connfly-ds1066-3mvw6x-493781">
+          <mxCell vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#235691;fontStyle=1;" connectable="0">
+            <mxGeometry x="560" y="367" width="245" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="source-15" value="" vertex="1" parent="1" style="rounded=0;strokeColor=#161616;fillColor=#161616;" connectable="0">
+          <mxGeometry x="56" y="429" width="1008" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="source-16" value="AMASS" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="56" y="440" width="1008" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="source-17" value="XT60 V1.2 belgede F s.1 ve M s.2. Çizimler pah yukarı bakacak şekilde yerleştirildi. Pahlı uç −, düz uç +. XT60H-M örnek PDF’deki parçadır. Buradaki çizimler XT60-M ve XT60-F içindir." vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="468" width="1008" height="55" as="geometry" />
+        </mxCell>
+        <object id="source-18" label="XT60-F / XT60-M V1.2" link="https://www.tme.eu/Document/2d152ced3b7a446066e6c419d84bb460/XT60+SPEC.pdf">
+          <mxCell vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#235691;fontStyle=1;" connectable="0">
+            <mxGeometry x="56" y="531" width="245" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="source-19" label="Aynı üretici PDF’sinin alternatif kopyası" link="https://store.comet.bg/download-file.php?id=30568">
+          <mxCell vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#235691;fontStyle=1;" connectable="0">
+            <mxGeometry x="308" y="531" width="245" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="source-20" label="AMASS XT60-M" link="https://www.china-amass.net/xt60-m-product/">
+          <mxCell vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#235691;fontStyle=1;" connectable="0">
+            <mxGeometry x="560" y="531" width="245" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="source-21" value="" vertex="1" parent="1" style="rounded=0;strokeColor=#161616;fillColor=#161616;" connectable="0">
+          <mxGeometry x="56" y="593" width="1008" height="1" as="geometry" />
+        </mxCell>
+        <mxCell id="source-22" value="KLS ELECTRONIC" vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#161616;fontStyle=1;" connectable="0">
+          <mxGeometry x="56" y="604" width="1008" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="source-23" value="XL4 çizimi, 1. sayfa H gövde, 2. sayfa krimp terminal, 3. sayfa S başlık. Kilit altta, A üst, B alt sıra. 01 sütunu üçgenle işaretli gövde ucundadır. Karşılıklı eşleşme yüzlerinde kodlar aynalanır. Mevcut ELV1 Revision J4 footprint’i JST PUD. KLS parçasının mekanik uyumu ve J4 pin numaralarıyla eşlemesi doğrulanmalıdır." vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="632" width="1008" height="55" as="geometry" />
+        </mxCell>
+        <object id="source-24" label="XL4 üretici çizimi" link="https://www.klsconnector.com/wp-content/uploads/20220615112531L-KLS1-XL4-2.00.pdf">
+          <mxCell vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#235691;fontStyle=1;" connectable="0">
+            <mxGeometry x="56" y="695" width="245" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="source-25" label="KLS seri bilgisi" link="https://www.klsconnector.com/2-00mm-pitch-jst-phsd-double-with-lock-type-wire-to-board-connector/">
+          <mxCell vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#235691;fontStyle=1;" connectable="0">
+            <mxGeometry x="308" y="695" width="245" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="source-26" label="KLS 2X10-H ürün kaydı" link="https://www.ozdisan.com/en/p/housing-connectors-307/kls-electronic-l-kls1-xl4-2-00-2x10-h-628025">
+          <mxCell vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#235691;fontStyle=1;" connectable="0">
+            <mxGeometry x="560" y="695" width="245" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <object id="source-27" label="KLS 2X10-S ürün kaydı" link="https://www.ozdisan.com/p/pcb-konnektorler-310/kls-electronic-l-kls1-xl4-2-00-2x10-s-628027">
+          <mxCell vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#235691;fontStyle=1;" connectable="0">
+            <mxGeometry x="812" y="695" width="245" height="26" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="source-28" value="Çizimler ölçek dışıdır. Gövde ve kontak detayları üretici teknik çizimlerinden sadeleştirilmiştir." vertex="1" parent="1" style="text;html=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;fontFamily=Helvetica;fontSize=12;fontColor=#161616;fontStyle=0;" connectable="0">
+          <mxGeometry x="56" y="781" width="1008" height="38" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
