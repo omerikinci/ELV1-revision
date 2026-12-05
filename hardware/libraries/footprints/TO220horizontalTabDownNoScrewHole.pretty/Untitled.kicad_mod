@@ -42,7 +42,7 @@
 			)
 		)
 	)
-	(property "Description" ""
+	(property "Description" "IRFB4110 TO-220 yatay, tab asagi: tab PCB ye lehimlenir (drain = pad 2 tab pedi + via), orta bacak kesilir; 3.5 mm NPTH vida deligi opsiyonel"
 		(at 0 0 0)
 		(unlocked yes)
 		(layer "F.Fab")
@@ -68,7 +68,7 @@
 			(justify mirror)
 		)
 	)
-	(attr smd)
+	(attr through_hole)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -5.24 6.37)
@@ -618,13 +618,28 @@
 		(layers "*.Cu" "*.Mask")
 		(uuid "773a301c-f897-40ee-b72c-76754e212cd1")
 	)
-	(pad "1" thru_hole rect
-		(at -2.66 10.16 90)
-		(size 1.905 2)
-		(drill 1.1)
-		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
-		(uuid "0777a823-6fc5-4f05-ac01-44c37be98578")
+	(pad "2" smd custom
+		(at -0.12 0)
+		(size 1 1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_paste_margin_ratio -0.2)
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts (xy 0 -10.35) (xy -4.61 -10.35) (xy -4.61 5.96) (xy 0 5.96) (xy 0 -4.25) (xy -0.3907 -4.2842) (xy -0.7695 -4.3857) (xy -1.125 -4.5514) (xy -1.4463 -4.7764) (xy -1.7236 -5.0537) (xy -1.9486 -5.375) (xy -2.1143 -5.7305) (xy -2.2158 -6.1093) (xy -2.25 -6.5) (xy -2.2158 -6.8907) (xy -2.1143 -7.2695) (xy -1.9486 -7.625) (xy -1.7236 -7.9463) (xy -1.4463 -8.2236) (xy -1.125 -8.4486) (xy -0.7695 -8.6143) (xy -0.3907 -8.7158) (xy 0 -8.75))
+				(width 0)
+				(fill yes)
+			)
+			(gr_poly
+				(pts (xy 0 -10.35) (xy 4.61 -10.35) (xy 4.61 5.96) (xy 0 5.96) (xy 0 -4.25) (xy 0.3907 -4.2842) (xy 0.7695 -4.3857) (xy 1.125 -4.5514) (xy 1.4463 -4.7764) (xy 1.7236 -5.0537) (xy 1.9486 -5.375) (xy 2.1143 -5.7305) (xy 2.2158 -6.1093) (xy 2.25 -6.5) (xy 2.2158 -6.8907) (xy 2.1143 -7.2695) (xy 1.9486 -7.625) (xy 1.7236 -7.9463) (xy 1.4463 -8.2236) (xy 1.125 -8.4486) (xy 0.7695 -8.6143) (xy 0.3907 -8.7158) (xy 0 -8.75))
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "a6d2ad47-175c-4c80-9b53-4966b2f5fba6")
 	)
 	(pad "1" thru_hole rect
 		(at -2.66 10.16 90)
@@ -632,7 +647,7 @@
 		(drill 1.1)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "df495f31-c962-4aeb-8550-a541a0ebb655")
+		(uuid "0777a823-6fc5-4f05-ac01-44c37be98578")
 	)
 	(pad "2" thru_hole circle
 		(at -3.2 -9)
@@ -905,14 +920,6 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(uuid "35d1e85a-8455-4955-917f-ad4706c6e0dc")
-	)
-	(pad "3" thru_hole oval
-		(at 2.42 10.16 90)
-		(size 1.905 2)
-		(drill 1.1)
-		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
-		(uuid "d3a6230f-2f29-43ac-884c-3491196e81e4")
 	)
 	(embedded_fonts no)
 )

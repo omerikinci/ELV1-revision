@@ -1,6 +1,6 @@
 ===============================================================================
  ELV1 REVISION  |  FIRMWARE REHBERİ
- 29.11.2026  |  Hedef: STM32G071CBT6, LQFP48
+ 05.12.2026  |  Hedef: STM32G071CBT6, LQFP48
 ===============================================================================
 
 Bu rehber kaydedilmiş "ELV1 revision.kicad_sch" netlist'ini ve güncel
@@ -17,34 +17,62 @@ genişliği kullan. Ekranda gösterim için yuvarla, koruma hesabında ham
 1. DONANIM VE BESLEME
 -------------------------------------------------------------------------------
 
-DUT (test edilen kaynak):
- J6.2 → K1 NO → U22/U10 ortak source → F2 15 A → VCC LINE → U7/U8 → şöntler.
- J6.1 kart GND'sine bağlı. K1 DUT'un pozitif hattını ayırır.
- - U10 ve U22 IRFB4110. U5 TPSI3052'nin VSSS pini iki MOSFET'in ortak
-   source düğümünde. Her gate'e 22 Ω seri ve gate-source arasına 100 kΩ
-   bağlı. R98 (PXFR) 11 kΩ. Sağlıklı çift kapalıyken gövde diyotları ana
-   yük akımını iki yönde engeller.
- - U14 MCP6541, K1 sonrasındaki polariteyi denetler. U11'in çıkışı,
-   U5 EN = OUT CONTROL AND POLARITY_OK. DUT SENSE, bu çıkışın MCU'daki
-   geri okuması. Fiziksel iletimi ve kontak konumunu şöntler ve gerilim
-   ölçümleri ile değerlendir.
- - K1 HF115F/012-1ZS3, 12 V bobinli. J6.2 → pin 1, koruma yolu → pin 2,
-   pin 3 NC boş. Q3 bobini sürer. F2 bağımsız koruma olarak kalır.
+DUT (test edilen kaynak), azami 40 V:
+ J11.2 (DUT +) → F5 → X düğümü → K3 NO/COM → U28 → ortak source → U27
+ → VCC LINE → U7/U8 → şöntler. J11.1 kart GND'sine bağlı.
+ - F5, DC değerli sigorta (seçilen: Littelfuse 0476015.MRSN, 15 A,
+   125 VDC, 300 A DC kesme). Son çaredir; firmware ona güvenmez.
+ - X düğümünde D24 SMBJ51CA çift yönlü TVS ve U29 PC817C ters polarite
+   optokuplörü var. İkisi de K3 öncesinde, K3 açıkken de çalışır.
+ - K3 HF115F/012-1ZS3, 12 V bobinli, PB8 → R43 → Q8 ile sürülür. Pin 1
+   (NO) X'e, pin 2 (COM) U28 drain'ine bağlı, pin 3 (NC) boş. Kontak
+   40 V DC'de yük akımını güvenle kesemez: K3 her zaman akımsız açılıp
+   kapanır, yalnızca acil durumda son çaredir.
+ - U27 ve U28 IRFB4110, ortak source'lu sırt sırta çift. U19 TPSI3052
+   üç kablolu modda sürer. VSSS ortak source'ta, VDRV–VSSS arasında
+   R153 100 kΩ, her gate'te 22 Ω seri. R151 11 kΩ %1 (PXFR, %40 duty).
+   Kapalıyken U28 ileri yönü (DUT → yük), U27 ters yönü keser. Böylece
+   yük MOSFET'lerinden biri kısa devre olsa bile ana akım kesilebilir.
+ - TPSI3052 EN: PB12 → R159 22 kΩ → EN, R150 220 kΩ GND'ye. PB12 HIGH
+   iken EN ≈ 3,0 V (VIH = 2,31 V). Optokuplör iletirse EN'i D27
+   üzerinden ~0,6–0,8 V'a çeker (VIL = 0,99 V). Bu, firmware'den
+   bağımsız donanım kesmesidir.
+ - Ters polarite algılama: X negatife inince GND → R88 → R155 (2 ×
+   4,7 kΩ) → D25 → U29 LED → X yolundan akım akar. U29 kollektörü
+   D27 ile EN'i, R89 100 Ω ile PB1'i (POLARITY_OK) LOW'a çeker. PB1'in
+   pull-up'ı harici R161 100 kΩ; MCU dahili pull-up/pull-down
+   kullanılmaz. Yaklaşık eşikler:
+     K3 açık, PB1 için: tipik −2,1 V, en kötü −3,4 V.
+     Çalışırken, EN'i kesmek için: tipik −3,2 V, en kötü −5 V.
+   Bu eşiğin altındaki küçük ters gerilim (kör bölge) algılanmaz.
+   Firmware bunu negatif şönt akımından yakalar (bölüm 6).
+ - Gerilim bölücüleri: hepsi 47 kΩ / 3,3 kΩ %0,1, k = 0,065606.
+   * LOAD VOLTAGE IN: J11.2'den, F5 ve K3 öncesi. R105 1 kΩ + C74
+     22 nF → U21 AIN0. R162 1 kΩ + C40 10 nF → PA3. D26 BAS70-04
+     clamp. K3 açıkken de DUT'u görür.
+   * RELAY BACK READ: K3 COM (U28 drain) → R107 → U21 AIN2.
+   * MOS BACK READ: VCC LINE → R106 → U21 AIN1.
+ - Ön test bias'ı: +3,3 V → R160 47 kΩ → D29 → VCC LINE. Her şey
+   kapalıyken VCC LINE ≈ 1,47 V, MOS BACK READ ≈ 95 mV. Bu sayede yük ve
+   koruma MOSFET'lerinin kısa devresi, DUT'a enerji vermeden yakalanır
+   (bölüm 3).
+ - Güç yolunda kondansatör yok. K3 kapalıyken kaynak çıkarılırsa
+   LOAD VOLTAGE IN hızla düşer (PA3 RC ≈ 41 µs).
  - DS18B20 bağlantıları J4.18, J7 ve J10 (bölüm 7). Pil kapasite testi
-   de diğer DUT testleri gibi J6'dan yapılır.
- - J5 ön panel BNC ölçüm çıkışı, yalnızca donanım. J6.2 (DUT +, K1
-   öncesi) → R136 5,1 kΩ → BNC merkez. BNC gövde → R135 100 Ω ∥ C91
-   100 nF ∥ D18/D19 (SS14, ters paralel) → F3 FSMD010-1206-R PTC → GND.
-   MCU bu hattı okumaz. Ayrıntılar mekanik rehberin 8. bölümünde.
+   de diğer DUT testleri gibi J11'den yapılır.
+ - J5 ön panel BNC ölçüm çıkışı, yalnızca donanım. J11.2 (DUT +, F5
+   öncesi) → R136 5,1 kΩ 0,5 W → BNC merkez. BNC gövde → R135 100 Ω ∥
+   C91 100 nF ∥ D18/D19 (SS14, ters paralel) → F3 FSMD010-1206-R PTC →
+   GND. MCU bu hattı okumaz. Ayrıntılar mekanik rehberin 8. bölümünde.
 
 Yardımcı besleme (J1):
- - J1.1 pozitif uç, D1 (10A10) ve F1 (2 A gecikmeli) üzerinden
+ - J1.1 pozitif uç, D1 (SK56 Schottky) ve F1 (2 A gecikmeli) üzerinden
    /20V'a gider. D1'in anodu J1.1, katodu F1 tarafında. J1.2 kart
    GND'sine doğrudan bağlı. Ters polaritede D1 besleme akımını
    bloke eder. Doğru polaritede diyot düşümü ve ısınması ölçülecek.
  - J1 DC INPUT, dahili Mean Well LRS-50-24'ün DC çıkışından beslenir.
-   V+ J1.1, V− J1.2. F1 sonrasında /20V hattında C3 100 µF 50 V
-   elektrolitik, C16/C45 10 µF ve C20/C49 100 nF var. D1, C3'ü ters
+   V+ J1.1, V− J1.2. F1 sonrasında /20V hattında C3 470 µF 50 V
+   elektrolitik (güç kesintisinde kapatma süresi için, bölüm 6), C16/C45 10 µF ve C20/C49 100 nF var. D1, C3'ü ters
    polariteden de korur. Panel ve isteğe bağlı harici DC kablajı için mekanik rehberin
    7. bölümüne bak.
  - U6 TPS54302 → 5 V, U17 TPS54302 → 12 V, U3 AP2112K → 3,3 V.
@@ -53,7 +81,7 @@ Yardımcı besleme (J1):
  - TPS54302 için üreticinin önerilen VIN üst sınırı 28 V. LRS-50-24'ün
    çıkış potu 28,8 V'a kadar çıkabilir; 24 V'ta bırak. Kaynağın ayarı, toleransı, açılış tepesi ve yükteki dibi ölçülecek.
    Yardımcı besleme alt eşiği, 12 V hattının ve gate sürüşünün marjıyla
-   belirlenecek. Harici test kaynağının J6'daki 30 V sınırı ayrı.
+   belirlenecek. Harici test kaynağının J11'deki 40 V sınırı ayrı.
  - USB şarj U16 SY6280, R60 = 6,8 kΩ ile nominal 1 A. PA15 yalnızca
    etkinleştirir. Varsayılan kapalı. Şarj, fanlar ve ESP darbe akımı
    birlikteyken yardımcı besleme doğrulanacak.
@@ -77,16 +105,15 @@ Yardımcı besleme (J1):
  10   PF2/NRST    Donanım reseti                SW3, J8.4
  11   PA0         USART4_TX AF4                R85 → ESP GPIO20 (RX)
  12   PA1         USART4_RX AF4                R86 ← ESP GPIO21 (TX)
- 13   PA2         DUT SENSE, GPIO giriş        HIGH = TPSI3052 EN komutu
- 14   PA3         LOAD VOLTAGE, ADC1_IN3       K1 sonrası gerilim
+ 14   PA3         LOAD VOLTAGE IN, ADC1_IN3    J11 gerilimi, analog watchdog
  15   PA4         20V SENSE, ADC1_IN4          Yardımcı besleme
  17   PA6         BUZZER1, TIM16_CH1 PWM      Q4 → BZ1
  18   PA7         BUZZER2, TIM14_CH1 PWM      Q6 → BZ2
  19   PB0         STATUS LED                  D13, HIGH = yanar
- 20   PB1         POLARITY_OK, EXTI1          U14, düşen kenar = ters algılama
+ 20   PB1         POLARITY_OK, EXTI1          U29, LOW = ters; pull yok (R161)
  22   PB10        FAN CONTROL 2               Q2 → J3 FAN2, HIGH = aç
  23   PB11        DS18B20 DQ, open-drain      J4.18, J7.1 ve J10.1
- 24   PB12        OUT CONTROL                 HIGH = açma isteği, reset LOW
+ 24   PB12        OUT CONTROL                 HIGH = U27/U28 aç, reset LOW
  25   PB13        Encoder A, EXTI13           Aktif LOW
  26   PB14        Encoder B, EXTI14           Aktif LOW
  27   PB15        Encoder SW, EXTI15          Aktif LOW
@@ -101,9 +128,13 @@ Yardımcı besleme (J1):
  44   PB5         TACT2, TIM3_CH2 capture     J3.1, FAN2 tach
  45   PB6         USART1_TX                   CH340G RXD
  46   PB7         USART1_RX                   CH340G TXD
- 47   PB8         RELAY CONTROL               HIGH = bobin enerjili, reset LOW
+ 47   PB8         RELAY CONTROL               Q8 → K3, HIGH = çekili, reset LOW
  48   PB9         FAN CONTROL 1               Q5 → J2 FAN1, HIGH = aç
 
+ - PA2, PA5, PA8, PB2, PB3, PC13–PC15 ve PD0–PD3 boş. Eski DUT SENSE
+   (PA2) kaldırıldı; U27/U28 iletimi MOS BACK READ ile doğrulanır.
+ - Hiçbir girişte MCU dahili pull-up/pull-down kullanılmaz. Gereken her
+   bias şemada harici dirençle var. PB1 düz giriş (GPIO_NOPULL).
  - J2/J3: pin 1 tach, pin 2 +12 V, pin 3 anahtarlanan fan dönüşü.
  - J8 PROGRAM PINS (Molex 5 pin): 1 +3,3 V, 2 SWDIO, 3 SWCLK, 4 NRST,
    5 GND.
@@ -132,6 +163,12 @@ Yardımcı besleme (J1):
    oluşur. ADS/DAC örnekleme bütçesinde LCD trafik süresi var.
  - IWDG'yi başlat ve ölçüm/kontrol döngüsü sağlıklı ilerlediğinde besle.
    Watchdog ve brownout sonrasında yük kendiliğinden açılmasın.
+ - BOR'u option byte ile etkinleştir (FLASH_OPTR BOR_EN, en yüksek
+   BORR/BORF seviyesi; değerleri RM0444'ten doğrula). Kart kapalıyken
+   J11'de DUT varsa LOAD VOLTAGE IN bölücüsü D26 üzerinden 3,3 V hattını
+   ~0,8 mA ile besleyebilir. R163 1 kΩ boşaltma direnci hattı ~0,6 V'ta
+   tutar. BOR, ek güvence olarak MCU'nun yarım beslemede çalışmaya
+   başlamasını engeller. Flash yazma/silme yalnızca VDD normalken.
 
 -------------------------------------------------------------------------------
 3. AÇILIŞ VE KULLANICI DURUŞU
@@ -142,22 +179,52 @@ Yardımcı besleme (J1):
 2. ADC1 kalibrasyonunu yap. Kalibrasyon kaydını ve zorunlu sensörleri
    kontrol et. DAC çıkışını sıfırla. DAC EEPROM'unda başlangıç kodu 0
    olmalı; programlama/serviste doğrula. Her açılışta EEPROM yazma.
-3. K1 açıkken U23 ve ADS2 kararlı olduktan sonra AIN2 ile J6'yı oku.
-   Geçerli ve doğru polaritede 1–30 V, sağlıklı yardımcı besleme ve
-   kullanıcı başlatma isteği varsa K1'i çek. Kontak oturunca K1 sonrası
-   LOAD VOLTAGE ve POLARITY_OK'u doğrula.
-4. PB12=HIGH yap, DUT SENSE'i kontrol et. Sürücü ve MOSFET'ler için
-   ölçülmüş yerleşme süresini bekle. Bu süre boyunca PC6=HIGH ve DAC=0.
-5. Akım hedefi sıfırdayken AIN3/AIN1 ile F2 yolunu doğrula (bölüm 4).
-   Ardından PC6=LOW yap ve akımı sıfırdan hedefe rampala.
+3. TPSI3052 sekonder rayları (CDIV1 1 µF / CDIV2 4,7 µF) açılıştan sonra
+   onlarca ms'de dolar. Açılıştan sonra ilk PB12=HIGH'dan önce en az
+   100 ms bekle.
 
-Örnek, 12 V kaynak ve 3 A hedef: AIN2 K1 açıkken +12 V okur → K1 çekilir
-→ K1 sonrası gerilim/polarite doğrulanır → U10/U22 açılır → F2 yolu
-doğrulanır → akım 3 A'e rampalanır. −12 V, 0 V veya +40 V ile açılış doğrulanmaz; K1 açık kalır.
+Yük verme sırası (her başlatmada, bölüm 4'teki eşiklerle):
+
+Adım 0, her şey kapalı (PB8=LOW, PB12=LOW, PC6=HIGH, DAC=0):
+ - LOAD VOLTAGE IN 1–40 V ve PB1 HIGH olmalı.
+   * PB1 LOW ve LOAD VOLTAGE IN < 1 V: ters bağlantı. Uyar, başlatma.
+   * 40 V üstü: aşırı gerilim. Uyar, başlatma.
+   * 1 V altı ve PB1 HIGH: DUT yok veya çok düşük gerilim.
+ - RELAY BACK READ ≈ 0 olmalı (< ~15 mV ADC girişinde).
+   * DUT gerilimi okunuyorsa: K3 kontağı yapışmış.
+   * ~42–44 mV okunuyorsa: U27 kısa devre (ön test akımı U27 ve U28
+     gövde diyotu üzerinden R118/R119'a akar).
+   Her iki durumda arızayı kilitle, başlatma.
+ - MOS BACK READ, ön test penceresinde (~80–115 mV, nominal 95 mV)
+   olmalı.
+   * < ~45 mV: yük MOSFET'i (U7/U8) kısa devre veya VCC LINE GND'ye
+     kaçak.
+   * Pencere üstü: bölücü (ör. R104) kopuk veya bias hatası.
+   Pencereyi kalibrasyonda kaydedilen sağlıklı değere göre daralt.
+Adım 1, K3'ü çek (PB8=HIGH), 20–50 ms bekle (çekme süresi ≤ 15 ms):
+ - RELAY BACK READ ≈ LOAD VOLTAGE IN olmalı. Değilse F5 atık veya K3
+   kontağı kapanmıyor; K3'ü bırak, başlatma.
+ - MOS BACK READ ön test seviyesinde kalmalı. DUT gerilimine (~0,7 V
+   eksiğine) çıkarsa U28 kısa devre; K3'ü bırak, arızayı kilitle.
+Adım 2, PB12=HIGH (U27/U28 aç), ölçülmüş yerleşme süresi kadar bekle:
+ - MOS BACK READ ≈ LOAD VOLTAGE IN olmalı. Değilse PB12=LOW, K3'ü
+   akımsız bırak, "koruma anahtarı açılmadı" bildir.
+Adım 3, PC6=LOW yap ve akımı sıfırdan hedefe rampala.
+
+Örnek, 12 V kaynak ve 3 A hedef: LOAD VOLTAGE IN 12 V, PB1 HIGH, ön
+test penceresi sağlam → K3 çekilir → RELAY BACK 12 V → U27/U28 açılır →
+MOS BACK 12 V → akım 3 A'e rampalanır. −12 V, 0 V veya 45 V ile açılış
+yapılmaz; K3 açık kalır.
 
 Normal durdurma: PC6=HIGH ve DAC=0 → iki şöntten taze örnekle sıfır
-akımı doğrula → PB12=LOW ile U10/U22'yi kapat → PB8=LOW ile K1'i bırak.
-Şönt akımı ayrılan sürede düşmezse bölüm 6'daki arıza sırasına geç.
+akımı doğrula → PB12=LOW ile U27/U28'i kapat → PB8=LOW ile K3'ü akımsız
+bırak. Şönt akımı ayrılan sürede düşmezse bölüm 6'daki arıza sırasına
+geç.
+
+Çalışırken teşhis (öneri): LOAD VOLTAGE IN − RELAY BACK READ farkı,
+F5 + K3 kontağı + iz direncinin akımla çarpımıdır. Fark ölçülmüş
+sağlıklı değerin belirgin üstüne çıkarsa (kötü kontak, ısınan sigorta)
+uyar. Eşik prototipte belirlenecek.
 
 -------------------------------------------------------------------------------
 4. ÖLÇÜM VE SETPOINT
@@ -171,47 +238,44 @@ U9 ADS1115 #1 (0x48), Kelvin akım ölçümü:
    düzeltilir. Toplam = I1 + I2. 6 A/kanal analog ölçek örneğidir.
  - NT1–NT4 Kelvin bağlantılarıdır. Akım paylaşımını iki şöntten izle.
 
-U21 ADS1115 #2 (0x49), giriş gerilimleri:
- - AIN0: K1 sonrası LOAD VOLTAGE, PA3 ile aynı düğüm.
- - AIN1: VLINE DIV, F2 sonrasındaki VCC LINE.
- - AIN2: DUT PRE SENSE, K1 öncesindeki J6.2, TLP222A (U23) üzerinden.
-   U23 ADS2 VDD ile açılır, kart enerjisizken ölçüm kolunu ayırır.
- - AIN3: F2 IN DIV, U10 drain ile F2 giriş kontağı arasındaki düğüm.
-   R133 47 kΩ ve R134 3,3 kΩ (%0,1) bölücüsünden, R108/C78 filtresiyle
-   okunur.
- - Dört giriş tek uçlu okunur. Her girişin kendi 22 nF GND filtresi var.
-   AIN0/AIN1 arasındaki C76 ve AIN2/AIN3 arasındaki C80 kaldırıldı.
- - Tek uçlu MUX sırası AIN0=100, AIN1=101, AIN2=110, AIN3=111.
-   LOAD VOLTAGE, VLINE ve F2 IN DIV için nominal k = 3,3 / (47 + 3,3) = 0,065606.
-   PGA ±2,048 V (010) için 62,5 µV/LSB, yaklaşık 0,953 mV/LSB DUT
-   ölçeğinde. Bu PGA ile bölücülü kanallar yaklaşık 31,2 V'ta doyar.
-   Doyum bir geçersiz/üst sınır olayıdır.
- - AIN2 için şemadaki R130=150 kΩ, R131=10 kΩ, R132=4,7 kΩ ile nominal
-   V_AIN2 = 0,31305 × V_ADS2_VDD + 0,02087 × V_DUT. Besleme 3,3 V iken
-   0 V yaklaşık 1,03 V, ±30 V yaklaşık 0,41–1,66 V. J6 boşta R129 ve
-   bölücünün ofseti ölçülür. AIN2 ofseti ve eğimi ayrıca kalibre edilir.
- - ±60 V yanlış bağlantı hedefi, mevcut ölçüm kolunda doğrulanmış
-   değildir. 220 kΩ R130 ve daha yüksek bloklama gerilimli PhotoMOS
-   değerlendirilmiş adaylardır. Şemadaki U23 ve R130 yukarıdaki gibidir.
-   30 V üzeri DUT, yük etkinleştirme için geçersizdir.
- - F2 açık devre kontrolü: K1 ve U10/U22 etkinleştikten ve düğümler
-   yerleştikten sonra, yük hedefi sıfırdayken AIN3 (F2 öncesi) ve AIN1
-   (F2 sonrası) için taze ölçümler al. AIN3'te geçerli kaynak gerilimi
-   varken AIN1 sıfıra yakın kalıyorsa “F2 / sigorta yolu açık” bildir
-   ve yükü etkinleştirme. Bu ölçüm sigorta kontağını ve bağlantısını da
-   kapsar. İki taraf da düşükse açılmayan koruma yolu, kaynak düşüşü
-   veya geçersiz örnek olasılığını değerlendir. Karar eşikleri ve
-   yerleşme süresi prototipte ölçülecek. K1 açıkken kaynak varlığını
-   AIN2'den oku.
+U21 ADS1115 #2 (0x49, ADDR = VDD), koruma bloğu gerilimleri:
+ - AIN0: LOAD VOLTAGE IN, J11.2 (F5 ve K3 öncesi). PA3 ile aynı bölücü.
+ - AIN1: MOS BACK READ, VCC LINE (U27/U28 sonrası).
+ - AIN2: RELAY BACK READ, K3 COM / U28 drain (F5 ve K3 sonrası).
+ - AIN3 GND'ye bağlı, kullanılmaz.
+ - Üç giriş tek uçlu okunur (MUX AIN0=100, AIN1=101, AIN2=110), her
+   birinde 22 nF GND filtresi var. Nominal k = 3,3 / (47 + 3,3) =
+   0,065606.
+ - PGA seçimi:
+   * Gerilim ölçümü: ±4,096 V (001), 125 µV/LSB, DUT ölçeğinde
+     ~1,9 mV/LSB. 40 V'ta giriş 2,62 V. ±2,048 V (010) kullanma:
+     31,2 V'ta doyar.
+   * Adım 0 ön test (AIN1/AIN2 onlarca mV): ±0,256 V (101), 7,8 µV/LSB.
+     Giriş PGA aralığını aşarsa sonuç doyar; giriş VDD'yi aşmadıkça
+     zarar yok.
+   Doyum her zaman geçersiz/üst sınır olayıdır.
+ - Ters bağlantıda AIN0 negatife iner (D26 clamp ile yaklaşık
+   −0,3/−0,45 V). R105 1 kΩ giriş akımını sınırlar. Bu sırada U21'in
+   diğer kanal okumaları da bozulabilir; ters bağlantıda U21
+   ölçümlerini geçersiz say ve PB1'e güven.
 
 STM32 ADC:
  - HAL_ADCEx_Calibration_Start çağrısını ADC ölçümlerinden önce çalıştır.
    VREFINT ile VDDA'yı uygun örnekleme süresinde ölç. Gerçekçi olmayan
    VDDA değeri ölçüm hatasıdır.
- - PA3 = LOAD VOLTAGE. PA4 = /20V, R112 100 kΩ / R113 12 kΩ, nominal
-   k=0,10714. Ham değeri VDDA, bölücü katsayısı ve kalibrasyonla çevir.
-   PA3, K1 çekiliyken hızlı üst sınır izlemede kullanılabilir; analog
-   RC ve yazılım tepki süresini tezgâhta ölç.
+ - PA3 = LOAD VOLTAGE IN (R162 1 kΩ + C40 10 nF, kaynak direnci
+   ~4,1 kΩ, τ ≈ 41 µs). PA4 = /20V, R112 100 kΩ / R113 12 kΩ, nominal
+   k=0,10714, C82 10 nF (τ ≈ 0,11 ms). Ham değeri VDDA, bölücü
+   katsayısı ve kalibrasyonla çevir.
+ - PA4 de ikinci bir analog watchdog (AWD2) ile sürekli izlenir; güç
+   kesintisi algılaması bölüm 6'da. PA3 ve PA4 sürekli tarama
+   (continuous scan) ile dönüştürülür; AWD1 PA3'e, AWD2 PA4'e atanır.
+ - PA3 bağlantı kaybı ve aşırı gerilim için ADC analog watchdog (AWD1)
+   ile sürekli izlenir. ADS1115 bunun için yavaş (~1,2 ms/dönüşüm).
+   * Alt eşik: DUT ~1 V (pinde ~66 mV).
+   * Üst eşik: DUT ~41 V (pinde ~2,69 V).
+   Watchdog kesmesi bölüm 5'teki "gerilim kaybı" işlemini başlatır.
+   Analog RC ve yazılım tepki süresini tezgâhta ölç.
 
 Örnekleme:
  - Single-shot modda her MUX değişiminde yeni dönüşüm başlat. Dönüşüm
@@ -247,17 +311,36 @@ Akım setpoint'i:
    kimyayı, seri hücre sayısını, akımı ve kesme gerilimini onaylat.
    Alt eşiğe inince deşarjı bitir. Seri pakette toplam gerilim, tek tek
    hücreleri göstermez. Taze ölçümlerle mAh, Wh ve süreyi hesapla.
- - Gerilim düşüşü, profil ayarı: "Testi bitir" veya "Sonraki darbeyi
-   bekle". Pil testinde bitir. Darbe testinde 0 V, normal bekleme
-   aralığı olabilir. Akımın kesildiği doğrulanırsa K1 çekili kalabilir;
-   U10/U22 kapalı ve akım hedefi sıfır kalır.
- - Darbe geri gelince ve test hâlâ etkinse geçerli gerilim/polariteyi
-   doğrula, U10/U22'yi aç, yerleşme sonrası akımı sıfırdan rampala.
-   K1 bırakılmışsa tam açılış sırasını çalıştır. Alt çalışma eşiği,
-   yeniden başlama histerezisi ve kararlılık süresi testle belirlenir.
- - Örnek: 30 V bir dakika → 0 V → yeniden 30 V. Bekleme modunda test
-   aynı oturumda devam eder. Kullanıcı durdurursa yeni darbeyi
-   etkinleştirme. İlk darbede K1 ve akım rampası nedeniyle gecikme var.
+ - Gerilim kaybı (PA3 watchdog alt eşiği, yük açıkken):
+   1. Hemen PC6=HIGH ve DAC=0. Akım hedefi sıfırlanır.
+   2. Menü ayarı "Gerilim kesilince koruma MOSFET'lerini kapat":
+      * Evet (varsayılan): 100 ms içinde gerilim geri gelmezse
+        PB12=LOW, ardından K3 akımsız bırakılır ve Adım 0'a dönülür.
+        Kullanıcının 100 ms içinde kabloyu çıkarıp ters takması zor
+        olduğu için bu süre seçildi. Ters takılırsa U29 donanımdan
+        EN'i keser, U27 ters akımı engeller.
+      * Hayır (ESC vb. değişken kaynaklar): U27/U28 açık ve K3 çekili
+        kalır, akım sıfırda bekler. Gerilim geri gelince polarite
+        (PB1) ve LOAD VOLTAGE IN ≈ MOS BACK READ doğrulanır ve akım
+        sıfırdan rampalanır. Bu ayar seçilirken uyarı göster: "Ters
+        bağlantıda koruma yalnızca donanım kesmesine ve negatif akım
+        algılamasına kalır."
+   3. Profil ayarı "Testi bitir" ise (pil testi gibi) ayardan bağımsız
+      normal durdurma sırası uygulanır.
+ - ESC notları:
+   * Yalnızca fırçalı ESC çıkışı desteklenir. Fırçasız (3 faz) ESC
+     çıkışı DC değildir; bağlanmamalı.
+   * PWM'li çıkışta gerilim ve akım ölçümlerinin ortalamasını al,
+     tek örnekle karar verme.
+   * Low-side anahtarlamalı ESC'de DUT− ESC'nin anahtarlanan ucudur.
+     DUT− kart GND'sine bağlı olduğundan USB ve BNC toprağı üzerinden
+     ESC'nin anahtarı by-pass edilebilir veya toprak akımı akabilir.
+     Kullanıcıyı uyar.
+ - Örnek: 30 V bir dakika → 0 V → yeniden 30 V. "Hayır" ayarında test
+   aynı oturumda devam eder. "Evet" ayarında 100 ms sonra K3 bırakılır;
+   gerilim geri gelince tam yük verme sırası (Adım 0–3) çalışır. Kullanıcı
+   durdurursa yeni darbeyi etkinleştirme. Alt çalışma eşiği, yeniden
+   başlama histerezisi ve kararlılık süresi testle belirlenir.
  - 1 V, doğru bağlanmış DUT'u tanıma hedefidir. Regüle edilebilen en
    düşük gerilim, ayarlanan akıma göre prototipte ölçülür.
 
@@ -268,7 +351,7 @@ CC Akım Senaryosu (planlanan):
    Örnek: 4 A / 1 s → 3 A / 10 s → 0 A / 0,5 s.
  - Zaman damgasıyla ilerle. Bekleme çağrısı kullanmadan mevcut CC
    döngüsüne hedef gönder. 0 A adımında akım hedefini sıfırla,
-   profil çalışmaya devam eder. Normal adım geçişleri K1'i çevrimlemez.
+   profil çalışmaya devam eder. Normal adım geçişleri K3'ü çevrimlemez.
  - Ekranda adım numarası, kalan süre, hedef ve ölçülen akımı göster.
    Kullanıcı durdurursa veya koruma tetiklenirse senaryoyu sonlandır
    ve mevcut kapatma sırasına geç. Son adımda akım güvenli şekilde
@@ -281,33 +364,78 @@ CC Akım Senaryosu (planlanan):
 6. KORUMALAR VE KRİTİK ARIZA
 -------------------------------------------------------------------------------
 
- - Ters polarite: K1 açıkken AIN2 üzerinden açılışı engelle. K1
-   çekiliyken U14 ve U11, TPSI3052 EN'i donanımdan kesebilir. PB1
-   düşen kenarından firmware de güvenli çıkışları uygular.
+ - Ters polarite: K3 açıkken PB1 LOW ve LOAD VOLTAGE IN < 1 V ise
+   açılışı engelle. Çalışırken U29, TPSI3052 EN'i D27 üzerinden
+   donanımdan keser. PB1 düşen kenarında (EXTI1) firmware de hemen
+   PB12=LOW, PC6=HIGH, DAC=0 uygular.
+ - Negatif şönt akımı (iki şöntten biri sıfır bandının altında): her
+   modda ve her ayarda hemen PB12=LOW, PC6=HIGH, DAC=0. Kör bölgedeki
+   küçük ters gerilim (ör. ters takılmış tek Li-ion hücre) optokuplörü
+   tetiklemeyebilir. Bu durumda akım yük MOSFET'lerinin gövde
+   diyotlarından ters yönde akar; bunu yalnızca bu kontrol yakalar.
  - Aşırı gerilim, akım, güç, sıcaklık, kanal dengesizliği, fan durması,
    yardımcı besleme düşmesi ve zorunlu ölçüm kaybını değerlendir.
-   1–30 V DUT hedef aralığı, 10 A ve yaklaşık 150–160 W tasarım hedefleri.
+   1–40 V DUT hedef aralığı, 10 A ve yaklaşık 150–160 W tasarım hedefleri.
+   40 V üstü yük verme için geçersizdir. D24 SMBJ51CA ~57 V üstünde
+   iletir; sürekli aşırı gerilimde F5 atar.
    Nihai sınırlar kanal akımı, IRFP260N DC SOA, soğutucu, kablo,
    konnektör ve test sonuçlarına göre belirlenir. Eski sabitleri taşıma.
  - Kısa devre veya kritik arıza: PC6=HIGH ile akım hedefini sıfırla,
-   PB12=LOW ile U10/U22'yi hemen kapat. GPIO, DAC/I2C ve arayüz
+   PB12=LOW ile U27/U28'i hemen kapat. GPIO, DAC/I2C ve arayüz
    işlemlerini beklemez. Sağlıklı seri MOSFET çifti, yük MOSFET'lerinden
    biri kısa devre olsa bile ana akımı kesebilir.
- - Taze iki şönt ölçümüyle kesmeyi doğrula. Akım sıfır bandına inerse K1
+ - Taze iki şönt ölçümüyle kesmeyi doğrula. Akım sıfır bandına inerse K3
    akımsız bırakılır. Akım sürerse veya kritik durumda kısa doğrulama
-   süresinde kesildiği doğrulanamazsa K1 son çaredir. Acil fiziksel
-   ayırma kararı verildiği anda PB8=LOW uygula. F2, kullanıcı, ekran
-   ve buzzer komutları PB8'i geciktirmesin.
- - K1 acil ayırmasına gidildiğinde arızayı kilitle, iki buzzer ile
+   süresinde kesildiği doğrulanamazsa K3 son çaredir. Acil fiziksel
+   ayırma kararı verildiği anda PB8=LOW uygula. Kullanıcı, ekran ve
+   buzzer komutları PB8'i geciktirmesin.
+ - K3 acil ayırmasına gidildiğinde arızayı kilitle, iki buzzer ile
    sabit güçlü alarmı başlat ve ekranda "DUT güç kaynağını hemen ayırın"
-   göster. Kontak bırakma süresinden sonra şöntleri tekrar kontrol et.
-   Sıfır akım mekanik kontak geri bildirimi yerine geçmez. DC arıza
-   akımında kontak kapasitesi ve F2'nin açma süresi ayrıca sınırlayıcıdır.
+   göster. Kontak bırakma süresinden (≤ 8 ms) sonra şöntleri ve
+   RELAY BACK READ'i tekrar kontrol et. K3 bırakıldığı hâlde RELAY BACK
+   READ DUT gerilimini gösteriyorsa kontak yapışmıştır. DC arıza
+   akımında kontak kapasitesi ve F5'in açma süresi ayrıca sınırlayıcıdır.
  - Ters polarite, aşırı gerilim ve kritik ölçüm kaybı darbe bekleme
    modunu keser. Kullanıcı onayı ve geçerli ölçümle ancak güvenli bir
    başlangıç yapılabilir. Reset/watchdog sonrasında otomatik yük verme.
- - Ani yardımcı enerji kesilmesinde yazılımın normal kapatma sırasını
-   tamamlayacağı varsayılmaz. Testte K1 ve her iki VGS zamanlamasını ölç.
+
+Güç kesintisi (şebeke kesilmesi veya ön panel DC anahtarının yük
+altında kapatılması):
+ - Ön DC anahtarı J1'i anında keser. Şebeke kesintisinde LRS-50 çıkışı
+   tam yükte ~30 ms daha 24 V verir (230 VAC, datasheet). Sonrası her
+   iki durumda aynıdır: /20V hattında yalnızca C3 470 µF ve C16/C45
+   kalır, D1 geri beslemeyi engeller.
+ - Kart 5–10 W çekerken yaklaşık süreler:
+   * 24 V'tan 20 V algılama eşiğine iniş: ~4–8 ms.
+   * 20 V'tan 12 V regülatörünün tutamadığı ~13 V'a iniş: ~5–11 ms
+     daha. Sonra 12 V düşer: op-amp gate sürüşü ve K3 bobini kontrolsüz
+     kapanır.
+   * Gereken kapatma süresi < 0,1 ms. Süre bol; kapasiteyi büyütmek
+     gerekmez.
+ - Algılama: PA4 AWD2 alt eşiği. Açılışta 20V SENSE'in ölçülen
+   değerinin ~%85'i, en az 20 V (pinde ~2,14 V). Eşiği açılışta
+   ölçülen değere göre koy; LRS potu 21,6–28,8 V arası ayarlanabilir.
+ - AWD2 kesmesi en yüksek öncelikte, sırayla ve beklemeden:
+   1. PC6=HIGH ve PB12=LOW (akım hedefi donanımdan sıfır, U27/U28
+      kesilir). İkisi ardışık iki register yazmasıdır; araya başka
+      işlem koyma.
+   2. PB9/PB10 fanlar ve PA15 USB şarj kapatılır (kalan enerji uzar).
+   3. DAC=0 (I2C, kesme dışında yapılabilir).
+   4. PB8=LOW: K3 akımsız bırakılır.
+   5. İstenirse test özeti flash'a yazılır. Silme ~20–40 ms sürdüğü
+      için kayıt sayfası normal çalışmada önceden silinmiş tutulur;
+      kesintide yalnızca birkaç 64 bitlik yazma yapılır (her biri
+      ~0,1 ms). Yazmadan önce VDD'nin hâlâ normal olduğunu kontrol et.
+   6. "Güç kesildi" durumu kilitlenir. /20V geri gelse bile yük
+      kendiliğinden açılmaz; kullanıcı yeniden başlatır.
+ - Firmware çalışmazsa donanım sırası: 12 V düşünce yük MOSFET'lerinin
+   gate sürüşü kaybolur, akım kontrolsüz azalır. TPSI3052, VDDP (3,3 V)
+   UVLO altına inince VDRV'yi ~300 µs içinde kendiliğinden LOW yapar
+   (datasheet s.11 tHL_VDRV_PD, s.21). Bu güvenli ama sıralaması
+   garanti değil; asıl koruma AWD2'dir.
+ - Testte ön DC anahtarını yük altında (ör. 30 V, 10 A) kapat. PA4
+   eşiğinden PB12'ye gecikmeyi, her iki VGS'yi, şönt akımını ve K3
+   bırakma anını osiloskopla ölç. Akım K3 açılmadan önce sıfır olmalı.
 
 -------------------------------------------------------------------------------
 7. SICAKLIK, FANLAR, ARAYÜZ VE HABERLEŞME
@@ -331,7 +459,7 @@ CC Akım Senaryosu (planlanan):
  - Sabit bildirim ve alarm biplerini kullanıcı değiştiremez. İki pasif
    piezo 5 V'ta ve ayrı PWM timer'larında. Melodi boşta veya testte
    menüden isteğe bağlı dinlenir; en düşük öncelikte ve beklemesiz
-   çalışır. Her uyarı bipi melodiyi keser. K1 acil ayırması sabit alarmı
+   çalışır. Her uyarı bipi melodiyi keser. K3 acil ayırması sabit alarmı
    iki buzzer ile, sürücülerin izin verdiği tam seviyede çalar.
  - CH340G üzerinden USART1, ESP32-C3 üzerinden USART4. BLE/Wi-Fi ESP32'de
    çalışır. STM32 seri komutları, ölçümleri ve test durumunu taşır.
@@ -343,15 +471,18 @@ CC Akım Senaryosu (planlanan):
 8. KALİBRASYON VE KAYIT
 -------------------------------------------------------------------------------
 
- - Referans multimetre ve akım sınırlı kaynakla doğrula. K1 açık ve yük
+ - Referans multimetre ve akım sınırlı kaynakla doğrula. K3 açık ve yük
    kapalıyken iki şöntün sıfır ofsetini ölç. Sıfır bandını gürültü ve
    sıcaklık değişimine göre belirle.
- - Gerilim kalibrasyonu: J6 üzerinde örneğin 2 V ve 25 V kullan.
-   K1 açıkken AIN2 ofset/eğim kalibrasyonu yap. LOAD VOLTAGE, PA3,
-   F2 IN DIV ve VLINE'ı eriştikleri düğümlerde ayrı kalibre et.
-   AIN3 için K1 ve U10/U22 iletimde olmalı. AIN1 kalibrasyonunda F2
-   yolu da sağlam olmalı. Kalibrasyon yük hedefini
-   sıfırda tutabilir. K1 ve MOSFET durumunu test prosedüründe belirt.
+ - Gerilim kalibrasyonu: J11 üzerinde örneğin 2 V ve 35 V kullan.
+   * LOAD VOLTAGE IN (AIN0 ve PA3): K3 açıkken kalibre edilir.
+   * RELAY BACK READ (AIN2): K3 çekili olmalı.
+   * MOS BACK READ (AIN1): K3 ve U27/U28 iletimde olmalı.
+   Kalibrasyon sırasında yük hedefi sıfırda kalır.
+ - Ön test değerlerini kaydet: J11 boş, her şey kapalıyken MOS BACK
+   READ (nominal 95 mV) ve RELAY BACK READ (≈ 0). Adım 0 pencereleri bu
+   kayıtlı değerin etrafında daraltılır. Ölçümü sıcak ve soğuk
+   tekrarla; ön test akımı ve D29 düşümü sıcaklıkla değişir.
  - Akımda iki referans noktasıyla toplamı doğrula. Kanal kazancını ayrı
    ayarlayacaksan her kanal için bağımsız referans kullan. Düşük ve
    yüksek uçta sapma, dengesizlik ve DAC başlangıç kodunu kaydet.
@@ -405,22 +536,28 @@ CC Akım Senaryosu (planlanan):
 [ ] J1 DC besleme polaritesi, F1 ve D1 tepkisi, giriş sınırı ve panel
     kablajını doğrula. 5 V/12 V hatlarını fan, USB şarj ve kablosuz
     yükle birlikte ölç.
-[ ] J6 ön ölçümünde boş giriş, +1 V, doğru ve ters polarite, 30 V üstü,
-    kart enerjisiz ve K1 açık durumlarını akım sınırlı kaynakla ölç.
-    ±60 V hedefi için ölçüm kolunu ve açık K1 dahil ilgili parçaları
-    ayrı doğrula. K1 çekiliyken korunacak düğümleri ayrıca değerlendir.
+[ ] J11'de boş giriş, +1 V, doğru ve ters polarite, 40 V üstü, kart
+    enerjisiz ve K3 açık durumlarını akım sınırlı kaynakla ölç. PB1
+    ve EN'in ters gerilim eşiklerini (K3 açık ve çalışırken) ölç.
+    PC817C'nin düşük akım CTR'ını doğrula.
+[ ] Ön test arızalarını taklit et ve eşikleri ölç:
+    * U27 drain-source'u geçici köprüle; RELAY BACK ~44 mV olmalı.
+    * U28 köprüsüyle Adım 1'de MOS BACK yükselmeli.
+    * VCC LINE'ı direnç üzerinden GND'ye çek; MOS BACK < 45 mV olmalı.
+[ ] Çalışırken kaynağı çek: PA3 watchdog tepki süresini, "Evet" ve
+    "Hayır" ayarlarındaki davranışı ve 100 ms zamanlamasını ölç.
 [ ] Her iki VGS'yi ortak source'a göre ölç. Açılış, normal kapatma,
     ani besleme kesilmesi ve acil ayırma sırasında zamanlamayı doğrula.
-    K1 bobin komutu ile fiziksel bırakma arasındaki farkı ölç.
+    K3 bobin komutu ile fiziksel bırakma arasındaki farkı ölç.
 [ ] Yük kapatma arızası ve geçersiz şönt ölçümünü akım sınırlı
-    düzenekte test et. K1'in akımsız açılmasıyla acil son kesmeyi
+    düzenekte test et. K3'ün akımsız açılmasıyla acil son kesmeyi
     ayrı doğrula. Alarm, uyarı ve reset sonrası kilidi dene.
 [ ] Akım paylaşımı, uzun süreli şönt sıcaklığı, kapalı kasa soğutma
     ve MOSFET SOA kontrollerinden sonra limitleri kesinleştir.
 [ ] USB-B izolasyonu: PC bağlıyken iki yönlü iletişimi dene. PC
     çıkarılınca PB7'nin high kaldığını, kart GND ile USB-B GND arasında
     açık devre (MΩ seviyesi) olduğunu ölç.
-[ ] J5 BNC: J6'ya bilinen bir gerilim ver, 1 MΩ osiloskopla BNC'yi oku
+[ ] J5 BNC: J11'e bilinen bir gerilim ver, 1 MΩ osiloskopla BNC'yi oku
     (beklenen oran yaklaşık 0,995). Kart enerjisizken BNC gövdesi ile
     GND arasında yaklaşık 102–115 Ω ölç (R135 + F3).
 [ ] Gerilim basamaklarıyla darbe bekleme, durdurma komutu, yeniden

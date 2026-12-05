@@ -1,0 +1,43 @@
+# ELV1-koruma-v2 — Net Bazinda Baglanti Listesi (37 BOM Parcasi + J99 BOM-Disi Arayuz Portu)
+# Bicim: <NET ADI>: <REF>.<pin> (<pin adi>), ...
+# Not: J99 (ELV1_ARAYUZ_BOM_DISI, in_bom=no, on_board=no) yalnizca tekil semada
+#      dis sistem arayuz pinlerini temsil eder (37 parcalik BOM'a dahil degildir):
+#        J99.1 -> /DUT +          (J6.2 XT60 DUT pozitif ve R136.1 BNC)
+#        J99.2 -> /VCC LINE       (U7.2 ve U8.2 IRFP260N drain)
+#        J99.3 -> /RELAY CONTROL  (U20.47 STM32 PB8)
+#        J99.4 -> /OUT CONTROL    (U20.24 STM32 PB12)
+#        J99.5 -> /POLARITY_OK    (U20.20 STM32 PB1, EXTI1, dahili pull-up etkin)
+#        J99.6 -> /LOAD VOLTAGE   (U20.14 STM32 PA3, ADC1_IN3)
+#        J99.7 -> /I2C SCL        (U20.33 PA11, U9.10, U2.5, J4.5, R110)
+#        J99.8 -> /I2C SDA        (U20.34 PA12, U9.9, U2.4, J4.7, R111)
+
++12V: D4.2 (+), K1.A2 (A2)
++3.3V: C90.1, D17.2 (K), FB5.1, U5.3 (VDDP)
+/ADS2 VDD: C81.1, FB5.2, R131.1, U21.1 (ADDR), U21.8 (VDD)
+/DUT +: J99.1 (Pin_1), K1.1 (1), R130.1, R48.1
+/DUT GATE DRIVE: R118.1, R126.1, R99.2, U5.8 (VDRV)
+/DUT PRE SENSE: C77.1, R121.2, R131.2, R132.1, U21.6 (AIN2)
+/DUT SWITCH SOURCE: C89.1, R118.2, U10.3 (S), U22.3 (S), U5.5 (VSSS)
+/I2C SCL: J99.7 (Pin_7), U21.10 (SCL)
+/I2C SDA: J99.8 (Pin_8), U21.9 (SDA)
+/LOAD VOLTAGE: C40.1, D17.3 (COM), J99.6 (Pin_6), R54.1, R55.1, U21.4 (AIN0)
+/OUT CONTROL: J99.4 (Pin_4), R96.1, U5.1 (EN)
+/POLARITY_OK: J99.5 (Pin_5), U24.4 (C)
+/RELAY CONTROL: J99.3 (Pin_3), Q3.1 (G), R21.1
+/VCC LINE: F2.1, J99.2 (Pin_2), R103.2
+/VLINE DIV: C75.1, R103.1, R104.2, U21.5 (AIN1)
+GND: C40.2, C75.2, C77.2, C81.2, C90.2, D17.1 (A), D20.2 (A2), Q3.2 (S), R104.1, R132.2, R21.2, R48.2, R55.2, R87.1, R96.2, R98.2, U21.3 (GND), U21.7 (AIN3), U24.3 (E), U5.4 (VSSP)
+Net-(D20-A1): D20.1 (A1), K1.2 (2), R54.2, U22.2 (D), U24.2 (K)
+Net-(D21-A): D21.2 (A), R87.2
+Net-(D21-K): D21.1 (K), U24.1 (A)
+Net-(D4--): D4.1 (-), D5.1 (K)
+Net-(D5-A): D5.2 (A), K1.A1 (A1), Q3.3 (D)
+Net-(R121-Pad1): R121.1, R130.2
+Net-(U10-D): F2.2, U10.2 (D)
+Net-(U10-G): R99.1, U10.1 (G)
+Net-(U22-G): R126.2, U22.1 (G)
+Net-(U5-PXFR): R98.1, U5.2 (PXFR)
+Net-(U5-VDDH): C88.1, U5.7 (VDDH)
+Net-(U5-VDDM): C88.2, C89.2, U5.6 (VDDM)
+unconnected-(K1-NC-Pad3): K1.3 (NC)
+unconnected-(U21-ALERT/RDY-Pad2): U21.2 (ALERT/RDY)

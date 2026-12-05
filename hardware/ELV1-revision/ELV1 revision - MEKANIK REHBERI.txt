@@ -150,9 +150,11 @@ Referans:
    TPS54302 için 28 V önerilen VIN üst sınırına açılış tepesi ve
    tolerans dahil pay bırak. Alt sınırı yükteki 12 V regülasyonu ile
    doğrula. DUT girişindeki 30 V çalışma sınırı ayrı bir değerdir.
- - /20V hattında, F1 sonrasında C3 100 µF 50 V elektrolitik var. Kablo
-   kaynaklı ani akım değişimlerini karşılar. LRS-50-24 regüle çıkış
-   verdiği için eski trafo düzenindeki büyük bulk kondansatör gerekmez.
+ - /20V hattında, F1 sonrasında C3 470 µF 50 V elektrolitik var
+   (THT, D12,5 mm, P5 mm). Kablo kaynaklı ani akım değişimlerini
+   karşılar ve güç kesintisinde firmware'in yükü kapatması için birkaç
+   ms süre sağlar (firmware rehberi bölüm 6). Saniyeler mertebesinde
+   dayanma gerekmez.
    50 V, potun 28,8 V üst ayarına ve OVP'ye pay bırakır.
  - Harici DC ile çalışma seçeneği kullanılırsa arka paneldeki eski
    I-0-II seçici iki DC kaynağı seçer. I = Mean Well DC çıkışı,
