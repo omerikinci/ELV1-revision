@@ -1,0 +1,107 @@
+Passive Buzzer                   Buzzer_15x7.5RM7.6                                      x 2  BZ1 BZ2
+10uF X7R                         C_0805_2012Metric                                       x10  C1 C16 C31 C41 C45 C46 C48 C79 C84 C90
+100uF                            CP_Radial_D6.3mm_P2.50mm                                x 1  C15
+10nF                             C_0805_2012Metric                                       x 2  C18 C19
+10uF                             C_0805_2012Metric                                       x 1  C2
+22uF                             C_0805_2012Metric                                       x 4  C23 C24 C51 C52
+75pF                             C_0805_2012Metric                                       x 1  C25
+22nF X7R                         C_0805_2012Metric                                       x 8  C26 C27 C29 C30 C74 C75 C77 C78
+220nF X7R                        C_0805_2012Metric                                       x 2  C28 C32
+100uF 50V                        CP_Elec_8x10                                            x 1  C3
+22pF NP0                         C_0805_2012Metric                                       x 2  C39 C42
+1uF X7R                          C_0805_2012Metric                                       x 3  C4 C8 C9
+100nF                            C_0805_2012Metric                                       x 5  C5 C57 C59 C60 C69
+100pF                            C_0805_2012Metric                                       x 1  C53
+22pF                             C_0805_2012Metric                                       x 2  C54 C55
+1uF                              C_0805_2012Metric                                       x 1  C56
+4.7uF                            C_0805_2012Metric                                       x 1  C61
+100nF X7R                        C_0805_2012Metric                                       x22  C10 C12 C20 C22 C33 C34 C35 C36 C40 C44 C47 C49 C50 C58 C7 C81 C82 C83 C85 C86 C87 C91
+10nF                             C_0603_1608Metric                                       x 2  C72 C73
+1uF 25V X7R 10%                  C_0805_2012Metric                                       x 1  C88
+4.7uF 25V X7R 10%                C_1206_3216Metric                                       x 1  C89
+10A10                            D_P600_R-6_P7.62mm_Vertical_CathodeUp                   x 1  D1
+STATUS LED                       LED_0805_2012Metric                                     x 1  D13
+BAS70-04                         SOT-23-3                                                x 1  D17
+BAT54S                           SOT-23-3                                                x 1  D2
+SS14                             D_SMA                                                   x 6  D14 D15 D16 D18 D19 D3
+MMSZ6V8-HT                       D_SOD-123                                               x 1  D4
+1N4148W                          D_SOD-123                                               x 1  D5
+RED LED                          LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder           x 4  D10 D11 D12 D9
+2A Slow Blow                     Fuse_Littelfuse_395Series                               x 1  F1
+15A FUSE                         Fuseholder_Clip-5x20mm_Keystone_3512_Inline_P23.62x7.27mm_D1.02x1.57mm_Horizontal x 1  F2
+FSMD010-1206-R                   Fuse_1206_3216Metric                                    x 1  F3
+600R 100MHz                      L_0603_1608Metric_Pad1.05x0.95mm_HandSolder             x 2  FB1 FB5
+600R 100MHZ                      L_0603_1608Metric                                       x 2  FB3 FB4
+MountingHole_Pad                 MountingHole_3.2mm_M3_Pad_Via                           x 4  H1 H2 H3 H4
+DC INPUT                         PhoenixContact_MSTBVA_2,5_2-G-5,08_1x02_P5.08mm_Vertical x 1  J1
+FAN1                             Molex_Micro-Latch_53253-0370_1x03_P2.00mm_Vertical      x 1  J2
+FAN2                             Molex_Micro-Latch_53253-0370_1x03_P2.00mm_Vertical      x 1  J3
+FRONT PANEL                      JST_PUD_B20B-PUDSS_2x10_P2.00mm_Vertical                x 1  J4
+BNC                                                                                      x 1  J5
+DUT                              AMASS_XT60-M_1x02_P7.20mm_Vertical                      x 1  J6
+DS18B20                          Molex_Micro-Latch_53253-0370_1x03_P2.00mm_Vertical      x 2  J10 J7
+PROGRAM PINS                     Molex_Micro-Latch_53253-0570_1x05_P2.00mm_Vertical      x 1  J8
+ESP32 EXTRA PINS                 PinSocket_1x11_P2.54mm_Vertical                         x 1  J9
+HF115F/012-1ZS3                  Relay_SPDT_Hongfa_HF115F-1Z-x3                          x 1  K1
+10uH                             L_7.3x7.3_H4.5                                          x 1  L2
+15uH                             L_SOREDE_SNR.1050_10x10x5mm                             x 1  L3
+NetTie_2                         NetTie-2_SMD_Pad0.5mm                                   x 4  NT1 NT2 NT3 NT4
+IRLML6344TRPBF                   SOT-23                                                  x 4  Q1 Q2 Q3 Q5
+IRLML6344TRPBF                   SOT-23-3                                                x 2  Q4 Q6
+10K                              R_0805_2012Metric                                       x18  R1 R100 R109 R16 R17 R21 R29 R32 R34 R5 R57 R71 R73 R74 R75 R76 R79 R82
+12K                              R_0805_2012Metric                                       x 1  R113
+1K 0.1%                          R_0805_2012Metric                                       x 1  R120
+150K 0.1%                        R_0805_2012Metric                                       x 2  R121 R130
+100R 0.1%                        R_0805_2012Metric                                       x 3  R122 R123 R124
+4.7K 1%                          R_0805_2012Metric                                       x 1  R125
+270R                             R_0805_2012Metric                                       x 1  R128
+4.7K 0.1%                        R_0805_2012Metric                                       x 1  R132
+100R %1                          R_0805_2012Metric                                       x 1  R135
+5.1K                             R_1206_3216Metric                                       x 1  R136
+511K                             R_0805_2012Metric                                       x 2  R14 R63
+105K                             R_0805_2012Metric                                       x 2  R15 R64
+0.1R VMS-R100                    R_2512_6332Metric_Pad1.40x3.35mm_HandSolder             x 4  R116 R117 R18 R19
+22K                              R_0805_2012Metric                                       x 2  R129 R2
+49.9R                            R_0805_2012Metric                                       x 2  R22 R65
+100K                             R_0805_2012Metric                                       x 8  R112 R118 R127 R23 R62 R66 R95 R96
+13.3K                            R_0805_2012Metric                                       x 1  R24
+100R                             R_0805_2012Metric                                       x26  R102 R105 R106 R107 R108 R119 R12 R13 R20 R25 R26 R27 R28 R3 R41 R56 R58 R59 R72 R84 R85 R86 R92 R93 R94 R97
+4.7K                             R_0805_2012Metric                                       x 8  R101 R110 R111 R31 R33 R39 R68 R83
+2.2K                             R_0805_2012Metric                                       x 1  R4
+100R                             R_1206_3216Metric                                       x 1  R42
+330R                             R_0805_2012Metric                                       x 2  R46 R80
+100K 0.1%                        R_0805_2012Metric                                       x 1  R48
+0R                               R_0805_2012Metric                                       x 2  R50 R52
+8.2K                             R_0805_2012Metric                                       x 1  R51
+47K 0.1%                         R_0805_2012Metric                                       x 3  R103 R133 R54
+3.3K 0.1%                        R_0805_2012Metric                                       x 3  R104 R134 R55
+1K                               R_0805_2012Metric                                       x14  R11 R114 R115 R30 R35 R36 R37 R49 R53 R6 R61 R7 R81 R9
+6.8K                             R_0805_2012Metric                                       x 1  R60
+5.23K                            R_0805_2012Metric                                       x 1  R67
+0R                               R_0603_1608Metric                                       x 2  R77 R78
+220K                             R_0805_2012Metric                                       x 2  R10 R8
+10K 0.1%                         R_0805_2012Metric                                       x 5  R131 R87 R88 R90 R91
+1.5M 1%                          R_0805_2012Metric                                       x 1  R89
+11K                              R_0805_2012Metric                                       x 1  R98
+22R                              R_0805_2012Metric                                       x 2  R126 R99
+SW_Push                          SW_Push_1P1T_XKB_TS-1187A                               x 1  SW3
+TestPoint                        TestPoint_Pad_2.0x2.0mm                                 x 2  TP1 TP3
+TestPoint                        TestPoint_Pad_1.0x1.0mm                                 x 1  TP2
+ESP32-C3_SUPERMINI_TH            MODULE_ESP32-C3_SUPERMINI_TH                            x 1  U1
+IRFB4110PBF                      Untitled                                                x 2  U10 U22
+74LVC1G08                        Texas_R-PDSO-G5_DCK-5                                   x 1  U11
+SRV05-4                          SOT-23-6                                                x 1  U12
+MCP6541T-I/OT                    SOT-23-5                                                x 1  U14
+CH340G                           SOIC-16_3.9x9.9mm_P1.27mm                               x 1  U15
+SY6280AAC                        SOT-23-5_HandSoldering                                  x 1  U16
+MCP4725xxx-xCH                   SOT-23-6                                                x 1  U2
+STM32G071CBT6                    LQFP-48_7x7mm_P0.5mm                                    x 1  U20
+TLP222A                          DIP-4_W7.62mm                                           x 1  U23
+AP2112K-3.3                      SOT-23-5                                                x 1  U3
+OPA2197xD                        SOIC-8_3.9x4.9mm_P1.27mm                                x 1  U4
+TPSI3052DWZR                     SOIC-8_7.5x5.85mm_P1.27mm                               x 1  U5
+TPS54302                         SOT-23-6                                                x 2  U17 U6
+IRFP260NPBF                      TO-247 Edge Castellated                                 x 2  U7 U8
+ADS1115IDGS                      TSSOP-10_3x3mm_P0.5mm                                   x 2  U21 U9
+12MHZ CRYSTAL                    Crystal_SMD_HC49-SD                                     x 1  Y1
+ABM7-8.000MHZ-D2Y-T              Crystal_SMD_Abracon_ABM7-2Pin_6.0x3.5mm                 x 1  Y2
