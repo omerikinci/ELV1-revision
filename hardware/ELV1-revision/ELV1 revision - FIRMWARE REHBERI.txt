@@ -85,15 +85,16 @@ Yardımcı besleme (J1):
  - USB şarj U16 SY6280, R60 = 6,8 kΩ ile nominal 1 A. PA15 yalnızca
    etkinleştirir. Varsayılan kapalı. Şarj, fanlar ve ESP darbe akımı
    birlikteyken yardımcı besleme doğrulanacak.
- - CH340G'nin VCC ve V3 pinleri kaydedilmiş şemada 3,3 V'ta. PC veri
+ - USB-B PC bağlantısı ADuM1201 dijital izolatörle izole (U30;
+   şemada 10.12.2026). CH340G PC'nin VBUS'undan 5 V'ta çalışır, USB_GND kart
+   GND'sinden ayrıdır. Devre mekanik rehberin 9. bölümünde. PC veri
    bağlantısı USART1, ESP bağlantısı USART4 üzerinden bağımsız.
- - Karar (29.11.2026), şemaya henüz eklenmedi: USB-B PC bağlantısı iki
-   6N137 ile izole edilecek. CH340G PC'nin VBUS'undan 5 V'ta çalışacak;
-   USB GND kart GND'sinden ayrılacak. Devre mekanik rehberin 9.
-   bölümünde. Optokuplör yolu sinyali terslemez, USART1 ayarları
-   değişmez. 6N137 gecikmesi (~75 ns) 115200 baud için önemsiz.
-   PC bağlı değilken CH340G tarafı enerjisizdir ve PB7 (RX) pull-up ile
-   boşta high kalır; bu durumda gelen veri yoktur, hata sayılmaz.
+ - İzolatör sinyali terslemez, USART1 ayarları değişmez. Gecikme
+   (~50–150 ns) 115200 baud için önemsiz.
+ - PB6 (TX) R59 100R üzerinden U30'un girişini sürer; push-pull çıkış.
+ - PB7 (RX), U30'un push-pull çıkışından R58 100R ile gelir; pull-up
+   gerekmez. PC bağlı değilken izolatör çıkışı high kalır, PB7 high;
+   bu durumda gelen veri yoktur, hata sayılmaz.
 
 -------------------------------------------------------------------------------
 2. MCU, PİNLER VE ÇEVRE BİRİMLERİ
@@ -137,7 +138,8 @@ Yardımcı besleme (J1):
    bias şemada harici dirençle var. PB1 düz giriş (GPIO_NOPULL).
  - J2/J3: pin 1 tach, pin 2 +12 V, pin 3 anahtarlanan fan dönüşü.
  - J8 PROGRAM PINS (Molex 5 pin): 1 +3,3 V, 2 SWDIO, 3 SWCLK, 4 NRST,
-   5 GND.
+   5 GND. SWDIO'da R164 10K harici pull-up, SWCLK'de R165 10K harici
+   pull-down var.
  - J9 ESP32 EXTRA PINS, ESP32-C3'ün GPIO0–GPIO10 uçlarını dışarı verir.
    GPIO2, GPIO8 ve GPIO9 açılış (strapping) pinleri. Bu uçlara bağlanan
    devre açılıştaki seviyelerini değiştirmemeli.
@@ -231,11 +233,13 @@ uyar. Eşik prototipte belirlenecek.
 -------------------------------------------------------------------------------
 
 U9 ADS1115 #1 (0x48), Kelvin akım ölçümü:
- - MUX 000: AIN0−AIN1 = AR0−AR1, U7 şöntü R18 || R116.
- - MUX 011: AIN2−AIN3 = AR2−AR3, U8 şöntü R19 || R117.
- - Şönt başına 0,05 Ω nominal. PGA ±0,512 V (100), 15,625 µV/LSB,
-   yaklaşık 0,3125 mA/LSB. Ölçek kanal kazancı ve sıfır ofsetiyle
-   düzeltilir. Toplam = I1 + I2. 6 A/kanal analog ölçek örneğidir.
+ - MUX 000: AIN0−AIN1 = AR0−AR1, U7 şöntü R18.
+ - MUX 011: AIN2−AIN3 = AR2−AR3, U8 şöntü R19.
+ - Şönt başına tek Isabellenhütte VMS-R020-1.0-U, 0,02 Ω (14.12.2026;
+   eskiden 2 × 0,1 Ω paralel = 0,05 Ω). 5 A/kanalda 100 mV, 0,5 W.
+   PGA ±0,256 V (101), 7,8125 µV/LSB, yaklaşık 0,39 mA/LSB; 12,8 A/kanalda
+   doyar. Ölçek kanal kazancı ve sıfır ofsetiyle düzeltilir.
+   Toplam = I1 + I2.
  - NT1–NT4 Kelvin bağlantılarıdır. Akım paylaşımını iki şöntten izle.
 
 U21 ADS1115 #2 (0x49, ADDR = VDD), koruma bloğu gerilimleri:
@@ -289,7 +293,9 @@ STM32 ADC:
 Akım setpoint'i:
  - U2 MCP4725 → R2 22 kΩ / R4 2,2 kΩ → Q1 kelepçe → U4 OPA2197.
    DAC beslemesi 3,3 V nominal, bölücü oranı 0,09091. Tam skala
-   yaklaşık 300 mV, ideal kanal başına 6 A. Bu bir analog ölçek,
+   yaklaşık 300 mV. I_kanal = V_set / R_şönt: 0,02 Ω şöntle bu kanal
+   başına ~15 A (toplam ~30 A) eder; bölücü güncellenene kadar DAC
+   kodunu firmware'de sınırla (bkz. ACIK-SORUNLAR). Bu bir analog ölçek,
    cihazın akım/güç/ısıl sınırları bölüm 5 ve 6'da uygulanır.
  - İki yük MOSFET'i (U7/U8 IRFP260N) tek setpoint'i paylaşır. 220 kΩ
    op-amp geri beslemesi, gate sürüşü ve sıcaklık ideal ölçeğe hata
@@ -452,6 +458,9 @@ altında kapatılması):
    anahtarlama nedeniyle tach ölçümü için aç/kapa kullan. Fan kalkış
    süresini dikkate al. Gerçek darbe/devir oranını fanla doğrula.
    İki darbe/devir olduğu doğrulanırsa RPM = 30 × f_tach.
+  TACH hatlarında seri 1N4148W var (D28 FAN1, D34 FAN2; katot fanda).
+  Fan TACH'ı çektiğinde PB4/PB5 ~0,6 V görür (VIL altı, "0" okunur);
+  bırakınca R76/R75 3,3 V'a çeker. Fan kapalıyken 12 V pine ulaşmaz.
  - Ön panel kısa basış, test sırasında durdurur. Boştayken uzun basış
    menüyü açar. Panel butonu PC7 ve encoder butonu PB15 ayrı girişler.
    Türkçe/English seçimi ortak arayüz koduyla çalışır. Türkçe karakterleri
