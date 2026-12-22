@@ -31,8 +31,12 @@ Referans:
    doğrulamasına dahil. D1, pozitif beslemeye seri koruma sağlar.
  - Yük MOSFET'leri doğrudan PCB'ye lehimlenecek. Soğutucu ve PCB montajı
    birlikte ele alınacak.
- - K3 (HF115F/012-1ZS3) pin sırası datasheet'ten doğrulandı; kontak
-   uygunluğu montajda/testte doğrulanacak.
+ - K3: Helishun HLS-14F2L-DC12V-C (14.12.2026, HF115F/012-1ZS3 yerine).
+   Footprint myRELAY:Relay_SPDT_Helishun_HLS-14F2 (datasheet ölçüleri:
+   15,24 / 5,08 / 5,08 mm, sıra arası 7,6 mm, 8 × Ø1,3). Pin sırası HF115F
+   ile aynı: bobinin yanındaki kontak sütunu NC, orta COM, uç NO.
+   Gövde 29 × 12,6 × 20,6 mm. Çalışma ortamı en fazla 70 °C: soğutucudan
+   ve MOSFET'lerden uzak yerleştir. Kontak 16 A 30 VDC, en fazla 110 VDC.
  - İsteğe bağlı ek 12 V fan için konnektör ve montaj boşluğu kapalı
    kasa testine göre değerlendirilecek.
 
@@ -347,7 +351,7 @@ Referans:
  [ ] Revision PCB ile kasa/soğutucu montaj deliklerinin ortak ölçü çizimi.
  [ ] Fan yönleri ve hava giriş açıklıklarının çizimde işaretlenmesi.
  [ ] İsteğe bağlı fan konnektörünün şema/PCB'ye eklenmesi ve fiziksel fan yeri.
- [x] K3 HF115F parça/footprint/pin uygunluğu (datasheet ile doğrulandı).
+ [x] K3 HLS-14F2L-DC12V-C footprint ve pin sırası (datasheet ile, 14.12.2026).
  [ ] Ön DC anahtarının terminal haritası ve DC kontak uygunluğu.
  [ ] Harici DC seçeneği uygulanırsa seçicinin örtüşmesiz geçişi ve DC uygunluğu.
  [ ] Kapalı kasa Mean Well çıkış gerilimi ve tam yük sıcaklık kayıtları.

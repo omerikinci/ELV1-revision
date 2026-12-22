@@ -1,6 +1,6 @@
 # ELV1 revision — açık sorunlar
 
-Son güncelleme: 2026-12-10. Koruma bloğu incelemesinden (Gemini 4 Neon + Claude) kalanlar ve daha eski açık maddeler.
+Son güncelleme: 2026-12-22. `ELV1-koruma-v4.2` (`TLV1811DBVR`) ana şemaya aktarıldı; eski `PC817C` koruma bloğu [ELV1-eski-koruma-blogu.kicad_sch](ELV1-eski-koruma-blogu.kicad_sch) dosyasına arşivlendi.
 Çözülen maddeyi bu listeden silip altta "Kapananlar" bölümüne taşı.
 Şu an şemaya odaklanılıyor. PCB daha sonra baştan çizilecek; PCB maddeleri o zamana kadar bekler.
 
@@ -8,14 +8,9 @@ Son güncelleme: 2026-12-10. Koruma bloğu incelemesinden (Gemini 4 Neon + Claud
 
 - Tam liste: [SATIN-ALMA-LISTESI.md](SATIN-ALMA-LISTESI.md). Eksikler, BOM eldeki parça listesiyle karşılaştırılarak bulundu.
 - **R151 11K:** TPSI3052 datasheet'i %1 istiyor. Eldeki R98 "11K" toleranssız kayıtlı; poşet veya faturadan %1 olduğunu teyit et.
-- Diğer koruma dirençlerinde tolerans önemli değil (%5 da çalışır). Şemada sadece bölücüler %0,1 işaretli: R103/R104, R118/R119, R156/R157, R160.
+- **TLV1811DBVR eşik direnç toleransları:** `R155` (47K), `R88` (150K), `R166` (47K) `%0,1`, `R158` (511K), `R161` (6,8M), `R167` (15K) `%1` olmalı (%5 takılırsa POR marjı bozulur). Bölücüler (`R103/R104`, `R118/R119`, `R156/R157`, `R160`) `%0,1`.
 - 5.1K R136 değerinin kendisi kullanıcı kararıyla ertelendi. Gücü 0,5 W'a çıkarıldı.
-- **PC817C:** 0,1 mA'deki düşük CTR ilk kartta ölçülecek. Kart tek seferde üretilecek, ayrı bir prototip yok.
-
-- **Şönt 0,02 Ω'a indi, akım ayar ölçeği 2,5 kat büyüdü (karar bekliyor):** U4 şönt gerilimini V_set'e eşitler, yani I_kanal = V_set / R_şönt. R2 22K / R4 2,2K ile DAC tam skalası ~300 mV: eskiden 6 A/kanal, şimdi **~15 A/kanal (toplam ~30 A)**. DAC hatası ya da yanlış kod 10 A sınırının çok üstüne çıkarabilir, ayar çözünürlüğü de 1,5 → 3,7 mA/LSB olur.
-  - **R4 → 820R %1:** ~119 mV, 5,9 A/kanal (eski ölçeğe en yakın). Stokta yok.
-  - **R4 → 1K** (stokta 14 adet var): ~143 mV, 7,2 A/kanal (toplam 14,3 A).
-  - Hangisi seçilirse firmware rehberindeki "Akım setpoint'i" bölümü yeni orana göre düzeltilecek.
+- **U29 TLV1811DBVR (NON-L!) kontrolü:** Montaj öncesi paketin `TLV1811DBVR` (NON-L) olduğunu teyit et; `TLV1811LDBVR` V+/V− pinleri terstir.
 
 ## 2. PCB'ye geçince
 
@@ -30,12 +25,12 @@ Son güncelleme: 2026-12-10. Koruma bloğu incelemesinden (Gemini 4 Neon + Claud
 - **GND bölgeleri:** şemada tek GND kalacak. 10 A dönüş yolu (J11, şöntler, D24) MCU, ADC ve buck'ların GND bakırının içinden geçmesin; bölgeler tek noktadan veya kesintisiz GND katmanıyla birleşsin. Mümkünse 4 katman.
 - **K3 bobin halkası:** K3 bobini, D23, D8 ve Q8 aynı yerde, halka kısa ve dar.
 - **USB izolasyon bölgesi:** USB_GND tarafı (U15, U12, Y1, C39/C41/C42/C44/C58, R50/R52, C101, U30'un 1–4 numaralı ayakları) ayrı bölgede. Kart GND'si ile arasında, U30'un altı dahil, bakır yok; boşluk en az 2 mm. U30'un iki ayak sırası arası (~4 mm) bariyerin kendisi.
+- **U29 (TLV1811DBVR) yerleşimi:** `C103` (100 nF) `U29.5 (V+)` ile `U29.2 (V-)` pinlerine ≤ 3 mm mesafede; `R161` (6,8 MΩ), `R158` (511 kΩ), `R88` (150 kΩ) ve `IN+`/`IN−` yolları kısa ve lehim sonrası flux'tan iyice temizlenmiş olmalı (yüksek empedanslı düğümlerde flux kaçağı eşiği kaydırır). `D25/D35/C104` kelepçe düğümü kısa yolla GND düzlemine bağlanmalı.
 - **TVS yerleşimi:** D31 (SMBJ24A) şemada U6 girişindeki /20V rayında çizili ama PCB'de F1/C3'ün hemen yanına konacak. D32 (SMBJ5.0A) AP2112 (U3) girişine, D33 (SMBJ15A) +12V buck (U17) çıkışına yakın.
 
 ## 3. İsteğe bağlı iyileştirmeler
 
-- R88/R155 (4,7K) 1206'ya geçebilir. −40 V'ta her biri 77 mW harcıyor; biri kısa devre olursa diğeri 0,31 W'a çıkar.
-- Opto ters algılamada kör bölge (~−1,5 … −2/−3 V) tasarım gereği kabul edildi. Firmware bunu negatif şönt akımıyla yakalar.
+- `R167` (15 kΩ %1): masa testinde 169/169 temiz geçti (`−238 mV` eşik, `−1 V`'ta `30,2 µs`, `60 °C` worst-case `POR = +22 mV`). Kart içi ortam sıcaklığı > 60 °C / 85 °C olacaksa worst-case `POR` pozitifliği (`+13,6 mV`) için `R167 = 14 kΩ %1` (`−298 mV` eşik) seçilebilir.
 - D27 1N4148W kalacak. Schottky'nin sıcaktaki sızıntısı R150 220K üzerinden EN'i yanlışlıkla "1" yapabilir.
 
 ## 3b. Test kartında yapılacaklar / sonuçlar
@@ -51,6 +46,18 @@ Son güncelleme: 2026-12-10. Koruma bloğu incelemesinden (Gemini 4 Neon + Claud
 ## 4. Eski açık maddeler (koruma bloğu dışı)
 
 - Firmware rehberinin koruma dışı bölümleri (fan, arayüz, bellek, USB izolasyonu) bu turda netliste karşı yeniden kontrol edilmedi.
+
+## Kapananlar (2026-12-22)
+
+- **0–40 V Donanımsal Ters Polarite (`ELV1-koruma-v4.2` → `ELV1 revision.kicad_sch`):** Eski `PC817C` optokuplör bloğu [ELV1-eski-koruma-blogu.kicad_sch](ELV1-eski-koruma-blogu.kicad_sch) dosyasına arşivlendi; ana şemaya TI `TLV1811DBVR` (NON-L) + Fig.8-17 pozitif kaydırma (`R155 47K 0,1%`, `D25/D35 1N4148W`, `C104 100pF NP0`, `R88 150K 0,1%`, `R158 511K 1%`, `R161 6,8M 1%`, `R166 47K 0,1%`, `R167 15K 1%`, `C103 100nF X7R`, `D27 1N4148W`, `R89 100R`) eklendi.
+  - **Masa doğrulaması (delikli plaket, `D24` TVS olmadan, yük tarafında canlı `ELV1` bağlı):** `−30 V / 12 A` kaynakla `169/169` temiz kesme (`114` canlı `ST=ON`, `40` `STARTING`, `15` `IDLE`), `0` MCU reset, `0` ADC/UART hatası; skop: `−30 V`'ta `4,8 µs / 17,3 A` (`20 µs` toplam sönüm), `−2 V`'ta `16,5 µs / 5,9 A`, `−1 V`'ta `30,2 µs / 3,26 A`. Eski `PC817C` düşük voltaj kör bölgesi (~−1,5…−5 V) tamamen kapandı (`−238 mV` donanım kesmesi).
+  - **Netlist ve ERC:** Yeni koruma bloğu kalan devreyle (`PB1/EXTI1`, `PB12/OUT CONTROL`, `PB8/RELAY CONTROL`, `U19 TPSI3052`, `D26/U21 ADS1115/PA3`, `R136` BNC, `R163` 1K boşaltma, `R18/R19` 20 mΩ şöntler) tam uyumlu; ERC yeni hata/uyarı oluşturmadı (`15` mevcut bağlanmamış pin hatası + `5` mevcut kütüphane uyarısı).
+
+## Kapananlar (2026-12-14)
+
+- **K3 → Helishun HLS-14F2L-DC12V-C:** HF115F'in muadili, pin sırası aynı (NC bobin yanında, orta COM, uç NO). Ped aralığı biraz farklı (15,24/5,08/7,6 mm; HF115F footprint'i 15,12/5,04/7,56), bu yüzden yeni footprint `myRELAY:Relay_SPDT_Helishun_HLS-14F2` yapıldı. Bobin 270 Ω, ~44 mA (Q8 için sorun yok). Ortam sınırı 70 °C.
+- **Şönt 0,02 Ω (R18/R19 VMS-R020, kanal başına tek):** akım ayar ölçeği 2,5 kat büyümüştü (15 A/kanal). R4 2,2K → 1K yapıldı: DAC tam skalası ~143,5 mV = 7,2 A/kanal (toplam 14,3 A), 1,75 mA/LSB. ADS1115 PGA ±0,256 V. Firmware rehberi güncellendi.
+- **Koruma v3.2 incelemesi** (`hardware/ELV1-koruma-v3/`): devrede hata yok. Test adım 7'deki 9–13 µs sadece komparatör gecikmesi; TPSI3052 ve gate boşalması eklenir. TASARIM.md'deki şönt −5,9 V notu eski 0,05 Ω'a göre.
 
 ## Kapananlar (2026-12-10)
 

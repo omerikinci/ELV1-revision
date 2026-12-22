@@ -5,9 +5,9 @@
 	(uuid "72fd3dc7-3157-4c32-8786-35c1f1e8e6fe")
 	(paper "A3")
 	(title_block
-		(title "ELV1-koruma-v3.2 — 0-40V Giris Koruma Blogu")
+		(title "ELV1-koruma-v3.3 — 0-40V Giris Koruma Blogu")
 		(date "2026-12-10")
-		(rev "v3.2")
+		(rev "v3.3")
 		(comment 1 "MCP6541T-I/OT + 2x 1N4148W (GND kelepce) + 68K/2.2M/10K/100pF")
 		(comment 2 "Esik: -204mV kesme / -102mV birakma; test duzeneginde 2x1M seri ile uyumlu")
 	)
@@ -3836,7 +3836,7 @@
 		)
 		(uuid "068e0c7c-07d3-4f69-ac17-c5ed7a2c8771")
 	)
-	(text "0-40V DONANIMSAL TERS POLARITE ALGILAMA (v3.2: 68K / 2.2M / 10K / 100pF + 2x 1N4148W -> GND)\nEsik: -204mV kesme / -102mV birakma (102mV histerezis) | Donanim kesme suresi: ~8-13us (-0.5V: ~15us)\nFis cekiliyken +3.3V geri besleme: 0 uA | R88 (10K) ile U29 ESD akimi <= 18 uA @ -82V\nTest duzenegi (eldeki 1M direnclerle): R155=47K+22K (69K), R158=2x1M (2M), R161=2x1M (2M) -> -228mV/-114mV"
+	(text "0-40V DONANIMSAL TERS POLARITE ALGILAMA (v3.3 (ELV1 revision uyumlu): 68K / 2.2M / 10K / 100pF + 2x 1N4148W -> GND)\nEsik: -204mV kesme / -102mV birakma (102mV histerezis) | Donanim kesme suresi: ~8-13us (-0.5V: ~15us)\nFis cekiliyken +3.3V geri besleme: 0 uA | R88 (10K) ile U29 ESD akimi <= 18 uA @ -82V\nTest duzenegi (eldeki 1M direnclerle): R155=47K+22K (69K), R158=2x1M (2M), R161=2x1M (2M) -> -228mV/-114mV"
 		(exclude_from_sim no)
 		(at 194.31 181.61 0)
 		(effects
@@ -3858,7 +3858,7 @@
 		)
 		(uuid "a5e3d1ba-133f-48df-8fa4-351fca6764ec")
 	)
-	(text "ELV1-koruma-v3.2  |  0-40V Giris Koruma & Donanimsal Ters Polarite Blogu"
+	(text "ELV1-koruma-v3.3  |  0-40V Giris Koruma & Donanimsal Ters Polarite Blogu"
 		(exclude_from_sim no)
 		(at 63.5 35.56 0)
 		(effects
@@ -9329,7 +9329,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ba068444-8d46-4ae2-9ac6-869c72bcfa0a")
-		(property "Reference" "D30"
+		(property "Reference" "D35"
 			(at 214.63 154.94 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9390,7 +9390,7 @@
 		(instances
 			(project "ELV1-koruma-v3"
 				(path "/a1d40612-f2bd-4e83-b9b3-fa72862cc7a8"
-					(reference "D30")
+					(reference "D35")
 					(unit 1)
 				)
 			)
@@ -9832,7 +9832,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "2.2M 1%"
+		(property "Value" "2.2M"
 			(at 236.855 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10077,7 +10077,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "68K 1%"
+		(property "Value" "68K"
 			(at 226.695 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10471,7 +10471,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2M 1%"
+		(property "Value" "2.2M"
 			(at 236.22 133.985 90)
 			(show_name no)
 			(do_not_autoplace no)

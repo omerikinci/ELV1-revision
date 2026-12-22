@@ -22,30 +22,48 @@ DUT (test edilen kaynak), azami 40 V:
  → VCC LINE → U7/U8 → şöntler. J11.1 kart GND'sine bağlı.
  - F5, DC değerli sigorta (seçilen: Littelfuse 0476015.MRSN, 15 A,
    125 VDC, 300 A DC kesme). Son çaredir; firmware ona güvenmez.
- - X düğümünde D24 SMBJ51CA çift yönlü TVS ve U29 PC817C ters polarite
-   optokuplörü var. İkisi de K3 öncesinde, K3 açıkken de çalışır.
- - K3 HF115F/012-1ZS3, 12 V bobinli, PB8 → R43 → Q8 ile sürülür. Pin 1
-   (NO) X'e, pin 2 (COM) U28 drain'ine bağlı, pin 3 (NC) boş. Kontak
-   40 V DC'de yük akımını güvenle kesemez: K3 her zaman akımsız açılıp
-   kapanır, yalnızca acil durumda son çaredir.
+ - X düğümünde D24 SMBJ51CA çift yönlü TVS ve U29 TLV1811DBVR (NON-L!)
+   donanımsal ters polarite komparatörü var. İkisi de K3 öncesinde, K3
+   açıkken de çalışır.
+ - K3 Helishun HLS-14F2L-DC12V-C (HF115F muadili; 12 V, 270 Ω, ~44 mA,
+   0,53 W; çekme ≤ 15 ms, bırakma ≤ 8 ms), PB8 → R43 → Q8 ile sürülür. Pin 1
+   (NO) X'e, pin 2 (COM) U28 drain'ine bağlı, pin 3 (NC) boş.
+   DC kesme: datasheet 16 A 30 VDC (rezistif, 100.000 işlem) veriyor.
+   30 V üstü için eğri yok; aynı sınıftaki HF115F'in eğrisinde DC kesme
+   ~25 V'tan sonra hızla düşer (40 V'ta birkaç amper). Normal çalışmada
+   K3 yine akımsız açılıp kapanır (akım altında her açma kontağı aşındırır,
+   10 A sürekli taşıyan kontağın direnci artar).
+   ACİL KESMEDE GERİLİME BAKILMAZ: U27/U28 akımı kesemediyse PB8=LOW her
+   gerilimde, hemen uygulanır. 30 V üstünde kontak zarar görebilir veya
+   ark sürebilir; yine de denenir, ardından F5 devreye girer. Acil
+   durumda bütün kesme yolları koşulsuz kullanılır. Kesmeden sonra K3
+   hasarlı sayılır, kullanıcıya değiştirmesi bildirilir.
  - U27 ve U28 IRFB4110, ortak source'lu sırt sırta çift. U19 TPSI3052
    üç kablolu modda sürer. VSSS ortak source'ta, VDRV–VSSS arasında
    R153 100 kΩ, her gate'te 22 Ω seri. R151 11 kΩ %1 (PXFR, %40 duty).
    Kapalıyken U28 ileri yönü (DUT → yük), U27 ters yönü keser. Böylece
    yük MOSFET'lerinden biri kısa devre olsa bile ana akım kesilebilir.
  - TPSI3052 EN: PB12 → R159 22 kΩ → EN, R150 220 kΩ GND'ye. PB12 HIGH
-   iken EN ≈ 3,0 V (VIH = 2,31 V). Optokuplör iletirse EN'i D27
-   üzerinden ~0,6–0,8 V'a çeker (VIL = 0,99 V). Bu, firmware'den
-   bağımsız donanım kesmesidir.
- - Ters polarite algılama: X negatife inince GND → R88 → R155 (2 ×
-   4,7 kΩ) → D25 → U29 LED → X yolundan akım akar. U29 kollektörü
-   D27 ile EN'i, R89 100 Ω ile PB1'i (POLARITY_OK) LOW'a çeker. PB1'in
-   pull-up'ı harici R161 100 kΩ; MCU dahili pull-up/pull-down
-   kullanılmaz. Yaklaşık eşikler:
-     K3 açık, PB1 için: tipik −2,1 V, en kötü −3,4 V.
-     Çalışırken, EN'i kesmek için: tipik −3,2 V, en kötü −5 V.
-   Bu eşiğin altındaki küçük ters gerilim (kör bölge) algılanmaz.
-   Firmware bunu negatif şönt akımından yakalar (bölüm 6).
+   iken EN ≈ 3,0 V (VIH = 2,31 V). U29 (TLV1811DBVR) ters polaritede
+   push-pull çıkışını ~0 V'a çekince EN'i D27 (1N4148W) üzerinden
+   ~0,52 V'a indirir (VIL = 0,8 V). Bu, firmware'den bağımsız ~4,8 µs
+   donanım kesmesidir. U29 dahili POR'u açılışta +200 µs boyunca çıkışı
+   LOW kilitleyerek sahte tetiklemeyi önler.
+ - Ters polarite algılama (ELV1-koruma-v4.2, 0–40 V): X düğümü R155
+   (47 kΩ %0,1) → D25/D35 (2 × 1N4148W GND kelepçesi) + C104 (100 pF
+   NP0) → R88 (150 kΩ %0,1) + R158 (511 kΩ %1, +3,3 V pozitif kaydırma)
+   üzerinden U29 IN+ pinine girer. IN− referansı R166 (47 kΩ %0,1) /
+   R167 (15 kΩ %1) ile +798 mV ratiometriktir; R161 (6,8 MΩ %1) pozitif
+   histerezis (~97 mV) sağlar. U29 push-pull çıkışı D27 ile EN'i, R89
+   (100 Ω) ile PB1'i (POLARITY_OK) sürer (HIGH ≈ 3,3 V normal, LOW ≈
+   0 V ters; harici pull-up gerekmez, MCU dahili pull kullanılmaz).
+   Eşikler (K3 açık veya çalışırken aynı, kör bölge yok):
+     Kesme: ~−238 mV (−0,6 V ile −40 V arası tamamı donanımdan kesilir;
+       masa testi: −30 V'ta 4,8 µs / 17,3 A, −2 V'ta 16,5 µs, −1 V'ta 30,2 µs).
+     Bırakma: ~−141 mV.
+   −238 mV altındaki çok küçük ters gerilimler (ör. < −0,5 V) zarar
+   vermez; ayrıca firmware negatif şönt akımından da yedek koruma sağlar
+   (bölüm 6).
  - Gerilim bölücüleri: hepsi 47 kΩ / 3,3 kΩ %0,1, k = 0,065606.
    * LOAD VOLTAGE IN: J11.2'den, F5 ve K3 öncesi. R105 1 kΩ + C74
      22 nF → U21 AIN0. R162 1 kΩ + C40 10 nF → PA3. D26 BAS70-04
@@ -111,7 +129,7 @@ Yardımcı besleme (J1):
  17   PA6         BUZZER1, TIM16_CH1 PWM      Q4 → BZ1
  18   PA7         BUZZER2, TIM14_CH1 PWM      Q6 → BZ2
  19   PB0         STATUS LED                  D13, HIGH = yanar
- 20   PB1         POLARITY_OK, EXTI1          U29, LOW = ters; pull yok (R161)
+ 20   PB1         POLARITY_OK, EXTI1          U29 TLV1811 push-pull, LOW = ters; pull yok (R89 100R)
  22   PB10        FAN CONTROL 2               Q2 → J3 FAN2, HIGH = aç
  23   PB11        DS18B20 DQ, open-drain      J4.18, J7.1 ve J10.1
  24   PB12        OUT CONTROL                 HIGH = U27/U28 aç, reset LOW
@@ -291,11 +309,14 @@ STM32 ADC:
    örnekleme aralığının uzamasını engelle.
 
 Akım setpoint'i:
- - U2 MCP4725 → R2 22 kΩ / R4 2,2 kΩ → Q1 kelepçe → U4 OPA2197.
-   DAC beslemesi 3,3 V nominal, bölücü oranı 0,09091. Tam skala
-   yaklaşık 300 mV. I_kanal = V_set / R_şönt: 0,02 Ω şöntle bu kanal
-   başına ~15 A (toplam ~30 A) eder; bölücü güncellenene kadar DAC
-   kodunu firmware'de sınırla (bkz. ACIK-SORUNLAR). Bu bir analog ölçek,
+ - U2 MCP4725 → R2 22 kΩ / R4 1 kΩ → Q1 kelepçe → U4 OPA2197.
+   DAC beslemesi 3,3 V nominal, bölücü oranı 1/23 = 0,04348. Tam skala
+   yaklaşık 143,5 mV. U4 şönt gerilimini V_set'e eşitler:
+   I_kanal = V_set / 0,02 Ω, tam skala ~7,2 A/kanal (toplam ~14,3 A).
+   1 LSB ≈ 35 µV ≈ 1,75 mA/kanal (toplamda ~3,5 mA). 5 A/kanal için
+   ideal kod ≈ 2855. (14.12.2026: şönt 0,05 → 0,02 Ω olunca R4 2,2K →
+   1K yapıldı; eski ölçek kanal başına 15 A'e çıkıyordu.) DAC kodunu
+   10 A toplam sınırına karşılık gelen değerde kırp. Bu bir analog ölçek,
    cihazın akım/güç/ısıl sınırları bölüm 5 ve 6'da uygulanır.
  - İki yük MOSFET'i (U7/U8 IRFP260N) tek setpoint'i paylaşır. 220 kΩ
    op-amp geri beslemesi, gate sürüşü ve sıcaklık ideal ölçeğe hata
@@ -548,7 +569,8 @@ altında kapatılması):
 [ ] J11'de boş giriş, +1 V, doğru ve ters polarite, 40 V üstü, kart
     enerjisiz ve K3 açık durumlarını akım sınırlı kaynakla ölç. PB1
     ve EN'in ters gerilim eşiklerini (K3 açık ve çalışırken) ölç.
-    PC817C'nin düşük akım CTR'ını doğrula.
+    U29 (TLV1811DBVR) kesme (−238 mV) / bırakma (−141 mV) eşiklerini ve
+    PB1 EXTI1 düşen kenar kesmesini doğrula.
 [ ] Ön test arızalarını taklit et ve eşikleri ölç:
     * U27 drain-source'u geçici köprüle; RELAY BACK ~44 mV olmalı.
     * U28 köprüsüyle Adım 1'de MOS BACK yükselmeli.
