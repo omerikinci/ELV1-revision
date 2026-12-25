@@ -1,6 +1,6 @@
 # ELV1 revision — açık sorunlar
 
-Son güncelleme: 2026-12-22. `ELV1-koruma-v4.2` (`TLV1811DBVR`) ana şemaya aktarıldı; eski `PC817C` koruma bloğu [ELV1-eski-koruma-blogu.kicad_sch](ELV1-eski-koruma-blogu.kicad_sch) dosyasına arşivlendi.
+Son güncelleme: 2026-12-26 (op-amp sıfırlama Q9/Q10, Gemini Neon ortak incelemesi). Önceki: 2026-12-22. `ELV1-koruma-v4.2` (`TLV1811DBVR`) ana şemaya aktarıldı; eski `PC817C` koruma bloğu [ELV1-eski-koruma-blogu.kicad_sch](ELV1-eski-koruma-blogu.kicad_sch) dosyasına arşivlendi.
 Çözülen maddeyi bu listeden silip altta "Kapananlar" bölümüne taşı.
 Şu an şemaya odaklanılıyor. PCB daha sonra baştan çizilecek; PCB maddeleri o zamana kadar bekler.
 
@@ -24,9 +24,11 @@ Son güncelleme: 2026-12-22. `ELV1-koruma-v4.2` (`TLV1811DBVR`) ana şemaya akta
 - **U27/U28 bakırı:** 10 A'de MOSFET başına ~0,4–0,5 W (sıcak R(on) ~4,5–5 mΩ). Kasa içi 150 W yük soğutucusu yüzünden 40–50 °C olabilir; her tab pedine iki katmanda geniş bakır ve ısıl via ver. U28 tab'ı K3 COM, U27 tab'ı VCC LINE netinde; iki bakır alanı ayrı.
 - **GND bölgeleri:** şemada tek GND kalacak. 10 A dönüş yolu (J11, şöntler, D24) MCU, ADC ve buck'ların GND bakırının içinden geçmesin; bölgeler tek noktadan veya kesintisiz GND katmanıyla birleşsin. Mümkünse 4 katman.
 - **K3 bobin halkası:** K3 bobini, D23, D8 ve Q8 aynı yerde, halka kısa ve dar.
-- **USB izolasyon bölgesi:** USB_GND tarafı (U15, U12, Y1, C39/C41/C42/C44/C58, R50/R52, C101, U30'un 1–4 numaralı ayakları) ayrı bölgede. Kart GND'si ile arasında, U30'un altı dahil, bakır yok; boşluk en az 2 mm. U30'un iki ayak sırası arası (~4 mm) bariyerin kendisi.
+- **USB izolasyon bölgesi:** USB_GND tarafı (U15, U12, Y1, C39/C41/C42/C44/C58, R50/R52, C101, U30'un 1–4 numaralı ayakları) ayrı bölgede. Kart GND'si ile arasında, U30'un altı dahil, bakır yok; boşluk en az 2 mm. U30'un iki ayak sırası arası (~4 mm) bariyerin kendisi. J6'da (2,0 mm adım) USB pinleri ile kart pinleri arası ped boşluğu ~0,8 mm: istisna, bakır dökümü yok, maske köprüsü ve flux temizliği şart.
 - **U29 (TLV1811DBVR) yerleşimi:** `C103` (100 nF) `U29.5 (V+)` ile `U29.2 (V-)` pinlerine ≤ 3 mm mesafede; `R161` (6,8 MΩ), `R158` (511 kΩ), `R88` (150 kΩ) ve `IN+`/`IN−` yolları kısa ve lehim sonrası flux'tan iyice temizlenmiş olmalı (yüksek empedanslı düğümlerde flux kaçağı eşiği kaydırır). `D25/D35/C104` kelepçe düğümü kısa yolla GND düzlemine bağlanmalı.
-- **ERC:** 9 hata boştaki MCU pinlerinden (PA5, PA8, PC13–15, PD0–3; PA2'de no-connect var). Kalanlara no-connect koyarsan ERC temizlenir. 5 uyarı kütüphane sürüm farkı.
+
+- **Op-amp bloğu yerleşimi (26.12):** Q9/Q10 U7/U8 ve R18/R19 ısı kaynaklarından uzak (sıcakta kaçak artar), U4'ün − pinlerine yakın, − düğümü izleri kısa ve temiz (yüksek empedanslı integratör düğümü, flux kaçağı ofset yapar). R9/R11 kolu ve ADS'ye giden R25/R27 kolu NT1/NT3 Kelvin noktasından ayrı ayrı çıksın (ortak izden dallanma sıfır kalibrasyonuna ofset ekler).
+- **C18/C19 dielektrik:** 10 nF **C0G/NP0** (≥ 25 V) kullan. X7R 12 V DC bias altında kapasite kaybeder, döngü ve iniş zamanı değişir.
 
 ## 3. İsteğe bağlı iyileştirmeler
 
@@ -56,6 +58,12 @@ Son güncelleme: 2026-12-22. `ELV1-koruma-v4.2` (`TLV1811DBVR`) ana şemaya akta
 
 ## Kapananlar (2026-12-25)
 
+- **Op-amp sıfırlama Q9/Q10 (Infineon BSS138N + gate seri R170/R171 1K, 26.12; 25.12'deki R168/R169 100K yerine):** C18/C19'a paralel, G = DAC CONTROL (PC6), D = U4 çıkışı, S = U4 −. PC6 HIGH / resette op-amp takipçi olur, çıkış µs içinde 0 V; boşta offset yüzünden 12 V'a kayıp U27/U28 açılırken darbe yapması önlendi. PC6 LOW iken döngüye etkisi yok (R168/R169'daki %1 kazanç hatası, PC6 V_OL kaynaklı ~4–8 mA başlama eşiği ve GND gürültüsü girişi de kalktı). Gemini Neon incelemesiyle (26.12) birlikte: Adım 0 öncesi PC6 ≥ 1 ms HIGH, normal durdurmada ve CC senaryosu 0 A adımında DAC rampası + PC6 HIGH rehbere yazıldı. ERC 0 hata. İkinci Gemini Neon incelemesiyle: IRLML6344 yerine BSS138N (kaçak 1 µA → 0,1 µA @ 25 °C, eşik 0,5 → 0,6–1,4 V, Ciss ~650 → ~41 pF); gate'ler PC6'ya doğrudan bağlıyken takipçi faz payı 38–54°'ye düşüyordu, R170/R171 ile ~79°. Normal durdurma rampası 3–5 ms, kalibrasyonda PC6=HIGH, ESC modunda PC6=LOW dönüşü rehbere yazıldı.
+- **ERC uyarıları temizlendi (26.12):** 6 `lib_symbol_mismatch` uyarısı. U20 STM32G071CBT6 ve U1 ESP32-C3 SuperMini için şemadaki semboller proje kütüphanelerine (`ELV1_Local`, `ESP32_C3_SuperMini`) geri yazıldı; pin yerleri kütüphanedekinden farklıydı, şemayı kütüphaneden güncellemek telleri koparırdı. `ELV1_Local` KiCad 10 biçimine yükseltildi (diff büyük ama diğer sembollerin içeriği aynı). C96–C99'un özel `C_Small_N` önbellek kopyaları standart `Device:C_Small`'a bağlandı (pinler aynı). Netlist değişmedi; ERC 0 hata, 0 uyarı.
+- **Son inceleme (3 × Gemini Neon: şema geneli, op-amp, MCU; 26.12) sonrası şema değişiklikleri:** PA1 /ESP_RX R174 10K pull-up (ESP yokken giriş boşta kalıyordu, kullanıcı kuralı), PA0 /ESP_TX R176 10K pull-up (kullanıcı ekledi), PB6 /TX R175 10K pull-up (MCU reset/programlamada ADuM1201 girişi boşta kalmasın), R42 100R kaldı (kullanıcı kararı: kısa devre koruması; harici porta tek sensör), R60 10K → 12K (~0,57 A; sıcak kasada F6/F8 PTC payı), C54/C55 22 pF → 27 pF C0G (Y2 CL 18 pF), VBAT /MCU VDD'ye taşındı (AN5096), panel butonlarına R172/R173 1K + C105/C106 100 nF, değer alanları (C18/C19 "10nF C0G 50V", R4 "750R 1%", R2 "22K 1%"), footprint birliği (D26 SOT-23, FB3/FB4 ve D13 HandSolder). Netlist yalnızca bunlar kadar değişti, ERC 0 hata. Rehberler güncellendi; mekanik rehberdeki eski 30 V bilgileri 40 V yapıldı.
+- **IRLML6344 footprint birliği:** Q4/Q6 SOT-23-3 (MO-178) → `Package_TO_SOT_SMD:SOT-23` (JEDEC TO-236AB, IRLML6344 Micro3 kılıfı); artık tüm IRLML6344'ler aynı footprint'te.
+- **R4 1K → 750R (kullanıcı):** DAC tam skala ~5,44 A/kanal (toplam ~10,9 A); donanım tavanı F5'in sürekli sınırının altında. 5 A/kanal kodu ≈ 3765. Firmware rehberi güncellendi.
+- **J12 EXTRA PINS (kullanıcı):** boş MCU pinleri (PC13–15, PD0–3, PA5, PA8, PA2) + 5 V / 3,3 V / GND 2×7 başlığa çıktı. ERC'deki bağlanmamış pin hataları kalktı.
 - **FAN3:** J5 (PicoBlade 2 pin), Q7, D17, R87, R90 eklendi; `/FAN CONTROL 3` kullanıcı tarafından PB2'ye bağlandı. Tach yok. Rehberler güncellendi.
 - **TVS'ler çıkarıldı:** D31 (SMBJ24A, /20V), D32 (SMBJ5.0A, +5V), D33 (SMBJ15A, +12V) kullanıcı kararıyla şemadan çıkarıldı (satın alınmadı). Rehberler ve satın alma listesi güncellendi. Besleme raylarında artık aşırı gerilim koruması yok; LRS-50-24 potu 24 V'ta kalmalı.
 - **Rehber–şema son kontrolü:** güncel netlist ile firmware/mekanik rehber, satın alma listesi ve şema tabloları karşılaştırıldı. Düzeltilenler: J4 pin dizilimi (buton 1 J4.15/17/19 → PC7, buton 2 J4.16/18/20 → PB3, encoder, LCD, GND), PB3 artık boş değil, DS18B20 harici prob J6.12/14/16, BNC J6.2/J6.4 (J5 artık FAN3), J6 özeti, C100, op-amp geri beslemesi (R9/R11 1K), optokuplör ifadesi (U29), şönt testi notu, USB-A PTC maddesi, 1K/10K/220K/SS14/IRLML6344/J5 adetleri.
@@ -90,7 +98,7 @@ Son güncelleme: 2026-12-22. `ELV1-koruma-v4.2` (`TLV1811DBVR`) ana şemaya akta
 ## Kapananlar (2026-12-09)
 
 USB-B UART izolasyonu (29.11 kararı şemaya eklendi):
-- **U30 ADuM1201** dijital izolatör (SOIC-8). 10.12'de 2× 6N137S + Q9 + 5 direnç yerine konuldu; kart sadeleşti. Çip CJMCU-1201 modülünden sökülecek.
+- **U30 ADuM1201** dijital izolatör (SOIC-8). 10.12'de 2× 6N137S + Q9 (eski optokuplör devresindeki Q9; bugünkü Q9 BSS138N değil) + 5 direnç yerine konuldu; kart sadeleşti. Çip CJMCU-1201 modülünden sökülecek.
 - Taraf 1 (pin 1–4): VDD1 = USB_VBUS, GND1 = USB_GND. Taraf 2 (pin 5–8): VDD2 = +3,3 V, GND2 = GND. GND1 ile GND2 çipin içinde de ayrı.
 - CH340G artık USB_VBUS'tan (5 V) çalışıyor; V3 yalnızca C58 100 nF ile USB_GND'ye. C41/C44/C39/C42, SRV05-4 GND'si USB tarafına geçti.
 - PC → MCU: CH340G TXD → U30 VIB (3) → VOB (6) → R58 100R → PB7.
