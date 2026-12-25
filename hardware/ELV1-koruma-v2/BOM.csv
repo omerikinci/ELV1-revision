@@ -1,0 +1,38 @@
+Ref,Deger,Kilif,Adet,Kaynak
+K1,HF115F/012-1ZS3,Relay_SPDT_Hongfa_HF115F-1Z-x3,1,STOK: mevcut K1
+Q3,IRLML6344TRPBF,SOT-23,1,STOK: mevcut Q3
+R21,10K,R_0805_2012Metric,1,STOK: mevcut R21
+D4,MMSZ6V8-HT,D_SOD-123,1,STOK: mevcut D4
+D5,1N4148W,D_SOD-123,1,STOK: mevcut D5
+U5,TPSI3052DWZR,SOIC-8_7.5x5.85mm_P1.27mm,1,STOK: mevcut U5
+U10,IRFB4110PBF,TO220horizontalTabDownNoScrewHole:Untitled,1,STOK: mevcut U10
+U22,IRFB4110PBF,TO220horizontalTabDownNoScrewHole:Untitled,1,STOK: mevcut U22
+R98,11K,R_0805_2012Metric,1,STOK: mevcut R98
+R99,22R,R_0805_2012Metric,1,STOK: mevcut R99
+R126,22R,R_0805_2012Metric,1,STOK: mevcut R126
+R118,100K,R_0805_2012Metric,1,STOK: mevcut R118
+R96,100K,R_0805_2012Metric,1,STOK: mevcut R96
+C88,1uF 25V X7R 10%,C_0805_2012Metric,1,STOK: mevcut C88
+C89,4.7uF 25V X7R 10%,C_1206_3216Metric,1,STOK: mevcut C89
+C90,10uF X7R,C_0805_2012Metric,1,STOK: mevcut C90
+F2,15A FUSE,Fuseholder_Clip-5x20mm_Keystone_3512_Inline_P23.62x7.27mm_D1.02x1.57mm_Horizontal,1,STOK: mevcut F2
+D20,SMBJ36CA,D_SMB,1,"OZDISAN: https://www.ozdisan.com/p/TVS-Diodes-386/hottech-smbj36ca-ht-503699 (Hottech SMBJ36CA-HT, ~10500 adet stokta; alt: https://www.ozdisan.com/p/tvs-diyotlar-386/thinking-smbj36ca-tks-639005)"
+R48,100K 0.1%,R_0805_2012Metric,1,STOK: mevcut R48 (U14 zincirinden yeniden kullanim)
+R130,150K 0.1%,R_0805_2012Metric,1,STOK: mevcut R130
+R121,150K 0.1%,R_0805_2012Metric,1,STOK: mevcut R121 (U14 zincirinden yeniden kullanim)
+R131,10K 0.1%,R_0805_2012Metric,1,STOK: mevcut R131
+R132,4.7K 0.1%,R_0805_2012Metric,1,STOK: mevcut R132
+C77,22nF X7R,C_0805_2012Metric,1,STOK: mevcut C77
+U24,PC817C,DIP-4_W7.62mm,1,"OZDISAN: https://www.ozdisan.com/p/transistor-ve-fotovoltaik-cikisli-optokuplorler-189/sharp-pc817c-pc817x3nsz9f-34836 (Sharp PC817X3NSZ9F, 45432 adet stokta; SMD alt: https://www.ozdisan.com/p/transistor-ve-fotovoltaik-cikisli-optokuplorler-189/toshiba-tlp185gb-tpl-set-489618)"
+D21,1N4148W,D_SOD-123,1,"STOK degeri (D5 ayni parca; elde yalniz 1 adet varsa ek +1 adet) / OZDISAN: https://www.ozdisan.com/p/dogrultucu-diyotlar-389/diodes-1n4148w-7-f-609850 (Diodes 1N4148W-7-F, 10625 adet stokta)"
+R87,10K 0.1%,R_0805_2012Metric,1,STOK: mevcut R87 (U14 zincirinden yeniden kullanim)
+R54,47K 0.1%,R_0805_2012Metric,1,STOK: mevcut R54
+R55,3.3K 0.1%,R_0805_2012Metric,1,STOK: mevcut R55
+D17,BAS70-04,SOT-23-3,1,STOK: mevcut D17 (U14 zincirinden D2 BAT54S yerine tasindi)
+C40,100nF X7R,C_0805_2012Metric,1,STOK: mevcut C40
+R103,47K 0.1%,R_0805_2012Metric,1,STOK: mevcut R103
+R104,3.3K 0.1%,R_0805_2012Metric,1,STOK: mevcut R104
+C75,22nF X7R,C_0805_2012Metric,1,STOK: mevcut C75
+U21,ADS1115IDGS,TSSOP-10_3x3mm_P0.5mm,1,STOK: mevcut U21
+FB5,600R 100MHz,L_0603_1608Metric_Pad1.05x0.95mm_HandSolder,1,STOK: mevcut FB5
+C81,100nF X7R,C_0805_2012Metric,1,STOK: mevcut C81

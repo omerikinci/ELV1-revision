@@ -24,16 +24,23 @@ Referans:
    gerekirse filtre yeniden değerlendirilecek.
  - Kasa 3D baskı, plastik. Metal kasa yok. Koruma toprağı (PE) yalnızca
    şebeke giriş soketine ve LRS-50-24 FG terminaline gider.
- - Ön panelde J5 BNC ölçüm çıkışı var (bölüm 8).
+ - Ön panelde BNC ölçüm çıkışı var (panel tipi, kabloyla J6'ya; bölüm 8).
  - Dış bağlantıların toprak yolları bölüm 9'daki kurala göre ele alınır:
-   USB-B optokuplörle izole, USB-A yalnızca topraksız cihazlar için.
+   USB-B dijital izolatörle (ADuM1201) izole, USB-A yalnızca topraksız cihazlar için.
  - F1 mevcut 2 A gecikmeli sigorta. DC kesme kapasitesi tezgâh
    doğrulamasına dahil. D1, pozitif beslemeye seri koruma sağlar.
  - Yük MOSFET'leri doğrudan PCB'ye lehimlenecek. Soğutucu ve PCB montajı
    birlikte ele alınacak.
- - K1'in parça, footprint ve kontak uygunluğu montajda doğrulanacak.
- - İsteğe bağlı ek 12 V fan için konnektör ve montaj boşluğu kapalı
-   kasa testine göre değerlendirilecek.
+ - K3: Helishun HLS-14F2L-DC12V-C (14.12.2026, HF115F/012-1ZS3 yerine).
+   Footprint myRELAY:Relay_SPDT_Helishun_HLS-14F2 (datasheet ölçüleri:
+   15,24 / 5,08 / 5,08 mm, sıra arası 7,6 mm, 8 × Ø1,3). Pin sırası HF115F
+   ile aynı: bobinin yanındaki kontak sütunu NC, orta COM, uç NO.
+   Gövde 29 × 12,6 × 20,6 mm. Çalışma ortamı en fazla 70 °C: soğutucudan
+   ve MOSFET'lerden uzak yerleştir. Kontak 16 A 30 VDC, en fazla 110 VDC.
+ - Ek 12 V fan (FAN3) için J5 konnektörü şemada (Molex PicoBlade 2 pin,
+   pin 1 +12 V, pin 2 Q7 ile anahtarlanan dönüş, tach yok), PB2 ile
+   sürülür (firmware rehberi bölüm 2). Montaj boşluğu
+   kapalı kasa testine göre değerlendirilecek.
 
 2. MEAN WELL MONTAJI VE SOĞUTMA
 -------------------------------------------------------------------------------
@@ -68,7 +75,8 @@ Referans:
 
 4. MOSFET / ŞÖNT BLOĞU VE PCB MONTAJI
 -------------------------------------------------------------------------------
- - Dört yük MOSFET'inin soğutucuya bastığı yüzeyler ve montaj düzeni gerçek
+ - Soğutucuya basan MOSFET'lerin (U7/U8 IRFP260N yük; U27/U28 IRFB4110
+   DUT anahtarı da soğutucudaysa) yüzeyleri ve montaj düzeni gerçek
    parçalarla kontrol edilecek. Tabların elektriksel potansiyeli netlistten
    doğrulanmadan ortak metal bloğa yalıtımsız bağlanmayacak.
  - İzolasyon pedi, burç ve vida gerekiyorsa bunlar 3D/mekanik ölçülere dahil.
@@ -114,8 +122,10 @@ Referans:
    alanı ve sıcak parçalara temas kontrolü.
  - Mean Well ile soğuk açılış ve sıcak yeniden açılışta DC giriş tepesi,
    yük altındaki en düşük gerilim ve 5 V/12 V hatları kaydedilecek.
- - USB şarjı 1 A hedefte, iki fan, ekran ve ESP etkin durumlar birlikte denenir;
-   1 A ayarının toleransı olduğu unutulmaz. Ek fan takılırsa testi tekrarla.
+ - USB şarjı ~0,57 A hedefte (R60 12K), üç fan, ekran ve ESP etkin durumlar
+   birlikte denenir; SY6280 akım sınırının toleransı olduğu unutulmaz. Kapalı
+   kasa sıcaklığında F6/F8 PTC çiftinin şarj akımında açmadığını doğrula
+   (50–60 °C'de PTC tutma akımı düşer). Ek fan takılırsa testi tekrarla.
  - Ardından DUT yükü kademeli artırılıp 150–160 W hedef çalışma koşulu denenir.
    DUT gücü yük bloğunda harcanır. Mean Well kartın yardımcı yüklerini besler.
  - Ortam, Mean Well gövdesi, MOSFET bloğu, şöntler ve yakın plastik
@@ -149,10 +159,15 @@ Referans:
    24,0 V'a ayarla. J1'e bağlamadan önce polariteyi ve çıkış gerilimini ölç. U6/U17
    TPS54302 için 28 V önerilen VIN üst sınırına açılış tepesi ve
    tolerans dahil pay bırak. Alt sınırı yükteki 12 V regülasyonu ile
-   doğrula. DUT girişindeki 30 V çalışma sınırı ayrı bir değerdir.
- - /20V hattında, F1 sonrasında C3 100 µF 50 V elektrolitik var. Kablo
-   kaynaklı ani akım değişimlerini karşılar. LRS-50-24 regüle çıkış
-   verdiği için eski trafo düzenindeki büyük bulk kondansatör gerekmez.
+   doğrula. DUT girişindeki 40 V çalışma sınırı ayrı bir değerdir.
+   /20V hattında TVS yok (D31 SMBJ24A 25.12.2026'da bilerek çıkarıldı).
+   Potu 24 V'ta bırak; TPS54302'nin 28 V sınırını yalnızca D1/F1 ve C3
+   karşılamaz, aşırı gerilime karşı koruma yoktur.
+ - /20V hattında, F1 sonrasında C3 470 µF 50 V elektrolitik var
+   (THT, D12,5 mm, P5 mm). Kablo kaynaklı ani akım değişimlerini
+   karşılar ve güç kesintisinde firmware'in yükü kapatması için birkaç
+   ms süre sağlar (firmware rehberi bölüm 6). Saniyeler mertebesinde
+   dayanma gerekmez.
    50 V, potun 28,8 V üst ayarına ve OVP'ye pay bırakır.
  - Harici DC ile çalışma seçeneği kullanılırsa arka paneldeki eski
    I-0-II seçici iki DC kaynağı seçer. I = Mean Well DC çıkışı,
@@ -172,21 +187,27 @@ Referans:
  açılış/kapanış, senaryo adımları ve düşük frekanslı değişimler için.
  Anahtarlamalı ripple ölçümüne uygun değil; o iş için diferansiyel prob.
 
-   J6.2 (DUT +, K1 öncesi) ── R136 5,1 kΩ 1206 ── J5 merkez
-   J5 gövde ──┬── R135 100 Ω %1 ────┬── F3 PTC ── GND
-              ├── C91 100 nF X7R ───┤
-              ├── D18 SS14 ─────────┤
-              └── D19 SS14 (ters) ──┘
+   J11.2 (DUT +, F5 ve K3 öncesi) ── R136 5,1 kΩ 0,5 W ── J6.4 ── BNC merkez
+   BNC gövde ── J6.2 ──┬── R135 100 Ω %1 ────┬── F3 PTC ── GND
+                       ├── C91 100 nF X7R ───┤
+                       ├── D18 SS14 ─────────┤
+                       └── D19 SS14 (ters) ──┘
+
+ BNC kartta değil, ön panele somunla takılır. Kart ile BNC arasında iki
+ tel: J6.4 merkez, J6.2 gövde (BNC'nin lehim pabucu). R136 ve gövde
+ ağının tamamı kartta kalır; kablo kısa devre olsa da akım sınırlıdır.
+ İki teli birlikte bük (bükülü çift) ya da ince koaks kullan.
 
  Merkez hattı:
  - R136, merkez pin kısa devresinde akımı sınırlar: 30 V'ta 5,9 mA ve
-   0,18 W. 1206 0,25 W yeterli; sınıra yaklaşık 36 V'ta ulaşılır.
+   0,18 W, 40 V'ta 0,31 W. Normal 1206 (0,25 W) 40 V'ta yetmez; bu
+   yüzden 0,5 W üstü 1206: Viking PWR06FTEQ5101A (0,75 W, %1, Özdisan).
  - 1 MΩ osiloskop girişinde oran 1 MΩ / (1 MΩ + 5,1 kΩ) ≈ 0,995.
    Okuma yaklaşık %0,5 düşük; gerekirse 1,005 ile çarp.
  - R136 ile kablo ve osiloskop kapasitesi alçak geçiren filtre oluşturur.
    1 m koaksiyel kabloyla (yaklaşık 100 pF/m) bant genişliği yaklaşık
    250 kHz. Kısa kablo kullan.
- - BNC merkezi K1'den önce bağlı. Röle açıkken de DUT gerilimini
+ - BNC merkezi F5 ve K3'ten önce bağlı. Röle açıkken de DUT gerilimini
    gösterir; ters polaritede negatif okunur.
 
  Gövde kolu (toprak döngüsü kırıcı):
@@ -200,16 +221,18 @@ Referans:
  - D18/D19, hata akımında R135'i korur. Ters paralel oldukları için
    üzerlerindeki gerilim 1 V'un altında kalır; SS14'ün 40 V sınırına
    yaklaşılmaz.
- - Akım ölçümü etkilenmez: şöntler GND'den önce, J6.1 doğrudan GND'de.
+ - Akım ölçümü etkilenmez: şöntler GND'den önce, J11.1 doğrudan GND'de.
 
  Hata durumu ve F3:
  - DUT + BNC gövdesine değerse ya da osiloskop bağlıyken topraklı bir
-   metale değerse akım DUT + → gövde → D18/D19 → F3 → GND → J6.1 →
-   DUT − yolundan akar. Akımı Mean Well değil test kaynağı belirler;
+   metale değerse akım DUT + → gövde → D18/D19 → F3 → GND → J11.1 →
+   DUT − yolundan akar. Bu akım F3 açılana kadar J6.2 telinden de geçer;
+   F3 milisaniyeler içinde açtığı için konnektörün aldığı normal tel
+   yeterli. Akımı Mean Well değil test kaynağı belirler;
    akü gibi bir kaynakta çok yüksek olabilir.
  - F3 FSMD010-1206-R: Ih 0,10 A, It 0,25 A, Vmax 60 V DC, Imax 100 A,
    Rmin 1,6 Ω, R1max 15 Ω, 0,5 A'de en fazla 1 s'de açar. Soğuk direnci
-   30 V'ta hata akımını yaklaşık 19 A ile sınırlar, Imax içinde kalır.
+   40 V'ta hata akımını yaklaşık 25 A ile sınırlar, Imax içinde kalır.
    60 V sınırı ±60 V yanlış bağlantı hedefini de karşılar.
  - F3 açıkken gövde boşta kalır ve osiloskop anlamsız değer gösterir.
    Hata kalkıp PTC soğuyunca kendiliğinden sıfırlanır.
@@ -219,64 +242,96 @@ Referans:
  USB ve diğer dış bağlantılar: bölüm 9.
 
  Mekanik:
- - Kasa plastik olduğu için izoleli BNC gerekmez. J5'e panel tipi BNC
-   footprint'i atanacak.
- - Etiket: "ÖLÇÜM ×1 · 1 MΩ · maks. 30 V · gövde = GND". DUT girişi ve
+ - Kasa plastik olduğu için izoleli BNC gerekmez ("izoleli" = dişli
+   gövdenin panelden yalıtılması; yalnızca metal panelde gerekir).
+ - BNC: panel tipi, somunlu, lehim pabuçlu 50 Ω dişi. Aday: KLS
+   L-KLS1-BNC015 (Özdisan). Şemada sembolü yok; yalnızca J6.2/J6.4.
+ - Gelince ölç: orta uç–gövde açık devre, dişli gövde–lehim pabucu kısa
+   devre (ikisi aynı dış iletken).
+ - Etiket: "ÖLÇÜM ×1 · 1 MΩ · maks. 40 V · gövde = GND". DUT girişi ve
    besleme girişiyle karışmayacak yere yerleştir.
 
 9. DIŞ BAĞLANTILAR VE TOPRAK YOLLARI (29.11.2026)
 -------------------------------------------------------------------------------
  Kural: ELV1 GND'sine toprak üzerinden sağlam bağlanan tek yol DUT −
- (J6.1) olmalı. Diğer her topraklı dış bağlantı iki şey getirir:
+ (J11.1) olmalı. Diğer her topraklı dış bağlantı iki şey getirir:
  - Paralel dönüş yolu (toprak döngüsü). Akım ölçümünü bozmaz, çünkü
    şöntler GND'den önce; gürültü ve küçük ofset yaratır.
  - Hata yolu. DUT + topraklı bir yere değerse akım o bağlantının GND'si
-   üzerinden DUT −'ye döner. Bu yolda F2 dahil hiçbir koruma yoktur.
+   üzerinden DUT −'ye döner. Bu yolda F5 dahil hiçbir koruma yoktur.
  Diyot bu yolları ayıramaz: hata akımı, şarj ve veri dönüşüyle aynı
  yönde (dışarıdan ELV1 GND'sine) akar.
 
  Bağlantı          GND akımı        Çözüm
  ----------------  ---------------  ------------------------------------
- DUT (J6)          ana yük akımı    doğrudan GND, tek sağlam yol
+ DUT (J11)         ana yük akımı    doğrudan GND, tek sağlam yol
  BNC osiloskop     µA               döngü kırıcı + F3 (bölüm 8)
- USB-B PC          yalnızca veri    6N137 ile UART izolasyonu
- USB-A şarj        1 A'e kadar      GND dönüşünde PTC + kullanım kısıtı
- DS18B20 probu     ~1 mA            kullanım uyarısı
+ USB-B PC          yalnızca veri    ADuM1201 ile UART izolasyonu (şemada)
+ USB-A şarj        ~0,57 A          GND dönüşünde F6/F8 PTC + kullanım kısıtı
+ DS18B20 probu     ~1 mA            GND dönüşünde F7 PTC + kullanım uyarısı
 
- USB-B PC bağlantısı (şemaya eklenecek):
-   STM32 PB6 (TX) ── 6N137 #1 LED ── 6N137 #1 çıkış ── CH340G RXD
-   CH340G TXD ── 6N137 #2 LED ── 6N137 #2 çıkış ── STM32 PB7 (RX)
+ USB-B PC bağlantısı (şemada, 09.12.2026; 10.12.2026'da ADuM1201'e geçildi):
+   STM32 PB6 (TX) ── R59 100R ── U30 VIA (7) ══► VOA (2) ── CH340G RXD
+   CH340G TXD ── U30 VIB (3) ══► VOB (6) ── R58 100R ── PB7 (RX)
 
- - CH340G VCC = USB-B VBUS (PC, 5 V). V3 pini 100 nF ile USB GND'ye.
-   Kristal kondansatörleri ve SRV05-4'ün GND ucu USB GND'ye bağlanır.
- - USB GND ve USB-B konnektör gövdesi kart GND'sine bağlanmaz.
- - #1: LED anodu R ~200 Ω ile +3,3 V'a, katodu PB6'ya (~8 mA). Çıkış
-   tarafı VCC = USB VBUS, açık kollektör çıkış 1 kΩ ile USB VBUS'a
-   çekilir, CH340G RXD'ye gider.
- - #2: LED anodu R ~390 Ω ile USB VBUS'a, katodu CH340G TXD'ye
-   (~8 mA). Çıkış tarafı VCC = kart +5 V, çıkış 1 kΩ ile +3,3 V'a
-   çekilir, PB7'ye gider. PC bağlı değilken LED sönük, PB7 high.
- - 6N137 çıkış tarafı 4,5–5,5 V ister; bu yüzden #2 kart +5 V'tan
-   beslenir, çıkışı yine de 3,3 V'a çekilir. Her 6N137'nin VCC–GND
-   arasına pinine yakın 100 nF. Enable pini (7) VCC'ye bağlanır.
- - İki taraf da iletimde düşük olduğu için sinyal terslenmez.
- - J4'te iki ek hat gerekir: USB-B VBUS ve USB-B GND. Altı GND pininden
-   ikisi bu iş için ayrılabilir (ör. D−'nin yanındaki J4.8 ve J4.9).
-   Ön panel kartında da USB-B GND, kart GND'sinden ayrı tutulmalı.
+ - Parça: Analog Devices ADuM1201 (SOIC-8 dar,
+   Package_SO:SOIC-8_3.9x4.9mm_P1.27mm). İki kanal, biri her yöne.
+   Her taraf kendi beslemesiyle çalışır (2,7–5,5 V); taraf 1 USB'nin
+   5 V'u, taraf 2 kartın +3,3 V'u. Çip CJMCU-1201 modülünden sökülecek.
+ - USB tarafı: CH340G VCC = USB_VBUS (PC, 5 V), V3 yalnızca C58 100 nF
+   ile USB_GND'ye. C41 10 µF ve C44 100 nF USB_VBUS'ta. Kristal
+   kondansatörleri ve SRV05-4 GND ucu USB_GND'de. SRV05-4 VP (pin 5)
+   bilerek boşta; iç zener veri hatlarını yine sınırlar.
+ - USB_GND ve USB-B konnektör gövdesi kart GND'sine hiçbir yerde
+   bağlanmaz.
+ - U30 pin 1 VDD1 = USB_VBUS, pin 4 GND1 = USB_GND; pin 8 VDD2 = +3,3 V,
+   pin 5 GND2 = GND. GND1 ile GND2 çipin içinde de birbirinden ayrı.
+ - Çıkışlar push-pull, pull-up direnci gerekmez. Bir tarafın beslemesi
+   yokken öbür taraftaki çıkış high kalır: PC bağlı değilken PB7 high,
+   kart kapalıyken CH340G RXD high.
+ - Her taraf için pinine yakın 100 nF: C101 (pin 1–4 arası), C102
+   (pin 8–5 arası).
+ - Sinyal terslenmez; USART1 ayarları değişmez.
+ - USB-B kablosu J6 FRONT PANEL 2'ye gelir (JST PUD 2×8): J6.1
+   USB_VBUS, J6.3 D−, J6.5 D+, J6.7 USB_GND. USB-B GND ve gövdesi ön
+   panelde de kart GND'sinden ayrı tutulur. J4'te USB hattı yok.
+ - PCB: USB tarafı (U15, U12, Y1, C39/C41/C42/C44/C58, R50/R52, C101 ve
+   U30'un 1–4 numaralı ayakları) ayrı bir bölgede. Bu bölge ile kart
+   GND'si arasında, U30'un altı dahil, bakır yok.
+   Boşluk en az 2 mm (60 V'a göre yeterli, ESD için fazlası iyi). İstisna J6:
+   2,0 mm adımlı JST PUD'da USB pinleri (J6.1/3/5/7) ile kart tarafı pinleri
+   arasındaki ped boşluğu ~0,8 mm. Düşük gerilimli işlevsel izolasyon için
+   yeterli; J6 pinleri arasında bakır dökümü olmasın, lehim maskesi köprüsü
+   kalsın, montajdan sonra flux temizlenip USB_GND–GND arası MΩ ölçülsün.
 
  USB-A şarj çıkışı:
- - GND dönüşüne seri PTC: tutma akımı ~1,5 A (SY6280'in 1 A ayarı ve
-   toleransının üzerinde), açma ~3 A, en az 30 V, tercihen 60 V.
-   Yalnızca hata akımını keser; normal şarjda düşüm birkaç on mV.
- - Bu GND izi ve USB-A konnektörü açma akımını (~3 A) kısa süre
+ - GND dönüşüne seri PTC (şemada, 24.12.2026): F6 ve F8 paralel, ikisi
+   de Fuzetec FSMD050-24-1206R (eldeki parça). Tek parça 0,5 A tutma,
+   1 A açma, 24 VDC, R1max 0,75 Ω. Paralel çift ~1 A tutma, ~2 A açma.
+   J6.13 ve J6.15 F6/F8 üzerinden GND'ye gider.
+ - Bu yüzden SY6280 akım sınırı düşürüldü: R60 6,8 kΩ → 10 kΩ (24.12) →
+   12 kΩ (26.12), nominal ~0,57 A (6800/R). 12 kΩ, kasa içi 50–60 °C'de PTC
+   tutma akımı düştüğünde (çift ~0,7 A) pay bırakır. Şarjda PTC çifti
+   üzerindeki düşüm ~0,2 V'a kadar.
+ - Sınır: FSMD050-24 24 V'luk. Gerçekçi döngüde (DUT − kablosundaki
+   düşüm) gerilim birkaç volttur. DUT − kablosu çıkıp yük akımının hepsi
+   bu yoldan dönerse PTC üzerinde 24 V'u aşan gerilim kalabilir; bu
+   durumda PTC hasar görebilir. Kullanım kısıtı bu yüzden geçerli kalır.
+ - SY6280 bu döngüye karşı korumaz: yalnızca +5 V çıkış akımını sınırlar,
+   döngü akımı ise şarj edilen cihazın GND'sinden geri gelir.
+ - Bu GND izi ve USB-A konnektörü açma akımını (~2 A) kısa süre
    taşıyabilmeli; izi buna göre boyutlandır.
  - Döngü yalnızca topraklı bir cihaz şarj edilirse oluşur. Kullanım
    kısıtı: USB-A yalnızca topraksız cihazlar (telefon, tablet,
    powerbank) içindir. Bu not kullanım kılavuzuna/veri sayfasına girer.
 
  DS18B20 ve ESP32:
- - Harici DS18B20 probu topraklı bir yüzeye bağlanmamalı; DQ hattındaki
-   100 Ω seri dirençler GND yolunu korumaz. Kullanım notu.
+ - Harici DS18B20 probu topraklı bir yüzeye bağlanmamalı. DQ (R41) ve
+   +3,3 V (R42) hattındaki 100 Ω seri dirençler yalnızca kısa devre ve
+   ESD içindir, GND yolunu korumaz. GND dönüşüne seri PTC F7 (şemada,
+   24.12.2026): FSMD010-1206-R (F3 ile aynı), tutma 0,1 A. J6.16 F7
+   üzerinden GND'ye gider; DS18B20 en fazla ~1,5 mA çeker, düşüm birkaç mV.
+ - J6.6/8/10 (ek GND'ler) doğrudan GND'dedir, PTC'den geçmez.
  - ESP32-C3 SuperMini'nin USB-C'si kart GND'sinde. Programlama sırasında
    DUT bağlı olmamalı ya da prize takılı olmayan laptop kullanılmalı.
 
@@ -287,6 +342,9 @@ Referans:
 
 10. ELV1 SHUNT SICAKLIK TESTİ (23 Kasım 2026)
 -------------------------------------------------------------------------------
+ - NOT: Bu test eski şönt düzeniyle yapıldı. Şemadaki güncel şönt kanal
+   başına tek R18/R19 VMS-R020 (0,02 Ω); 5 A/kanalda şönt başına 0,5 W.
+   Sonuç güncel parça için ölçülmüş değildir, tekrarlanacak.
  - Test edilen düzen iki MOSFET kolundan oluşuyor. Her kolda iki adet
    Isabellenhütte VMS-R100-1.0-U (0,1 Ω, %1, 2512) paralel bağlı.
    Kol başına nominal eşdeğer direnç 0,05 Ω.
@@ -309,16 +367,21 @@ Referans:
  [ ] LRS-50-24 çıkış ayarını (24,0 V), montaj ölçülerini ve FG bağlantısını kaydet.
  [ ] Şebeke giriş sigortasının değeri, tipi ve soketi.
  [ ] Kapalı kasa EMC kontrolü; gerekirse şebeke EMI filtresini yeniden değerlendir.
- [ ] J5 BNC için panel tipi footprint seç, şemaya ata ve ön panel etiketini hazırla.
- [ ] USB-B 6N137 izolasyonunu şemaya ekle; J4'te USB-B VBUS ve USB-B GND ayır.
- [ ] USB-A GND dönüşüne PTC ekle; GND izini ~3 A'e göre boyutlandır.
+ [x] BNC kablo bağlantısı J6'da (J6.2 gövde, J6.4 merkez), 10.12.2026.
+ [ ] Panel tipi BNC al (aday KLS1-BNC015) ve ön panel etiketini hazırla.
+ [x] USB-B ADuM1201 izolasyonu şemada (09–10.12.2026).
+ [x] USB-B için ayrı konnektör: J6 (10.12.2026).
+ [ ] Ön panel: USB-B GND ve gövdesi kart GND'sine bağlanmaz.
+ [x] USB-A GND dönüşüne PTC: F6/F8 paralel FSMD050-24 (24.12.2026).
+ [ ] USB-A GND izini ~2 A açma akımına göre boyutlandır.
  [ ] Kullanım notları: USB-A yalnızca topraksız cihaz, DS18B20 probu, ESP32 USB-C.
  [ ] 3D baskı malzemesini sıcaklık ve alev davranışına göre seç.
  [ ] Soğutucunun MOSFET tablarından yalıtımı ve kasa dışına açıklığı.
  [ ] Revision PCB ile kasa/soğutucu montaj deliklerinin ortak ölçü çizimi.
  [ ] Fan yönleri ve hava giriş açıklıklarının çizimde işaretlenmesi.
- [ ] İsteğe bağlı fan konnektörünün şema/PCB'ye eklenmesi ve fiziksel fan yeri.
- [ ] K1 kesin parça/footprint/pin uygunluğunun tamamlanması.
+ [x] Ek fan konnektörü şemada: J5 FAN3 (25.12.2026).
+ [ ] FAN3 fiziksel fan yeri (kontrol pini PB2, 25.12.2026).
+ [x] K3 HLS-14F2L-DC12V-C footprint ve pin sırası (datasheet ile, 14.12.2026).
  [ ] Ön DC anahtarının terminal haritası ve DC kontak uygunluğu.
  [ ] Harici DC seçeneği uygulanırsa seçicinin örtüşmesiz geçişi ve DC uygunluğu.
  [ ] Kapalı kasa Mean Well çıkış gerilimi ve tam yük sıcaklık kayıtları.
