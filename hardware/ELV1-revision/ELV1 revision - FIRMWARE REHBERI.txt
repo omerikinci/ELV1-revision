@@ -76,10 +76,11 @@ DUT (test edilen kaynak), azami 40 V:
    (bölüm 3).
  - Güç yolunda kondansatör yok. K3 kapalıyken kaynak çıkarılırsa
    LOAD VOLTAGE IN hızla düşer (PA3 RC ≈ 41 µs).
- - DS18B20 bağlantıları J4.18, J7 ve J10 (bölüm 7). Pil kapasite testi
-   de diğer DUT testleri gibi J11'den yapılır.
- - J5 ön panel BNC ölçüm çıkışı, yalnızca donanım. J11.2 (DUT +, F5
-   öncesi) → R136 5,1 kΩ 0,5 W → BNC merkez. BNC gövde → R135 100 Ω ∥
+ - DS18B20 bağlantıları J7, J10 ve harici prob için J6.12/14/16 (bölüm 7).
+   Pil kapasite testi de diğer DUT testleri gibi J11'den yapılır.
+ - Ön panel BNC ölçüm çıkışı, yalnızca donanım; panele J6.4 (merkez) ve
+   J6.2 (gövde) üzerinden gider. J11.2 (DUT +, F5
+   öncesi) → R136 5,1 kΩ 0,5 W → J6.4 → BNC merkez. BNC gövde → J6.2 → R135 100 Ω ∥
    C91 100 nF ∥ D18/D19 (SS14, ters paralel) → F3 FSMD010-1206-R PTC →
    GND. MCU bu hattı okumaz. Ayrıntılar mekanik rehberin 8. bölümünde.
 
@@ -90,7 +91,8 @@ Yardımcı besleme (J1):
    bloke eder. Doğru polaritede diyot düşümü ve ısınması ölçülecek.
  - J1 DC INPUT, dahili Mean Well LRS-50-24'ün DC çıkışından beslenir.
    V+ J1.1, V− J1.2. F1 sonrasında /20V hattında C3 470 µF 50 V
-   elektrolitik (güç kesintisinde kapatma süresi için, bölüm 6), C16/C45 10 µF ve C20/C49 100 nF var. D1, C3'ü ters
+   elektrolitik (güç kesintisinde kapatma süresi için, bölüm 6), C16/C45/C100 10 µF ve C20/C49 100 nF var.
+   /20V, +12 V ve +5 V raylarında TVS yok (D31–D33 25.12.2026'da bilerek çıkarıldı). D1, C3'ü ters
    polariteden de korur. Panel ve isteğe bağlı harici DC kablajı için mekanik rehberin
    7. bölümüne bak.
  - U6 TPS54302 → 5 V, U17 TPS54302 → 12 V, U3 AP2112K → 3,3 V.
@@ -100,9 +102,15 @@ Yardımcı besleme (J1):
    çıkış potu 28,8 V'a kadar çıkabilir; 24 V'ta bırak. Kaynağın ayarı, toleransı, açılış tepesi ve yükteki dibi ölçülecek.
    Yardımcı besleme alt eşiği, 12 V hattının ve gate sürüşünün marjıyla
    belirlenecek. Harici test kaynağının J11'deki 40 V sınırı ayrı.
- - USB şarj U16 SY6280, R60 = 6,8 kΩ ile nominal 1 A. PA15 yalnızca
+ - USB şarj U16 SY6280, R60 = 10 kΩ ile nominal ~0,68 A (24.12.2026'da
+   6,8 kΩ / 1 A'den düşürüldü; GND dönüşündeki F6/F8 PTC çifti ~1 A
+   tutar). PA15 yalnızca
    etkinleştirir. Varsayılan kapalı. Şarj, fanlar ve ESP darbe akımı
    birlikteyken yardımcı besleme doğrulanacak.
+ - Ön panel 2 konnektörü J6 (JST PUD 2×8): 1/3/5/7 USB-B PC (USB_VBUS,
+   D−, D+, USB_GND), 9/11 USB-A şarj 5 V, 13/15 şarj GND dönüşü (F6/F8),
+   2/4 BNC gövde/merkez, 6/8/10 GND, 12/14/16 harici DS18B20 (+3,3 V R42
+   100R, DQ, GND F7). Ayrıntılar mekanik rehberin 8 ve 9. bölümlerinde.
  - USB-B PC bağlantısı ADuM1201 dijital izolatörle izole (U30;
    şemada 10.12.2026). CH340G PC'nin VBUS'undan 5 V'ta çalışır, USB_GND kart
    GND'sinden ayrıdır. Devre mekanik rehberin 9. bölümünde. PC veri
@@ -130,19 +138,21 @@ Yardımcı besleme (J1):
  18   PA7         BUZZER2, TIM14_CH1 PWM      Q6 → BZ2
  19   PB0         STATUS LED                  D13, HIGH = yanar
  20   PB1         POLARITY_OK, EXTI1          U29 TLV1811 push-pull, LOW = ters; pull yok (R89 100R)
+ 21   PB2         FAN CONTROL 3               Q7 → J5 FAN3, HIGH = aç (tach yok)
  22   PB10        FAN CONTROL 2               Q2 → J3 FAN2, HIGH = aç
- 23   PB11        DS18B20 DQ, open-drain      J4.18, J7.1 ve J10.1
+ 23   PB11        DS18B20 DQ, open-drain      J6.14, J7.1 ve J10.1
  24   PB12        OUT CONTROL                 HIGH = U27/U28 aç, reset LOW
  25   PB13        Encoder A, EXTI13           Aktif LOW
  26   PB14        Encoder B, EXTI14           Aktif LOW
  27   PB15        Encoder SW, EXTI15          Aktif LOW
  30   PC6         DAC CONTROL                 HIGH = kelepçe, reset HIGH
- 31   PC7         Panel butonu, EXTI7         J4.13, aktif HIGH, 10 kΩ pull-down
+ 31   PC7         Panel butonu 1, EXTI7       J4.17, aktif HIGH, R29 10 kΩ pull-down
  33   PA11        I2C2_SCL                    J4.5, ADS'ler ve DAC
  34   PA12        I2C2_SDA                    J4.7, ADS'ler ve DAC
  35   PA13        SWDIO                       J8.2
  36   PA14        SWCLK                       J8.3
  37   PA15        USB CHARGE                  HIGH = etkin, reset LOW
+ 42   PB3         Panel butonu 2, EXTI3       J4.18, aktif HIGH, R38 10 kΩ pull-down
  43   PB4         TACT1, TIM3_CH1 capture     J2.1, FAN1 tach
  44   PB5         TACT2, TIM3_CH2 capture     J3.1, FAN2 tach
  45   PB6         USART1_TX                   CH340G RXD
@@ -150,11 +160,28 @@ Yardımcı besleme (J1):
  47   PB8         RELAY CONTROL               Q8 → K3, HIGH = çekili, reset LOW
  48   PB9         FAN CONTROL 1               Q5 → J2 FAN1, HIGH = aç
 
- - PA2, PA5, PA8, PB2, PB3, PC13–PC15 ve PD0–PD3 boş. Eski DUT SENSE
+ - PA2, PA5, PA8, PC13–PC15 ve PD0–PD3 boş. Eski DUT SENSE
    (PA2) kaldırıldı; U27/U28 iletimi MOS BACK READ ile doğrulanır.
  - Hiçbir girişte MCU dahili pull-up/pull-down kullanılmaz. Gereken her
    bias şemada harici dirençle var. PB1 düz giriş (GPIO_NOPULL).
  - J2/J3: pin 1 tach, pin 2 +12 V, pin 3 anahtarlanan fan dönüşü.
+ - J5 FAN3 (Molex PicoBlade 2 pin): pin 1 +12 V, pin 2 Q7 ile anahtarlanan
+   dönüş (D17 SS14 flyback, R87 10 kΩ gate pull-down, R90 1 kΩ seri).
+   Tach yok. PB2 (FAN CONTROL 3) ile sürülür, HIGH = aç. R87 sayesinde
+   reset sırasında kapalı.
+ - J4 FRONT PANEL (JST PUD 2×10):
+   * 1 +3,3 V (LCD lojik), 3 +5 V (LCD arka ışık), 5 I2C SCL, 7 I2C SDA,
+     9 GND: LCD grubu.
+   * 2 Encoder B (R35 1K → PB14, R31 4,7K pull-up, C34), 4 Encoder A
+     (R36 1K → PB13, R33 4,7K, C35), 6 Encoder SW (R37 1K → PB15, R34
+     10K, C36), 8 GND: encoder grubu.
+   * 15 / 17 / 19: Panel butonu 1. 15 = +3,3 V (R30 1K), 17 = PC7
+     (R29 10K pull-down), 19 = GND.
+   * 16 / 18 / 20: Panel butonu 2. 16 = +3,3 V (R44 1K), 18 = PB3
+     (R38 10K pull-down), 20 = GND.
+   * 10, 11, 12, 13, 14: ek GND.
+   * Butonlar 1K üzerinden 3,3 V'u girişe verir: basılı ≈ 3,0 V (HIGH),
+     bırakılmış 0 V. 1K, kablo kısa devresinde akımı 3,3 mA ile sınırlar.
  - J8 PROGRAM PINS (Molex 5 pin): 1 +3,3 V, 2 SWDIO, 3 SWCLK, 4 NRST,
    5 GND. SWDIO'da R164 10K harici pull-up, SWCLK'de R165 10K harici
    pull-down var.
@@ -318,8 +345,8 @@ Akım setpoint'i:
    1K yapıldı; eski ölçek kanal başına 15 A'e çıkıyordu.) DAC kodunu
    10 A toplam sınırına karşılık gelen değerde kırp. Bu bir analog ölçek,
    cihazın akım/güç/ısıl sınırları bölüm 5 ve 6'da uygulanır.
- - İki yük MOSFET'i (U7/U8 IRFP260N) tek setpoint'i paylaşır. 220 kΩ
-   op-amp geri beslemesi, gate sürüşü ve sıcaklık ideal ölçeğe hata
+ - İki yük MOSFET'i (U7/U8 IRFP260N) tek setpoint'i paylaşır. Op-amp
+   geri beslemesi (R9/R11 1 kΩ + C18/C19 10 nF), gate sürüşü ve sıcaklık ideal ölçeğe hata
    ekler. Başlama kodu ve eğimi ölç. Taze toplam akımla yavaş düzeltme
    yap, iki kanalın akım paylaşımını ayrı izle. Doyumda düzeltme
    integralini biriktirme. Dijital döngünün hızını prototipte ayarla.
@@ -397,8 +424,8 @@ CC Akım Senaryosu (planlanan):
    PB12=LOW, PC6=HIGH, DAC=0 uygular.
  - Negatif şönt akımı (iki şöntten biri sıfır bandının altında): her
    modda ve her ayarda hemen PB12=LOW, PC6=HIGH, DAC=0. Kör bölgedeki
-   küçük ters gerilim (ör. ters takılmış tek Li-ion hücre) optokuplörü
-   tetiklemeyebilir. Bu durumda akım yük MOSFET'lerinin gövde
+   küçük ters gerilim (ör. ters takılmış tek Li-ion hücre) U29'un
+   −238 mV eşiğinin altında kalabilir. Bu durumda akım yük MOSFET'lerinin gövde
    diyotlarından ters yönde akar; bunu yalnızca bu kontrol yakalar.
  - Aşırı gerilim, akım, güç, sıcaklık, kanal dengesizliği, fan durması,
    yardımcı besleme düşmesi ve zorunlu ölçüm kaybını değerlendir.
@@ -430,7 +457,7 @@ Güç kesintisi (şebeke kesilmesi veya ön panel DC anahtarının yük
 altında kapatılması):
  - Ön DC anahtarı J1'i anında keser. Şebeke kesintisinde LRS-50 çıkışı
    tam yükte ~30 ms daha 24 V verir (230 VAC, datasheet). Sonrası her
-   iki durumda aynıdır: /20V hattında yalnızca C3 470 µF ve C16/C45
+   iki durumda aynıdır: /20V hattında yalnızca C3 470 µF ve C16/C45/C100
    kalır, D1 geri beslemeyi engeller.
  - Kart 5–10 W çekerken yaklaşık süreler:
    * 24 V'tan 20 V algılama eşiğine iniş: ~4–8 ms.
@@ -446,7 +473,8 @@ altında kapatılması):
    1. PC6=HIGH ve PB12=LOW (akım hedefi donanımdan sıfır, U27/U28
       kesilir). İkisi ardışık iki register yazmasıdır; araya başka
       işlem koyma.
-   2. PB9/PB10 fanlar ve PA15 USB şarj kapatılır (kalan enerji uzar).
+   2. PB9/PB10/PB2 fanlar ve PA15 USB şarj kapatılır (kalan enerji
+      uzar).
    3. DAC=0 (I2C, kesme dışında yapılabilir).
    4. PB8=LOW: K3 akımsız bırakılır.
    5. İstenirse test özeti flash'a yazılır. Silme ~20–40 ms sürdüğü
@@ -468,8 +496,9 @@ altında kapatılması):
 7. SICAKLIK, FANLAR, ARAYÜZ VE HABERLEŞME
 -------------------------------------------------------------------------------
 
- - DS18B20, PB11 üzerinde tek 1-Wire ağı. J4.18, J7 ve J10 için üç
-   şematik bağlantı var. Her kolda 4,7 kΩ pull-up (R39, R83, R101) ve
+ - DS18B20, PB11 üzerinde tek 1-Wire ağı. Üç
+   şematik bağlantı var (J7, J10 ve harici prob için J6.14; J6.12 +3,3 V
+   R42 100R üzerinden, J6.16 GND F7 PTC üzerinden). Her kolda 4,7 kΩ pull-up (R39, R83, R101) ve
    100 Ω seri direnç (R41, R84, R102) var. Pull-up'lar paralel kaldığı
    için hattın toplam pull-up'ı yaklaşık 1,57 kΩ. Takılı sensörleri ROM search ile bul. ROM
    kimliklerine göre soğutucu/ortam rolleri atanır. Tüm sensörlerin
@@ -482,8 +511,13 @@ altında kapatılması):
   TACH hatlarında seri 1N4148W var (D28 FAN1, D34 FAN2; katot fanda).
   Fan TACH'ı çektiğinde PB4/PB5 ~0,6 V görür (VIL altı, "0" okunur);
   bırakınca R76/R75 3,3 V'a çeker. Fan kapalıyken 12 V pine ulaşmaz.
+ - FAN3: J5, PB2 (Q7). Tach yok; dönüp dönmediği ölçülemez. Fan durması
+   koruması FAN1/FAN2 tach'ına ve sıcaklığa dayanır. FAN3 ek hava
+   akışıdır, zorunlu soğutma kararı ona bağlanmaz.
  - Ön panel kısa basış, test sırasında durdurur. Boştayken uzun basış
-   menüyü açar. Panel butonu PC7 ve encoder butonu PB15 ayrı girişler.
+   menüyü açar. Panel butonu 1 (PC7), panel butonu 2 (PB3) ve encoder
+   butonu (PB15) ayrı girişler. Buton 2'nin görevi firmware'de
+   belirlenecek; test sırasında herhangi bir panel butonu durdurabilir.
    Türkçe/English seçimi ortak arayüz koduyla çalışır. Türkçe karakterleri
    takılacak LCD'de doğrula. LCD güncellemelerini parça parça gönder.
  - Sabit bildirim ve alarm biplerini kullanıcı değiştiremez. İki pasif
@@ -588,7 +622,7 @@ altında kapatılması):
 [ ] USB-B izolasyonu: PC bağlıyken iki yönlü iletişimi dene. PC
     çıkarılınca PB7'nin high kaldığını, kart GND ile USB-B GND arasında
     açık devre (MΩ seviyesi) olduğunu ölç.
-[ ] J5 BNC: J11'e bilinen bir gerilim ver, 1 MΩ osiloskopla BNC'yi oku
+[ ] BNC (J6.2/J6.4): J11'e bilinen bir gerilim ver, 1 MΩ osiloskopla BNC'yi oku
     (beklenen oran yaklaşık 0,995). Kart enerjisizken BNC gövdesi ile
     GND arasında yaklaşık 102–115 Ω ölç (R135 + F3).
 [ ] Gerilim basamaklarıyla darbe bekleme, durdurma komutu, yeniden

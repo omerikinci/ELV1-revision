@@ -26,12 +26,19 @@ Son güncelleme: 2026-12-22. `ELV1-koruma-v4.2` (`TLV1811DBVR`) ana şemaya akta
 - **K3 bobin halkası:** K3 bobini, D23, D8 ve Q8 aynı yerde, halka kısa ve dar.
 - **USB izolasyon bölgesi:** USB_GND tarafı (U15, U12, Y1, C39/C41/C42/C44/C58, R50/R52, C101, U30'un 1–4 numaralı ayakları) ayrı bölgede. Kart GND'si ile arasında, U30'un altı dahil, bakır yok; boşluk en az 2 mm. U30'un iki ayak sırası arası (~4 mm) bariyerin kendisi.
 - **U29 (TLV1811DBVR) yerleşimi:** `C103` (100 nF) `U29.5 (V+)` ile `U29.2 (V-)` pinlerine ≤ 3 mm mesafede; `R161` (6,8 MΩ), `R158` (511 kΩ), `R88` (150 kΩ) ve `IN+`/`IN−` yolları kısa ve lehim sonrası flux'tan iyice temizlenmiş olmalı (yüksek empedanslı düğümlerde flux kaçağı eşiği kaydırır). `D25/D35/C104` kelepçe düğümü kısa yolla GND düzlemine bağlanmalı.
-- **TVS yerleşimi:** D31 (SMBJ24A) şemada U6 girişindeki /20V rayında çizili ama PCB'de F1/C3'ün hemen yanına konacak. D32 (SMBJ5.0A) AP2112 (U3) girişine, D33 (SMBJ15A) +12V buck (U17) çıkışına yakın.
+- **ERC:** 9 hata boştaki MCU pinlerinden (PA5, PA8, PC13–15, PD0–3; PA2'de no-connect var). Kalanlara no-connect koyarsan ERC temizlenir. 5 uyarı kütüphane sürüm farkı.
 
 ## 3. İsteğe bağlı iyileştirmeler
 
 - `R167` (15 kΩ %1): masa testinde 169/169 temiz geçti (`−238 mV` eşik, `−1 V`'ta `30,2 µs`, `60 °C` worst-case `POR = +22 mV`). Kart içi ortam sıcaklığı > 60 °C / 85 °C olacaksa worst-case `POR` pozitifliği (`+13,6 mV`) için `R167 = 14 kΩ %1` (`−298 mV` eşik) seçilebilir.
 - D27 1N4148W kalacak. Schottky'nin sıcaktaki sızıntısı R150 220K üzerinden EN'i yanlışlıkla "1" yapabilir.
+- Harici rezistif yük modu (2026-12-25 konuşuldu, şimdilik yapılmayacak; ileride boş pinlerle modifikasyon olabilir). Fikir:
+  - Harici direnç VCC LINE ile U7/U8 drain'leri arasına seri girer, korumaların hepsinin arkasında kalır. MOSFET'ler akımı ayarlamaya devam eder. 10 A sınırı aynı kalır, toplam güç ~300 W'a çıkabilir.
+  - Mod seçimini K4 yapar (K3 ile aynı HLS-14F2L, SPDT). Yalnızca akımsız anahtarlanır ve acil kesmede kullanılmaz.
+  - U21 AIN3 (şu an GND'de) DRAIN SENSE olarak kullanılır. R değeri küçük test akımıyla ölçülür: (VCC LINE − DRAIN) / I.
+  - Harici uçlara paralel Schottky konur. Tel sargılı direncin endüktansı akım kesilince drain'de sıçrama yapar.
+  - Sürme için boş bir GPIO gerekir. Konnektörü ve pini kullanıcı seçecek.
+  - Kontrol edilecek: rölenin NC kontağı 10 A'i taşıyabiliyor mu.
 
 ## 3b. Test kartında yapılacaklar / sonuçlar
 
@@ -46,6 +53,17 @@ Son güncelleme: 2026-12-22. `ELV1-koruma-v4.2` (`TLV1811DBVR`) ana şemaya akta
 ## 4. Eski açık maddeler (koruma bloğu dışı)
 
 - Firmware rehberinin koruma dışı bölümleri (fan, arayüz, bellek, USB izolasyonu) bu turda netliste karşı yeniden kontrol edilmedi.
+
+## Kapananlar (2026-12-25)
+
+- **FAN3:** J5 (PicoBlade 2 pin), Q7, D17, R87, R90 eklendi; `/FAN CONTROL 3` kullanıcı tarafından PB2'ye bağlandı. Tach yok. Rehberler güncellendi.
+- **TVS'ler çıkarıldı:** D31 (SMBJ24A, /20V), D32 (SMBJ5.0A, +5V), D33 (SMBJ15A, +12V) kullanıcı kararıyla şemadan çıkarıldı (satın alınmadı). Rehberler ve satın alma listesi güncellendi. Besleme raylarında artık aşırı gerilim koruması yok; LRS-50-24 potu 24 V'ta kalmalı.
+- **Rehber–şema son kontrolü:** güncel netlist ile firmware/mekanik rehber, satın alma listesi ve şema tabloları karşılaştırıldı. Düzeltilenler: J4 pin dizilimi (buton 1 J4.15/17/19 → PC7, buton 2 J4.16/18/20 → PB3, encoder, LCD, GND), PB3 artık boş değil, DS18B20 harici prob J6.12/14/16, BNC J6.2/J6.4 (J5 artık FAN3), J6 özeti, C100, op-amp geri beslemesi (R9/R11 1K), optokuplör ifadesi (U29), şönt testi notu, USB-A PTC maddesi, 1K/10K/220K/SS14/IRLML6344/J5 adetleri.
+
+## Kapananlar (2026-12-24)
+
+- **J6 FRONT PANEL 2 tabloları:** J4'teki gibi pin tablosu ve kablo grubu tablosu şemaya eklendi (1/3/5/7 UART, 9/11/13/15 USB şarj, 2/4 osiloskop, 6/8/10 ek GND, 12/14/16 harici DS18B20).
+- **GND loop PTC'leri:** `F6` + `F8` paralel `FSMD050-24-1206R` (eldeki parça; çift ~1 A tutma, 24 V) USB-A şarj GND dönüşünde (J6.13/15), bu yüzden `R60` 6,8K → 10K (SY6280 ~0,68 A); `F7` `FSMD010-1206-R` DS18B20 GND dönüşünde (J6.16). J6.6/8/10 doğrudan GND'de kaldı. Netlist: yalnızca bu üç pin PTC üzerinden GND'ye gidiyor. FSMD050-24 24 V'luk: DUT − kablosu çıkarsa aşılabilir, USB-A kullanım kısıtı geçerli; ERC 10 hata / 6 uyarı, önce ve sonra aynı.
 
 ## Kapananlar (2026-12-22)
 
