@@ -397,8 +397,23 @@
 	)
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/../libraries/3dmodels/ESP32-C3_SUPERMINI_TH.step"
-		(offset (xyz 0 0 1.6))
+		(offset (xyz 0 0 11.04))
 		(scale (xyz 1 1 1))
 		(rotate (xyz -90 0 0))
+	)
+	(model "${KIPRJMOD}/../libraries/3dmodels/PinHeader_2x_1x08_Male_on_Socket_ESP32-C3_SuperMini.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x08_P2.54mm_Vertical.step"
+		(offset (xyz -7.62 9.9 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
+	(model "${KICAD10_3DMODEL_DIR}/Connector_PinSocket_2.54mm.3dshapes/PinSocket_1x08_P2.54mm_Vertical.step"
+		(offset (xyz 7.62 9.9 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
 	)
 )

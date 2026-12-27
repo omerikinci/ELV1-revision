@@ -41,6 +41,7 @@ Tarih: 2026-12-05, 2026-12-09'da güncellendi (TVS'ler, SWD dirençleri, kondans
 | 25 | **Konnektör J12** | Molex PicoBlade **53047-0210**, 2 pin, dikey | 1,25 mm | 1 | 0 | 1 | 2 | FAN3. Fan kablosu için karşı yuva (51021-0200) ve krimp uçları da al. |
 | 26 | **Direnç R96** | 750 Ω **%1** | 0805 | 1 | 0 | 1 | 5 | DAC setpoint bölücüsü (1K → 750R, 25.12): donanım akım tavanı ~10,9 A. |
 | 27 | **Pin başlığı J8** | 2×8, 2,54 mm, dikey erkek | THT | 1 | ? | 1 | 1 | EXTRA PINS (boş MCU pinleri + I2C). Elde 2,54 mm başlık şeridi varsa kesilerek kullanılabilir. |
+| 28a | **Dişi soket U8 (ESP32)** | 1×8, 2,54 mm, dikey dişi, 8,5 mm yükseklik | THT | 2 | ? | 2 | 2 | ESP32-C3 SuperMini sökülebilir takılır. Modülün erkek başlıkları (2 × 1×8) modülle gelmiyorsa ayrıca al. |
 | 28 | **Kondansatör C72, C73** | 10 nF **C0G/NP0**, ≥ 25 V | 0805 | 2 | 0 | 2 | 5 | Akım döngüsü integratörü (X7R DC bias'ta kapasite kaybeder). |
 | 29 | **Konnektör J7** | JST **B16B-PUDSS** (2×8, 2,0 mm, dikey) + karşı yuva **PUDP-16V-S** + **SPUD** krimp uçları | THT | 1 | 0 | 1 | 1 | FRONT PANEL 2 (USB-B, USB-A şarj, BNC, DS18B20). Stok dosyasındaki eski J6 XT60 idi. Krimp ucu tel kesitine göre seç (SPUD-001T-P0.5 / -002T). |
 | 30 | **Direnç R12** | 12 kΩ %1 | 0805 | 2 | 1 | 1 | 5 | R12 (SY6280 ISET, 10K → 12K, ~0,57 A, 26.12) + R65 (20V SENSE). Eldeki 12K R65'te. |

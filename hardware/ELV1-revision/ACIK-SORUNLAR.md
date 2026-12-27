@@ -24,6 +24,7 @@ PCB çizimi başladı.
 - **Montaj:** orta bacak (drain) kesilir, drain akımı tab pedinden geçer. Büyük tab için sıcak hava veya ön ısıtma gerekir.
 - **U10/U12 bakırı:** 10 A'de MOSFET başına ~0,4–0,5 W (sıcak R(on) ~4,5–5 mΩ). Kasa içi 150 W yük soğutucusu yüzünden 40–50 °C olabilir; her tab pedine iki katmanda geniş bakır ve ısıl via ver. U12 tab'ı K1 NO, U10 tab'ı VCC LINE netinde; iki bakır alanı ayrı.
 - **GND bölgeleri (27.12'de ayrıldı):** 10 A dönüş yolu ayrı net: **DUT_GND** = J11.1, R123.2, R124.2, D21.2, NT2.2, NT4.2. Kart GND'si (`GND`, In1.Cu'da kesintisiz `GND_PLANE`) ile yalnızca **NT5** (2 mm net tie, XT60'ın üstünde, üst yüz) üzerinden birleşir. İkinci bir bağlantı ekleme: 10 A'in bir kısmı plane'e sapar. In2.Cu güç bölgeleri için ayrıldı.
+  - In1/In2'de `GUC_BOLGESI_DOLGU_YASAK` kural alanı: 10 A bölgesine (U10/U12, şöntler, U18/U19, J11) iç katman dolgusu girmez.
   - Plane'de U9/USB_GND bölgesi ve ESP32 anteni için boşluklar bu parçalar yerleşince açılacak.
 - **K1 NC pedleri (pin 3):** COM artık DUT tarafında (27.12), röle bırakıkken NC pedlerinde 40 V'a kadar DUT gerilimi var. Boş kalır, GND'ye bağlanmaz; bakır ve izler en az 1 mm uzakta, lehim tarafı kasaya/vidaya değmez.
 - **Kart ölçüsü (27.12):** 100 × 95 mm, delik merkezleri 90 × 85 mm (kenardan 5 mm). U18/U19 alt kenarda ortalı. Üretici sınırı 100 × 100 mm; siparişten önce gerber'in okunan ölçüsünü kontrol et.
@@ -32,7 +33,7 @@ PCB çizimi başladı.
 - **U16 (TLV1811DBVR) yerleşimi:** `C67` (100 nF) `U16.5 (V+)` ile `U16.2 (V-)` pinlerine ≤ 3 mm mesafede; `R89` (6,8 MΩ), `R90` (511 kΩ), `R86` (150 kΩ) ve `IN+`/`IN−` yolları kısa ve lehim sonrası flux'tan iyice temizlenmiş olmalı (yüksek empedanslı düğümlerde flux kaçağı eşiği kaydırır). `D13/D15/C55` kelepçe düğümü kısa yolla GND düzlemine bağlanmalı.
 
 - **Op-amp bloğu yerleşimi (26.12):** Q7/Q8 U18/U19 ve R123/R124 ısı kaynaklarından uzak (sıcakta kaçak artar), U13'ün − pinlerine yakın, − düğümü izleri kısa ve temiz (yüksek empedanslı integratör düğümü, flux kaçağı ofset yapar). R110/R111 kolu ve ADS'ye giden R78/R80 kolu NT1/NT3 Kelvin noktasından ayrı ayrı çıksın (ortak izden dallanma sıfır kalibrasyonuna ofset ekler).
-- **Test noktaları (27.12, 4 katman):** TP1–TP27 şemanın altındaki "TEST NOKTALARI" bloğunda. Sinyaller `TestPoint_Pad_D1.5mm` (üst yüzey SMD ped, satın alma yok); GND ×3 (TP19, TP22, TP25) ve USB_GND (TP26) `TestPoint_THTPad_D2.0mm_Drill1.0mm` (tel halka / direnç bacağı veya Keystone 5001 için). Yerleşim kuralları:
+- **Test noktaları (27.12, 4 katman):** TP1–TP28 şemada ait oldukları blokta, doğrudan ilgili hattın üstünde (ayrı "TEST NOKTALARI" bloğu kaldırıldı). Sinyaller `TestPoint_Pad_D1.5mm` (üst yüzey SMD ped, satın alma yok); GND ×4 (TP19, TP22, TP25, TP28) osiloskop kıskacı için `TestPoint_Bridge_Pitch5.08mm_Drill1.3mm`: iki deliğe ~1 mm bakır tel köprü lehimlenir, satın alma yok. USB_GND (TP26) `TestPoint_THTPad_D2.0mm_Drill1.0mm`. Yerleşim kuralları:
   - Pedler üst yüzeyde, prob ucu sığacak şekilde çevresi boş; silkscreen'e TP numarası yanında net adı (ör. "AR0") yaz.
   - GND pedleri kartın farklı bölgelerine dağılsın (analog/op-amp, MCU, güç tarafı), osiloskop GND klipsi kısa kalsın.
   - TP2/TP6 (AR0/AR2) Kelvin sense izine kısa dalla bağlanır, şönt akım yoluna değil.

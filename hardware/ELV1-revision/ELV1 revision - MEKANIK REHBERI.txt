@@ -103,6 +103,8 @@ Referans:
  - DUT girişi ile cihazın besleme girişi etiket ve yerleşimle ayırt edilecek.
  - Sigorta, röle ve fan bakım için erişilebilir kalmalı; kapağı açarken kısa
    kabloların PCB veya paneli çekmemesi sağlanmalı.
+ - ESP32 (U8) dişi soket + erkek başlıkla sökülebilir: modül altı karttan 11 mm,
+   USB-C'nin üstü ~15,2 mm. Kasa yüksekliğinde bunu kullan.
  - ESP32-C3 modülünün anten keepout'u kendi modül dokümanına göre korunacak;
    büyük metal blok, Mean Well ve kablo demeti yanında kablosuz menzil test edilecek.
  - Şebeke kablajı düşük gerilim kartı ve DUT kablolarından ayrı

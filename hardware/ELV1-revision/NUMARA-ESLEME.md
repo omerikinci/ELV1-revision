@@ -302,6 +302,7 @@ Rehberlerdeki eski J12 (EXTRA PINS) bir ara J13 oldu, şimdi J8.
 | TP25 | TP8 | TestPoint |
 | TP26 | TP13 | TestPoint |
 | TP27 | TP17 | TestPoint |
+| – (yeni, 27.12) | TP28 | TestPoint (GND, osiloskop kıskacı) |
 | U1 | U8 | ESP32-C3_SUPERMINI_TH |
 | U2 | U14 | MCP4725xxx-xCH |
 | U3 | U4 | AP2112K-3.3 |

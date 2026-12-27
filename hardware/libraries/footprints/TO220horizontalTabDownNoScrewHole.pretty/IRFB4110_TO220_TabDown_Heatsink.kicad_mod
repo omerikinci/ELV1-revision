@@ -1006,7 +1006,7 @@
 		(uuid "63f37da2-808f-4f1b-bc05-69a2357487e7")
 	)
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_THT.3dshapes/TO-220-3_Horizontal_TabDown.step"
+	(model "${KIPRJMOD}/../libraries/3dmodels/TO-220_TabDown_2Lead_NoPin2.step"
 		(offset
 			(xyz -2.66 -10.16 0)
 		)
