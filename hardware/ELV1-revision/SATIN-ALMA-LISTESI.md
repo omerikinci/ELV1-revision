@@ -23,7 +23,7 @@ Tarih: 2026-12-05, 2026-12-09'da güncellendi (TVS'ler, SWD dirençleri, kondans
 | 8 | **Direnç** | 1 kΩ %1 | 0805 | 26 | 14 | 12 | 15 | Yeni: R107, R10 (ADC seri), R17 (3,3 V boşaltma), R92 (100R → 1K, röle gate), R39 (panel butonu 2 beslemesi), R122 (FAN3 gate seri, 25.12), R112/R113 (Q7/Q8 gate seri), R26/R43 (panel butonu RC filtresi, 26.12). R96 artık 750R (satır 26). |
 | 9 | **Direnç** | 220 kΩ %1 | 0805 | 1 | 2 | 0 | 0 | R67 (TPSI3052 EN pull-down). Eldekiler yeter (25.12). |
 | 10 | **Kondansatör** | 10 nF X7R ≥ 25 V | 0805 | 2 | 0 | 2 | 10 | C19 (PA3), C48 (PA4). |
-| 11 | **Kondansatör C3, C7, C8** | 10 µF **50 V** X5R/X7R | **1210** | 3 | 0 | 3 | 5 | /20V. Yeniden alınacak (28.12). Yedek: eldeki Samsung CL32A106KLULNNE (10 µF 35 V 1210) de takılabilir. |
+| 11 | **Kondansatör C7, C8** | 10 µF **50 V** X5R/X7R | **1210** | 2 | 0 | 2 | 4 | /20V. Yeniden alınacak (28.12). C3 kaldırıldı (29.12), U2 girişinde tek 10 µF yeterli. Yedek: eldeki Samsung CL32A106KLULNNE (10 µF 35 V 1210) de takılabilir. |
 | 12 | **Kondansatör** | 22 µF **25 V** X5R | 1206 | 2 | 0 | 2 | 4 | C23/C27 (+12 V). |
 | 12a | **Kondansatör C24, C26** | 22 µF **≥ 16 V** X5R (25 V de olur) | 0805 | 2 | 0 | 2 | 5 | +5V buck çıkışı. Yeniden alınacak (28.12). Yedek: eldeki Kyocera AVX 0805ZD226MAT2A (22 µF 10 V) yalnızca burada takılabilir; C23/C27'ye (+12V) takılmaz. |
 | 13 | **Diyot** | 1N4148W (ör. Diodes 1N4148W-7-F) | SOD-123 | 7 | 1 | 6 | 10 | D16, D13, D19, D22, D12, D17, **D15** (D15: TLV1811 negatif GND kelepçesi; D22/D17 fan TACH). Özdisan: https://www.ozdisan.com/p/dogrultucu-diyotlar-389/diodes-1n4148w-7-f-609850 |
