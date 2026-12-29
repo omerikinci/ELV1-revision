@@ -62,7 +62,7 @@ Not: v4.2'de kullanılan **R86 (150K %0,1)**, **R94 (100R)** ve **C67 (100 nF X7
 | 511 kΩ (R4, R6, R90) ve 100 pF (C30, C55) | Stok dosyasında 511K 2 adet, 100 pF 1 adet var; şemada 3 ve 2 gerekiyor. R90/C55 için ayrı parça var mı (delikli plaketteki değil)? | 511K %1 0805 1 adet, 100 pF NP0 0805 1 adet al (2'şer öner). |
 | Eldeki 100 nF X7R 0805 | C11/C12 için **50 V** olmalı (/20V hattı). Poşet etiketi. | 100 nF 50 V X7R 0805 al (2 gerekli, 5 öner). |
 | Eldeki 1 µF X7R ve 100 nF X7R 0805 | C53/C54 için **≥ 25 V** olmalı (+12V hattı). | 1 µF 25 V X7R ve 100 nF 25 V X7R 0805 al (1'er gerekli, 3'er öner). |
-| Eldeki 100 µF elektrolitik (C9) | **≥ 16 V** olmalı (+5V). | 100 µF 16 V, Ø6,3 mm, 2,5 mm bacak aralığı al. |
+| Eldeki 100 µF elektrolitik (C9): JB Capacitors **JCS1V101M063077**, 35 V, **SMD** 6,3×7,7 mm (10 adet) | +5V için uygun (29.12). Şemada footprint `CP_Elec_6.3x7.7` olmalı (eskisi delikli CP_Radial). | — |
 
 ## Artık kullanılmayan eldeki parçalar
 
