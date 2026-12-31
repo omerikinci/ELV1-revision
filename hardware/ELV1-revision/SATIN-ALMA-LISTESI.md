@@ -20,14 +20,14 @@ Tarih: 2026-12-05, 2026-12-09'da güncellendi (TVS'ler, SWD dirençleri, kondans
 | 5 | **Elektrolitik C5** | 470 µF **50 V**, 105 °C | Radyal Ø10 veya Ø12,5 mm, **5 mm bacak aralığı** | 1 | 0 | 1 | 1 | /20V, güç kesintisinde kapatma süresi. Yükseklik ≤ 25 mm. |
 | 6 | **Direnç R68** | 5,1 kΩ **≥ 0,5 W**: Viking **PWR06FTEQ5101A** (0,75 W, %1, AEC-Q200) | 1206 | 1 | 0 | 1 | 5 | BNC çıkışı. Eldeki normal 5,1K 1206 0,25 W, yetersiz (40 V'ta kısa devrede 0,31 W). Özdisan stok 1.420, en az 5 adet (10.12.2026): https://www.ozdisan.com/p/smt-smd-ve-cip-direncler-194/viking-pwr06fteq5101a-1566803 . Yedek: Royalohm HP06W2F5101T5E (0,5 W, stok 140, en az 10). |
 | 7 | **Direnç** | 47 kΩ **%0,1** | 0805 | 6 | 3 | 3 | 5 | R61/R76/R114/R72 bölücüler + **R82** (HV akım sınırı) + **R99** (TLV1811 IN− referans üst direnci). |
-| 8 | **Direnç** | 1 kΩ %1 | 0805 | 26 | 14 | 12 | 15 | Yeni: R107, R10 (ADC seri), R17 (3,3 V boşaltma), R92 (100R → 1K, röle gate), R39 (panel butonu 2 beslemesi), R122 (FAN3 gate seri, 25.12), R112/R113 (Q7/Q8 gate seri), R26/R43 (panel butonu RC filtresi, 26.12). R96 artık 750R (satır 26). |
+| 8 | **Direnç** | 1 kΩ %1 | 0805 | 28 | 14 | 14 | 20 | Yeni: R36/R53 (buzzer gate, 100R → 1K, 01.01), R107, R10 (ADC seri), R17 (3,3 V boşaltma), R92 (100R → 1K, röle gate), R39 (panel butonu 2 beslemesi), R122 (FAN3 gate seri, 25.12), R112/R113 (Q7/Q8 gate seri), R26/R43 (panel butonu RC filtresi, 26.12). R96 artık 750R (satır 26). |
 | 9 | **Direnç** | 220 kΩ %1 | 0805 | 1 | 2 | 0 | 0 | R67 (TPSI3052 EN pull-down). Eldekiler yeter (25.12). |
 | 10 | **Kondansatör** | 10 nF X7R ≥ 25 V | 0805 | 2 | 0 | 2 | 10 | C19 (PA3), C48 (PA4). |
 | 11 | **Kondansatör C7, C8** | 10 µF **50 V** X5R/X7R | **1210** | 2 | 0 | 2 | 4 | /20V. Yeniden alınacak (28.12). C3 kaldırıldı (29.12), U2 girişinde tek 10 µF yeterli. Yedek: eldeki Samsung CL32A106KLULNNE (10 µF 35 V 1210) de takılabilir. |
 | 12 | **Kondansatör** | 22 µF **25 V** X5R | 1206 | 2 | 0 | 2 | 4 | C23/C27 (+12 V). |
 | 12a | **Kondansatör C24, C26** | 22 µF **≥ 16 V** X5R (25 V de olur) | 0805 | 2 | 0 | 2 | 5 | +5V buck çıkışı. Yeniden alınacak (28.12). Yedek: eldeki Kyocera AVX 0805ZD226MAT2A (22 µF 10 V) yalnızca burada takılabilir; C23/C27'ye (+12V) takılmaz. |
 | 13 | **Diyot** | 1N4148W (ör. Diodes 1N4148W-7-F) | SOD-123 | 7 | 1 | 6 | 10 | D16, D13, D19, D22, D12, D17, **D15** (D15: TLV1811 negatif GND kelepçesi; D22/D17 fan TACH). Özdisan: https://www.ozdisan.com/p/dogrultucu-diyotlar-389/diodes-1n4148w-7-f-609850 |
-| 14 | **Diyot** | SS14, 1 A 40 V Schottky | SMA | 8 | 6 | 2 | 4 | D24 (FAN3 flyback) eklendi (25.12). |
+| 14 | **Diyot** | SS14, 1 A 40 V Schottky | SMA | 6 | 6 | 0 | 2 | D24 (FAN3 flyback) eklendi (25.12). Buzzer diyotları D7/D9 kaldırıldı (01.01, piezo buzzer); eldeki 6 adet yeter, öneri yalnızca yedek. |
 | 15 | ~~TVS D31~~ | ~~SMBJ24A-E3/52~~ | SMB | 0 | 0 | 0 | 0 | **Alınmayacak:** 25.12.2026'da şemadan bilerek çıkarıldı (/20V rayında TVS yok). |
 | 16 | ~~TVS D32~~ | ~~SMBJ5.0A-E3/52~~ | SMB | 0 | 0 | 0 | 0 | **Alınmayacak:** 25.12.2026'da şemadan bilerek çıkarıldı (+5V rayında TVS yok). |
 | 17 | ~~TVS D33~~ | ~~SMBJ15A-HT~~ | SMB | 0 | 0 | 0 | 0 | **Alınmayacak:** 25.12.2026'da şemadan bilerek çıkarıldı (+12V rayında TVS yok). |
@@ -48,6 +48,7 @@ Tarih: 2026-12-05, 2026-12-09'da güncellendi (TVS'ler, SWD dirençleri, kondans
 | 30 | **Direnç R12** | 12 kΩ %1 | 0805 | 2 | 1 | 1 | 5 | R12 (SY6280 ISET, 10K → 12K, ~0,57 A, 26.12) + R65 (20V SENSE). Eldeki 12K R65'te. |
 | 32 | **Kondansatör C1, C2** | 27 pF **C0G/NP0**, ≥ 50 V | 0805 | 2 | 0 | 2 | 5 | Y1 8 MHz HSE yük kondansatörleri (CL 18 pF; 22 pF → 27 pF, 26.12). Eldeki 22 pF'lar kullanılmıyor. |
 | 33 | **Kondansatör** | 100 nF X7R ≥ 25 V | 0805 | 28 | 27 | 1 | 5 | C37/C42 (panel butonu RC filtresi, 26.12) eklendi; toplam 100 nF adedi 26 → 28. |
+| 34 | **Buzzer BZ1, BZ2** | Murata **PKMCS0909E4000-R1**, pasif piezo, 9 × 9 × 1,9 mm, ±12,5 V max | SMD | 2 | 0 | 2 | 4 | İki sesli melodi ve uyarı (01.01.2027). Eski 15 mm buzzer yerine; seri direnç gerekmez, paralel R44/R55 1K kalmalı. Özdisan: https://www.ozdisan.com/en/p/buzzers-430/murata-pkmcs0909e4000-r1-466469 |
 
 Not: v4.2'de kullanılan **R86 (150K %0,1)**, **R94 (100R)** ve **C67 (100 nF X7R)** eldeki stokta mevcuttur; **R90 (511K %1)** ve **C55 (100 pF NP0)** için aşağıdaki teyit satırına bak (C67 ile toplam 100 nF 28 adet, elde 27; satır 33). 4,7 kΩ artık R86/R82'de kullanılmıyor (BOM 8 adet, elde 10).
 
