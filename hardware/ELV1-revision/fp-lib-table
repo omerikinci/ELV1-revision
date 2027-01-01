@@ -6,4 +6,6 @@
   (lib (name "myTO247") (type "KiCad") (uri "${KIPRJMOD}/../libraries/footprints/myTO247.pretty") (options "") (descr "Project-local library"))
   (lib (name "myFuse") (type "KiCad") (uri "${KIPRJMOD}/../libraries/footprints/myFuse.pretty") (options "") (descr "Project-local library"))
   (lib (name "myRELAY") (type "KiCad") (uri "${KIPRJMOD}/../libraries/footprints/myRELAY.pretty") (options "") (descr "Project-local library"))
+  (lib (name "Connector_KLS") (type "KiCad") (uri "${KIPRJMOD}/../libraries/footprints/Connector_KLS.pretty") (options "") (descr "Project-local library"))
+  (lib (name "Connector_Connfly") (type "KiCad") (uri "${KIPRJMOD}/../libraries/footprints/Connector_Connfly.pretty") (options "") (descr "Project-local library"))
 )

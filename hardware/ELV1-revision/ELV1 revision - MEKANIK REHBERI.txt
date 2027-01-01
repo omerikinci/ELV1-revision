@@ -37,7 +37,7 @@ Referans:
    ile aynı: bobinin yanındaki kontak sütunu NC, orta COM, uç NO.
    Gövde 29 × 12,6 × 20,6 mm. Çalışma ortamı en fazla 70 °C: soğutucudan
    ve MOSFET'lerden uzak yerleştir. Kontak 16 A 30 VDC, en fazla 110 VDC.
- - Ek 12 V fan (FAN3) için J12 konnektörü şemada (Molex PicoBlade 2 pin,
+ - Ek 12 V fan (FAN3) için J12 konnektörü şemada (Connfly DS1066 2 pin PH, yatık,
    pin 1 +12 V, pin 2 Q9 ile anahtarlanan dönüş, tach yok), PB2 ile
    sürülür (firmware rehberi bölüm 2). Montaj boşluğu
    kapalı kasa testine göre değerlendirilecek.

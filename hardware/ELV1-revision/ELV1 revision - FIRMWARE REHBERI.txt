@@ -173,7 +173,7 @@ Yardımcı besleme (J1):
  - Hiçbir girişte MCU dahili pull-up/pull-down kullanılmaz. Gereken her
    bias şemada harici dirençle var. PB1 düz giriş (GPIO_NOPULL).
  - J10/J9: pin 1 tach, pin 2 +12 V, pin 3 anahtarlanan fan dönüşü.
- - J12 FAN3 (Molex PicoBlade 2 pin): pin 1 +12 V, pin 2 Q9 ile anahtarlanan
+ - J12 FAN3 (Connfly DS1066 2 pin yatık, PH tipi 2 mm): pin 1 +12 V, pin 2 Q9 ile anahtarlanan
    dönüş (D24 SS14 flyback, R121 10 kΩ gate pull-down, R122 1 kΩ seri).
    Tach yok. PB2 (FAN CONTROL 3) ile sürülür, HIGH = aç. R121 sayesinde
    reset sırasında kapalı.
@@ -194,11 +194,17 @@ Yardımcı besleme (J1):
  - J2 PROGRAM PINS (Molex 5 pin): 1 +3,3 V, 2 SWDIO, 3 SWCLK, 4 NRST,
    5 GND. SWDIO'da R14 10K harici pull-up, SWCLK'de R15 10K harici
    pull-down var.
- - J3 ESP32 EXTRA PINS, ESP32-C3'ün GPIO0–GPIO10 uçlarını dışarı verir.
-   GPIO2, GPIO8 ve GPIO9 açılış (strapping) pinleri. Bu uçlara bağlanan
-   devre açılıştaki seviyelerini değiştirmemeli. J3'te GND ve 3,3 V yok;
-   harici devre ortak GND'yi J8.15/16'dan almalı.
- - J8 EXTRA PINS (2×8, 2,54 mm): 1 +5 V, 2 +3,3 V, 15 ve 16 GND.
+ - J3 ESP32 EXTRA PINS (2×7, 1,27 mm), ESP32-C3'ün GPIO0–GPIO10 uçlarını
+   dışarı verir. Ağ adları ESP EXT1–ESP EXT11 = GPIO0–GPIO10; J8'deki
+   EXT1–EXT10 (STM32) ile bağlantısı yok.
+   * Tek sıra: 1 +5 V, 3 +3,3 V, 5 GPIO10, 7 GPIO9, 9 GPIO8, 11 GPIO7,
+     13 GND.
+   * Çift sıra: 2 GPIO4, 4 GPIO3, 6 GPIO2, 8 GPIO1, 10 GPIO0, 12 GPIO6,
+     14 GPIO5.
+   * GPIO2 (J3.6), GPIO8 (J3.9) ve GPIO9 (J3.7) açılış (strapping)
+     pinleri. Bu uçlara bağlanan devre açılıştaki seviyelerini
+     değiştirmemeli. GPIO'lar 3,3 V lojik, 5 V toleranslı değil.
+ - J8 EXTRA PINS (2×8, 1,27 mm): 1 +5 V, 2 +3,3 V, 15 ve 16 GND.
    * Tek sıra: 3 EXT1 PC13, 5 EXT2 PC14, 7 EXT3 PC15, 9 EXT4 PD0,
      11 EXT5 PD1, 13 EXT6 PD2.
    * Çift sıra: 4 EXT7 PD3, 6 EXT8 PA5, 8 EXT9 PA8, 10 EXT10 PA2,
