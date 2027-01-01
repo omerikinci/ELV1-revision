@@ -1,0 +1,324 @@
+===============================================================================
+ ELV1 REVISION - MEKANİK TASARIM VE SOĞUTMA NOTLARI
+ Oluşturulma: 22.11.2026
+ Güncelleme: 29.11.2026
+ Durum: Tasarım notları; ölçüler ve ısıl uygunluk testle kesinleştirilecek.
+===============================================================================
+
+Bu dosya firmware rehberi gibi proje boyunca güncellenecek mekanik kararları,
+yerleşim ihtiyaçlarını ve doğrulanacak noktaları toplar. Eski ELV1 fotoğrafları
+referanstır; revision kartının kesin mekanik ölçüleri olarak kullanılmayacak.
+
+Referans:
+ https://omerikinci.com/projects/electronic-dummy-load.html
+ Blogdaki kasa, iç yerleşim, MOSFET/şönt bloğu, üst ve arka fan fotoğrafları
+ incelendi. Fanların gerçek hava yönü fotoğraftan kesinleştirilmedi.
+
+1. KARARLAR VE ÖNCELİKLER
+-------------------------------------------------------------------------------
+ - Dahili yardımcı besleme Mean Well LRS-50-24 (24 V, 2,2 A, metal
+   kasalı, izole AC/DC). PCB'nin tek yardımcı besleme girişi J1 DC INPUT.
+ - Eski trafo düzenindeki şebeke EMI filtresi kullanılmıyor. LRS-50-24'ün
+   kendi giriş filtresi var ve üretici EN 55032 Sınıf B bildiriyor.
+   Şebeke girişinde yalnızca sigorta kalır. Kapalı kasa testinde
+   gerekirse filtre yeniden değerlendirilecek.
+ - Kasa 3D baskı, plastik. Metal kasa yok. Koruma toprağı (PE) yalnızca
+   şebeke giriş soketine ve LRS-50-24 FG terminaline gider.
+ - Ön panelde J5 BNC ölçüm çıkışı var (bölüm 8).
+ - Dış bağlantıların toprak yolları bölüm 9'daki kurala göre ele alınır:
+   USB-B optokuplörle izole, USB-A yalnızca topraksız cihazlar için.
+ - F1 mevcut 2 A gecikmeli sigorta. DC kesme kapasitesi tezgâh
+   doğrulamasına dahil. D1, pozitif beslemeye seri koruma sağlar.
+ - Yük MOSFET'leri doğrudan PCB'ye lehimlenecek. Soğutucu ve PCB montajı
+   birlikte ele alınacak.
+ - K1'in parça, footprint ve kontak uygunluğu montajda doğrulanacak.
+ - İsteğe bağlı ek 12 V fan için konnektör ve montaj boşluğu kapalı
+   kasa testine göre değerlendirilecek.
+
+2. MEAN WELL MONTAJI VE SOĞUTMA
+-------------------------------------------------------------------------------
+ - Montaj delikleri, vida boyu ve terminal erişimi satın alınan ünitenin
+   kasa çiziminden alınacak. Havalandırma delikleri açık kalacak.
+ - Mean Well'i sıcak yük bloğundan ve üfleme çıkışından uzak yerleştir.
+   Güç kaynağının kapalı kasadaki sıcaklığı gerçek yükte ölçülecek.
+ - Şebeke terminalleri kapak altında kalacak. Servis erişimi için
+   kablolar sabitlenecek ve güç kaynağı sökülebilir kalacak.
+ - Montaj yönünü, havalandırmayı ve toprak bağlantısını seçilen modelin
+   kurulum dokümanına göre doğrula.
+   https://www.meanwell.com/Upload/PDF/Enclosed_Type_EN.pdf
+
+3. KASA HAVA AKIŞI VE FANLAR
+-------------------------------------------------------------------------------
+ - İki mevcut fanın her biri 12 VDC / 0,21 A: toplam etiket gücü 5,04 W.
+ - Montaj çiziminde her fanın üfleme yönü okla gösterilecek; pervane görüntüsü
+   veya etiket yüzünden varsayım yapılmayacak.
+ - Serin hava önce hassas elektronik/yardımcı güç bölgesine, ardından sıcak
+   MOSFET bloğuna yönlendirilebiliyorsa bu düzen test edilecek.
+ - Üst ve arka fan arasında kısa bir hava yolu oluşup PCB'nin geri kalanının
+   havasız kalmadığı kontrol edilecek. Gerekirse basit bir hava yönlendirici
+   düşünülecek; toplam debiyi gereksiz daraltmayacak.
+ - İki fan da dışarı üflüyorsa yeterli hava giriş açıklığı bulunmalı.
+ - Masa, duvar ve kablolar giriş/çıkışları kapatmamalı; ayak yüksekliği ve arka
+   kullanım boşluğu buna göre seçilecek.
+ - Fan ızgarası, kablolar ve filtre varsa onun etkisi son kasa testine dahil.
+ - Ek fan konnektöründe gerilim, + ve - işaretleri açıkça yazılacak. Fan akımı,
+   ilk hareket akımı, besleme payı ve gerekiyorsa sürücü ayrıca kontrol edilir.
+ - Ek fanın yeri ve montaj delikleri kapak tasarımında düşünülmeli; yalnızca
+   konnektör footprint'i bırakmak fiziksel fan alanını garanti etmez.
+
+4. MOSFET / ŞÖNT BLOĞU VE PCB MONTAJI
+-------------------------------------------------------------------------------
+ - Dört yük MOSFET'inin soğutucuya bastığı yüzeyler ve montaj düzeni gerçek
+   parçalarla kontrol edilecek. Tabların elektriksel potansiyeli netlistten
+   doğrulanmadan ortak metal bloğa yalıtımsız bağlanmayacak.
+ - İzolasyon pedi, burç ve vida gerekiyorsa bunlar 3D/mekanik ölçülere dahil.
+   Montajdan sonra gereken elektriksel izolasyon ayrıca ölçülecek.
+ - Soğutucu ağırlığını PCB ve MOSFET bacakları taşımayacak; kasa üzerinden
+   desteklenecek. Vidalar sıkılırken bacaklara/lehime gerilme uygulanmayacak.
+ - Önce mekanik hizalama yapılacak; sonrasında lehim ve sıkma sırası belirlenir.
+   Isınma-soğuma çevrimlerinden sonra bağlantılar ve izolasyon tekrar incelenir.
+ - Gate ve Kelvin ölçüm kabloları/izleri yüksek akım bağlantılarından mümkün
+   olduğunca ayrılacak. Kelvin bağlantı noktaları mekanik montajla bozulmamalı.
+ - Şöntler de ısı kaynağıdır. ADC, referans/bölücü dirençleri ve kondansatörler
+   için sıcaklık etkisi yalnızca MOSFET gövdelerine bakılarak değerlendirilmez.
+
+5. KASA, KONNEKTÖRLER VE SERVİS
+-------------------------------------------------------------------------------
+ - PCB çevresi, vida başları, yükselticiler, soğutucu ve kablo bükülme alanları
+   için keepout ayrılacak. Kasa toleransı gerçek baskıyla doğrulanacak.
+ - 3D modeli eksik/temsili parçalar için kumpasla ölçülen gerçek gövde ve
+   bacak yüksekliği kullanılacak. Kapak büyük kondansatöre basmamalı.
+ - Banana/XT60, DC giriş, USB, BNC, ekran ve anahtar için panel kalınlığı, somun,
+   kablo pabucu ve sökme/takma erişimi kontrol edilecek.
+ - Yük kablosunun çekme kuvveti PCB lehimlerine aktarılmayacak; kablolar
+   sabitlenecek ve fan pervanesi/soğutucu kenarından uzak tutulacak.
+ - DUT girişi ile cihazın besleme girişi etiket ve yerleşimle ayırt edilecek.
+ - Sigorta, röle ve fan bakım için erişilebilir kalmalı; kapağı açarken kısa
+   kabloların PCB veya paneli çekmemesi sağlanmalı.
+ - ESP32-C3 modülünün anten keepout'u kendi modül dokümanına göre korunacak;
+   büyük metal blok, Mean Well ve kablo demeti yanında kablosuz menzil test edilecek.
+ - Şebeke kablajı düşük gerilim kartı ve DUT kablolarından ayrı
+   tutulacak; bağlantılar yalıtılacak ve mekanik sabitleme yapılacak. Gerekli
+   mesafeler seçilen yapı ve ilgili şartlara göre ayrıca doğrulanacak.
+ - 3D baskı malzemesinin sıcaklıkta yumuşaması hesaba katılacak; malzeme ve
+   soğutucu çevresindeki gerçek kasa sıcaklığı doğrulanmadan montaj onaylanmaz.
+ - Kasanın içinde şebeke gerilimi olduğu için malzemenin alev davranışı da
+   seçime dahil. PLA yerine alev geciktirici PETG/ASA veya PC tercih et.
+ - MOSFET tabları DUT potansiyelinde. Soğutucu tablardan yalıtılmamışsa
+   kasadan dışarı açık bırakılmayacak. Osiloskop krokodili veya BNC
+   gövdesi açık bir soğutucuya değerse bölüm 8'deki hata yolu oluşur.
+
+6. KASA KAPANMADAN ÖNCE VE ISIL TEST PLANI
+-------------------------------------------------------------------------------
+ - Mekanik prova: kapak kapanması, vida erişimi, fan/kablo çakışması, anten
+   alanı ve sıcak parçalara temas kontrolü.
+ - Mean Well ile soğuk açılış ve sıcak yeniden açılışta DC giriş tepesi,
+   yük altındaki en düşük gerilim ve 5 V/12 V hatları kaydedilecek.
+ - USB şarjı 1 A hedefte, iki fan, ekran ve ESP etkin durumlar birlikte denenir;
+   1 A ayarının toleransı olduğu unutulmaz. Ek fan takılırsa testi tekrarla.
+ - Ardından DUT yükü kademeli artırılıp 150–160 W hedef çalışma koşulu denenir.
+   DUT gücü yük bloğunda harcanır. Mean Well kartın yardımcı yüklerini besler.
+ - Ortam, Mean Well gövdesi, MOSFET bloğu, şöntler ve yakın plastik
+   yüzeylerin sıcaklıkları zamanla birlikte kaydedilecek.
+ - Sabit güç ve ortamda sıcaklıklar dengeye gelene kadar izle. Fan düzeni
+   karşılaştırılırsa ölçüm yöntemi ve sensör konumları aynı kalsın.
+ - Kabul sınırları kesin parçaların datasheet'leri ve kasa malzemesine göre
+   belirlenir; bu dosyada tahmini bir sıcaklık sınırı ürün onayı sayılmaz.
+ - Kontrollü düşük güçten başlayarak fan durması/tıkanma ve sıcaklık sensörü
+   hatasında yükün güvenli kapanması doğrulanır; hasar oluşana kadar beklenmez.
+ - Son termal testten sonra konnektörler, lehimler, plastik montaj noktaları
+   ve MOSFET izolasyonu tekrar incelenecek.
+
+7. MEAN WELL VE DC GİRİŞ KABLAJI (25.11.2026)
+-------------------------------------------------------------------------------
+ Ana güç yolu:
+   230 VAC → sigorta → LRS-50-24 L/N → V+ / V− → ön panel DC açma/kapama
+           → PCB J1 DC INPUT → 5 V ve 12 V regülatörleri
+
+ - J1.1 = DC pozitif (V+ → D1 anot → D1 katot → F1 → /20V).
+   J1.2 = DC negatif (V−, doğrudan kart GND). D1 ters polaritede
+   akımı bloke eder. J1'e yalnızca DC bağlanır.
+ - Mean Well FG, şebeke koruma toprağına (PE) bağlanır. Kasa plastik
+   olduğu için topraklanacak başka gövde yok. Dışarıdan erişilebilen
+   metal bir parça (soğutucu, vida, panel parçası) eklenirse ayrıca
+   değerlendirilir. DC V− kart dönüşüdür ve PE'ye bağlanmaz; bağlanırsa
+   bölüm 8'deki döngü kırıcı devre dışı kalır.
+ - Şebeke girişinde sigorta var, harici EMI filtresi yok. Sigortanın
+   değeri ve tipi kablaj sırasında kaydedilecek.
+ - Model LRS-50-24. Çıkış potu 21,6–28,8 V aralığında ayarlanabilir;
+   24,0 V'a ayarla. J1'e bağlamadan önce polariteyi ve çıkış gerilimini ölç. U6/U17
+   TPS54302 için 28 V önerilen VIN üst sınırına açılış tepesi ve
+   tolerans dahil pay bırak. Alt sınırı yükteki 12 V regülasyonu ile
+   doğrula. DUT girişindeki 30 V çalışma sınırı ayrı bir değerdir.
+ - /20V hattında, F1 sonrasında C3 100 µF 50 V elektrolitik var. Kablo
+   kaynaklı ani akım değişimlerini karşılar. LRS-50-24 regüle çıkış
+   verdiği için eski trafo düzenindeki büyük bulk kondansatör gerekmez.
+   50 V, potun 28,8 V üst ayarına ve OVP'ye pay bırakır.
+ - Harici DC ile çalışma seçeneği kullanılırsa arka paneldeki eski
+   I-0-II seçici iki DC kaynağı seçer. I = Mean Well DC çıkışı,
+   0 = ayrık, II = harici DC. İki kutup da seçilir. Ortak uçlar ön
+   DC anahtarı üzerinden J1'e gider. Kontaklar örtüşmesiz olmalı.
+   Sadece dahili Mean Well kullanıldığında doğrudan ana güç yolu geçerli.
+
+ Kullanım:
+ 1. Ön panel DC açma/kapama anahtarı kapalıyken varsa kaynağı seç.
+ 2. Ön panelden aç. Kaynak değiştirilecekse önce ön panelden kapat.
+ 3. Ön DC anahtarı kapalıyken Mean Well'in L/N tarafı enerjili kalabilir.
+    Servis öncesi şebekeyi fiziksel olarak ayır.
+
+8. ÖN PANEL BNC ÖLÇÜM ÇIKIŞI (29.11.2026)
+-------------------------------------------------------------------------------
+ Amaç: DUT gerilimini osiloskopla cihaz GND'sine göre izlemek. DC,
+ açılış/kapanış, senaryo adımları ve düşük frekanslı değişimler için.
+ Anahtarlamalı ripple ölçümüne uygun değil; o iş için diferansiyel prob.
+
+   J6.2 (DUT +, K1 öncesi) ── R136 5,1 kΩ 1206 ── J5 merkez
+   J5 gövde ──┬── R135 100 Ω %1 ────┬── F3 PTC ── GND
+              ├── C91 100 nF X7R ───┤
+              ├── D18 SS14 ─────────┤
+              └── D19 SS14 (ters) ──┘
+
+ Merkez hattı:
+ - R136, merkez pin kısa devresinde akımı sınırlar: 30 V'ta 5,9 mA ve
+   0,18 W. 1206 0,25 W yeterli; sınıra yaklaşık 36 V'ta ulaşılır.
+ - 1 MΩ osiloskop girişinde oran 1 MΩ / (1 MΩ + 5,1 kΩ) ≈ 0,995.
+   Okuma yaklaşık %0,5 düşük; gerekirse 1,005 ile çarp.
+ - R136 ile kablo ve osiloskop kapasitesi alçak geçiren filtre oluşturur.
+   1 m koaksiyel kabloyla (yaklaşık 100 pF/m) bant genişliği yaklaşık
+   250 kHz. Kısa kablo kullan.
+ - BNC merkezi K1'den önce bağlı. Röle açıkken de DUT gerilimini
+   gösterir; ters polaritede negatif okunur.
+
+ Gövde kolu (toprak döngüsü kırıcı):
+ - Normalde yalnızca osiloskop giriş akımı (en fazla 30 µA) geçer.
+   R135 üzerindeki düşüm en fazla 3 mV.
+ - Topraklı osiloskop, BNC gövdesi üzerinden ELV1 GND'sini PE'ye bağlar.
+   DUT − başka bir yoldan da topraklıysa (ör. USB ile PC), dönüş
+   akımının bir kısmı PE → osiloskop → BNC gövdesi yolundan döner.
+   R135 bu akımı sınırlar: 0,1 V toprak farkında yaklaşık 1 mA. Bu
+   durumda ekranda en fazla 0,2–0,3 V ofset görülebilir.
+ - D18/D19, hata akımında R135'i korur. Ters paralel oldukları için
+   üzerlerindeki gerilim 1 V'un altında kalır; SS14'ün 40 V sınırına
+   yaklaşılmaz.
+ - Akım ölçümü etkilenmez: şöntler GND'den önce, J6.1 doğrudan GND'de.
+
+ Hata durumu ve F3:
+ - DUT + BNC gövdesine değerse ya da osiloskop bağlıyken topraklı bir
+   metale değerse akım DUT + → gövde → D18/D19 → F3 → GND → J6.1 →
+   DUT − yolundan akar. Akımı Mean Well değil test kaynağı belirler;
+   akü gibi bir kaynakta çok yüksek olabilir.
+ - F3 FSMD010-1206-R: Ih 0,10 A, It 0,25 A, Vmax 60 V DC, Imax 100 A,
+   Rmin 1,6 Ω, R1max 15 Ω, 0,5 A'de en fazla 1 s'de açar. Soğuk direnci
+   30 V'ta hata akımını yaklaşık 19 A ile sınırlar, Imax içinde kalır.
+   60 V sınırı ±60 V yanlış bağlantı hedefini de karşılar.
+ - F3 açıkken gövde boşta kalır ve osiloskop anlamsız değer gösterir.
+   Hata kalkıp PTC soğuyunca kendiliğinden sıfırlanır.
+ - Hata akımı, döngü kırıcı olmasa da oluşurdu; gövde doğrudan GND'ye
+   bağlı olsaydı koaksiyel kablonun ekranından geçerdi.
+
+ USB ve diğer dış bağlantılar: bölüm 9.
+
+ Mekanik:
+ - Kasa plastik olduğu için izoleli BNC gerekmez. J5'e panel tipi BNC
+   footprint'i atanacak.
+ - Etiket: "ÖLÇÜM ×1 · 1 MΩ · maks. 30 V · gövde = GND". DUT girişi ve
+   besleme girişiyle karışmayacak yere yerleştir.
+
+9. DIŞ BAĞLANTILAR VE TOPRAK YOLLARI (29.11.2026)
+-------------------------------------------------------------------------------
+ Kural: ELV1 GND'sine toprak üzerinden sağlam bağlanan tek yol DUT −
+ (J6.1) olmalı. Diğer her topraklı dış bağlantı iki şey getirir:
+ - Paralel dönüş yolu (toprak döngüsü). Akım ölçümünü bozmaz, çünkü
+   şöntler GND'den önce; gürültü ve küçük ofset yaratır.
+ - Hata yolu. DUT + topraklı bir yere değerse akım o bağlantının GND'si
+   üzerinden DUT −'ye döner. Bu yolda F2 dahil hiçbir koruma yoktur.
+ Diyot bu yolları ayıramaz: hata akımı, şarj ve veri dönüşüyle aynı
+ yönde (dışarıdan ELV1 GND'sine) akar.
+
+ Bağlantı          GND akımı        Çözüm
+ ----------------  ---------------  ------------------------------------
+ DUT (J6)          ana yük akımı    doğrudan GND, tek sağlam yol
+ BNC osiloskop     µA               döngü kırıcı + F3 (bölüm 8)
+ USB-B PC          yalnızca veri    6N137 ile UART izolasyonu
+ USB-A şarj        1 A'e kadar      GND dönüşünde PTC + kullanım kısıtı
+ DS18B20 probu     ~1 mA            kullanım uyarısı
+
+ USB-B PC bağlantısı (şemaya eklenecek):
+   STM32 PB6 (TX) ── 6N137 #1 LED ── 6N137 #1 çıkış ── CH340G RXD
+   CH340G TXD ── 6N137 #2 LED ── 6N137 #2 çıkış ── STM32 PB7 (RX)
+
+ - CH340G VCC = USB-B VBUS (PC, 5 V). V3 pini 100 nF ile USB GND'ye.
+   Kristal kondansatörleri ve SRV05-4'ün GND ucu USB GND'ye bağlanır.
+ - USB GND ve USB-B konnektör gövdesi kart GND'sine bağlanmaz.
+ - #1: LED anodu R ~200 Ω ile +3,3 V'a, katodu PB6'ya (~8 mA). Çıkış
+   tarafı VCC = USB VBUS, açık kollektör çıkış 1 kΩ ile USB VBUS'a
+   çekilir, CH340G RXD'ye gider.
+ - #2: LED anodu R ~390 Ω ile USB VBUS'a, katodu CH340G TXD'ye
+   (~8 mA). Çıkış tarafı VCC = kart +5 V, çıkış 1 kΩ ile +3,3 V'a
+   çekilir, PB7'ye gider. PC bağlı değilken LED sönük, PB7 high.
+ - 6N137 çıkış tarafı 4,5–5,5 V ister; bu yüzden #2 kart +5 V'tan
+   beslenir, çıkışı yine de 3,3 V'a çekilir. Her 6N137'nin VCC–GND
+   arasına pinine yakın 100 nF. Enable pini (7) VCC'ye bağlanır.
+ - İki taraf da iletimde düşük olduğu için sinyal terslenmez.
+ - J4'te iki ek hat gerekir: USB-B VBUS ve USB-B GND. Altı GND pininden
+   ikisi bu iş için ayrılabilir (ör. D−'nin yanındaki J4.8 ve J4.9).
+   Ön panel kartında da USB-B GND, kart GND'sinden ayrı tutulmalı.
+
+ USB-A şarj çıkışı:
+ - GND dönüşüne seri PTC: tutma akımı ~1,5 A (SY6280'in 1 A ayarı ve
+   toleransının üzerinde), açma ~3 A, en az 30 V, tercihen 60 V.
+   Yalnızca hata akımını keser; normal şarjda düşüm birkaç on mV.
+ - Bu GND izi ve USB-A konnektörü açma akımını (~3 A) kısa süre
+   taşıyabilmeli; izi buna göre boyutlandır.
+ - Döngü yalnızca topraklı bir cihaz şarj edilirse oluşur. Kullanım
+   kısıtı: USB-A yalnızca topraksız cihazlar (telefon, tablet,
+   powerbank) içindir. Bu not kullanım kılavuzuna/veri sayfasına girer.
+
+ DS18B20 ve ESP32:
+ - Harici DS18B20 probu topraklı bir yüzeye bağlanmamalı; DQ hattındaki
+   100 Ω seri dirençler GND yolunu korumaz. Kullanım notu.
+ - ESP32-C3 SuperMini'nin USB-C'si kart GND'sinde. Programlama sırasında
+   DUT bağlı olmamalı ya da prize takılı olmayan laptop kullanılmalı.
+
+ Referans: Profesyonel elektronik yüklerde genellikle yük girişi kasadan
+ yalıtılır (ör. Aim-TTi LD400: giriş–kasa ±300 V) ve arayüzler galvanik
+ izole edilir (ör. EA-EL 9000). ELV1'de DUT − doğrudan kart GND'si olduğu
+ için her dış bağlantı ayrı ele alınır.
+
+10. ELV1 SHUNT SICAKLIK TESTİ (23 Kasım 2026)
+-------------------------------------------------------------------------------
+ - Test edilen düzen iki MOSFET kolundan oluşuyor. Her kolda iki adet
+   Isabellenhütte VMS-R100-1.0-U (0,1 Ω, %1, 2512) paralel bağlı.
+   Kol başına nominal eşdeğer direnç 0,05 Ω.
+ - Test koşulu 12 V ve toplam 10 A (120 W). Termokuplla gözlenen en yüksek
+   sıcaklık 71 °C. Termokupl elde tutuldu ve temas belirsizdi. Termal
+   değerlendirmede 80 °C varsayıldı. Bu değer ölçülmüş bir üst sınır değil.
+ - Osiloskoba bağlı akım probuyla toplam akım 40 dakika izlendi ve
+   bu süre boyunca 10 A’in altına düşmedi. Kol akımları ayrı ölçülmedi.
+ - Akım eşit paylaşıldığında kol başına 5 A, shunt başına 2,5 A ve 0,625 W
+   düşer. Üretici 95 °C terminal sıcaklığında 3 W, 70 °C'de 4 W verir.
+   80 °C varsayımı ve eşit akım paylaşımıyla shunt'larda termal pay var.
+ - Akım paylaşımı ve sıcaklık dengesi teyit bekliyor. Tekrarda termokupl
+   elektriksel olarak yalıtılıp lehim ucuna sabitlenecek. Soğuk ve sıcak
+   durumda gerçek toplam akım ve iki kolun Kelvin gerilimleri kaydedilecek.
+   Bu test 150 W'taki MOSFET ve soğutucu sıcaklığını doğrulamıyor.
+ - Üretici verisi: https://www.isabellenhuette.com/hubfs/Files/Data-sheets/VMS.pdf
+
+11. AÇIK İŞLER
+-------------------------------------------------------------------------------
+ [ ] LRS-50-24 çıkış ayarını (24,0 V), montaj ölçülerini ve FG bağlantısını kaydet.
+ [ ] Şebeke giriş sigortasının değeri, tipi ve soketi.
+ [ ] Kapalı kasa EMC kontrolü; gerekirse şebeke EMI filtresini yeniden değerlendir.
+ [ ] J5 BNC için panel tipi footprint seç, şemaya ata ve ön panel etiketini hazırla.
+ [ ] USB-B 6N137 izolasyonunu şemaya ekle; J4'te USB-B VBUS ve USB-B GND ayır.
+ [ ] USB-A GND dönüşüne PTC ekle; GND izini ~3 A'e göre boyutlandır.
+ [ ] Kullanım notları: USB-A yalnızca topraksız cihaz, DS18B20 probu, ESP32 USB-C.
+ [ ] 3D baskı malzemesini sıcaklık ve alev davranışına göre seç.
+ [ ] Soğutucunun MOSFET tablarından yalıtımı ve kasa dışına açıklığı.
+ [ ] Revision PCB ile kasa/soğutucu montaj deliklerinin ortak ölçü çizimi.
+ [ ] Fan yönleri ve hava giriş açıklıklarının çizimde işaretlenmesi.
+ [ ] İsteğe bağlı fan konnektörünün şema/PCB'ye eklenmesi ve fiziksel fan yeri.
+ [ ] K1 kesin parça/footprint/pin uygunluğunun tamamlanması.
+ [ ] Ön DC anahtarının terminal haritası ve DC kontak uygunluğu.
+ [ ] Harici DC seçeneği uygulanırsa seçicinin örtüşmesiz geçişi ve DC uygunluğu.
+ [ ] Kapalı kasa Mean Well çıkış gerilimi ve tam yük sıcaklık kayıtları.

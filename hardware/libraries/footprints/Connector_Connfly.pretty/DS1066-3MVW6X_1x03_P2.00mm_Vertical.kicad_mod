@@ -1,0 +1,342 @@
+(footprint "DS1066-3MVW6X_1x03_P2.00mm_Vertical"
+	(version 20241229)
+	(generator "pcbnew")
+	(layer "F.Cu")
+	(descr "Connfly DS1066-3MVW6X, 2.00mm PH type straight THT header, body 8.0x4.8mm, 0.8mm holes (https://en.connfly.com/static/upload/file//DS1066.pdf)")
+	(tags "connector Connfly DS1066 PH vertical")
+	(property "Reference" "REF**"
+		(at 2.0 -3.15 0)
+		(layer "F.SilkS")
+		(uuid "e09bdca5-63db-4b76-bbf5-e9c650ce6269")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "DS1066-3MVW6X_1x03_P2.00mm_Vertical"
+		(at 2.0 4.65 0)
+		(layer "F.Fab")
+		(uuid "32b14aa7-68b4-4d30-8d21-e8b985028c01")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4765556a-c4ea-47de-95e7-1df44bd7574c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "89d4b4e8-f92f-4505-97ba-9589b38ace33")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start 0.5 -1.75)
+		(end -2 -1.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b3ad7b10-4703-4e92-b860-faf856166dd6")
+	)
+	(fp_line
+		(start -2 -1.75)
+		(end -2 3.05)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "6376fd95-11a5-4e64-a92f-97f8dd078ef3")
+	)
+	(fp_line
+		(start -2 3.05)
+		(end 6 3.05)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "273e1a90-7887-4244-84be-e6380eb9f87d")
+	)
+	(fp_line
+		(start 6 3.05)
+		(end 6 -1.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "57e1faac-8d30-425d-bced-56314012a76c")
+	)
+	(fp_line
+		(start 6 -1.75)
+		(end 3.5 -1.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "98d1d42e-f27b-4a82-9056-de9434613f18")
+	)
+	(fp_line
+		(start 0.5 -1.75)
+		(end 0.5 -0.85)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "128ba499-90ba-430a-8fee-7334be943aab")
+	)
+	(fp_line
+		(start 0.5 -0.85)
+		(end 3.5 -0.85)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "de3d9a9f-f4a2-44a0-9e8a-cfe86c668819")
+	)
+	(fp_line
+		(start 3.5 -0.85)
+		(end 3.5 -1.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "86cde1ad-4dce-48b1-97b3-888b32ee9ba6")
+	)
+	(fp_line
+		(start 0.5 -1.86)
+		(end -2.11 -1.86)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "da180a6a-fa56-46ff-98cb-905f52f3c4c4")
+	)
+	(fp_line
+		(start -2.11 -1.86)
+		(end -2.11 3.16)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "38217636-eb14-41c5-bb1a-3b40ae4a74fb")
+	)
+	(fp_line
+		(start -2.11 3.16)
+		(end 6.11 3.16)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "3489ca7f-aa93-4533-8b27-2da755f79053")
+	)
+	(fp_line
+		(start 6.11 3.16)
+		(end 6.11 -1.86)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "493d77c8-08b8-404e-8a83-07b22e635c8e")
+	)
+	(fp_line
+		(start 6.11 -1.86)
+		(end 3.5 -1.86)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "92d616e7-261a-4a5d-b3ac-238ee7c01c16")
+	)
+	(fp_line
+		(start 0.5 -1.86)
+		(end 0.5 -0.96)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "644800df-8e71-406a-a5c1-aea4a3e2d370")
+	)
+	(fp_line
+		(start 0.5 -0.96)
+		(end 3.5 -0.96)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "73af540a-55bc-4c78-bb89-00deebba861c")
+	)
+	(fp_line
+		(start 3.5 -0.96)
+		(end 3.5 -1.86)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6d0be322-8d6e-4a54-892b-bdec152acb9d")
+	)
+	(fp_line
+		(start -0.5 -1.75)
+		(end 0 -1.05)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f7587592-b627-4c11-83e3-2185fb76d9fb")
+	)
+	(fp_line
+		(start 0 -1.05)
+		(end 0.5 -1.75)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ea6281da-71ad-46ff-af62-03a0320baaab")
+	)
+	(fp_line
+		(start -2.41 -0.85)
+		(end -2.41 -2.16)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0baea715-0872-4cd9-9b68-6653bfa32ecf")
+	)
+	(fp_line
+		(start -2.41 -2.16)
+		(end -1.1 -2.16)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9ee9978c-1eec-4869-ac25-80ea5abd9717")
+	)
+	(fp_line
+		(start -2.5 -2.25)
+		(end 6.5 -2.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "edeaa54a-ebc3-465a-ae66-69b0048d9c9b")
+	)
+	(fp_line
+		(start 6.5 -2.25)
+		(end 6.5 3.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6475ea27-60ec-44f2-8fc3-2c8a00997e68")
+	)
+	(fp_line
+		(start 6.5 3.55)
+		(end -2.5 3.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "8c23c08a-dff2-465c-9d30-1db3de2b900d")
+	)
+	(fp_line
+		(start -2.5 3.55)
+		(end -2.5 -2.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "ab5da492-1be4-478f-96ae-f5b3228238cd")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 2 2.15 0)
+		(layer "F.Fab")
+		(uuid "76c2c015-f603-4108-8046-5986ab03e39e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole roundrect
+		(at 0 0)
+		(size 1.2 1.8)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(roundrect_rratio 0.208333)
+		(uuid "a1eab449-b950-4f7f-9823-406be0834e3b")
+	)
+	(pad "2" thru_hole oval
+		(at 2 0)
+		(size 1.2 1.8)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "446a2006-dd97-4f47-b075-5f5796d5c4ee")
+	)
+	(pad "3" thru_hole oval
+		(at 4 0)
+		(size 1.2 1.8)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "c99a7372-c9f2-4b55-bb69-a191738f4d8f")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Connector_JST.3dshapes/JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

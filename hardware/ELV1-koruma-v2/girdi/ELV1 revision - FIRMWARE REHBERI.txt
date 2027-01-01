@@ -1,0 +1,437 @@
+===============================================================================
+ ELV1 REVISION  |  FIRMWARE REHBERİ
+ 29.11.2026  |  Hedef: STM32G071CBT6, LQFP48
+===============================================================================
+
+Bu rehber kaydedilmiş "ELV1 revision.kicad_sch" netlist'ini ve güncel
+kullanım kararlarını esas alır. Bağlantılar şemadan doğrulandı. Eşikler ve
+zamanlamalar, aksi belirtilmedikçe prototipte doğrulanacak. Revizyon için
+derlenmiş bir firmware veya ölçülmüş bir bellek kullanımı henüz yok.
+
+Firmware birimleri: mV, mA, mW ve 0,01 °C. Güç, kapasite ve enerji
+hesaplarında ara çarpımlar ile uzun süreli toplamlar için yeterli bit
+genişliği kullan. Ekranda gösterim için yuvarla, koruma hesabında ham
+çözünürlüğü koru.
+
+-------------------------------------------------------------------------------
+1. DONANIM VE BESLEME
+-------------------------------------------------------------------------------
+
+DUT (test edilen kaynak):
+ J6.2 → K1 NO → U22/U10 ortak source → F2 15 A → VCC LINE → U7/U8 → şöntler.
+ J6.1 kart GND'sine bağlı. K1 DUT'un pozitif hattını ayırır.
+ - U10 ve U22 IRFB4110. U5 TPSI3052'nin VSSS pini iki MOSFET'in ortak
+   source düğümünde. Her gate'e 22 Ω seri ve gate-source arasına 100 kΩ
+   bağlı. R98 (PXFR) 11 kΩ. Sağlıklı çift kapalıyken gövde diyotları ana
+   yük akımını iki yönde engeller.
+ - U14 MCP6541, K1 sonrasındaki polariteyi denetler. U11'in çıkışı,
+   U5 EN = OUT CONTROL AND POLARITY_OK. DUT SENSE, bu çıkışın MCU'daki
+   geri okuması. Fiziksel iletimi ve kontak konumunu şöntler ve gerilim
+   ölçümleri ile değerlendir.
+ - K1 HF115F/012-1ZS3, 12 V bobinli. J6.2 → pin 1, koruma yolu → pin 2,
+   pin 3 NC boş. Q3 bobini sürer. F2 bağımsız koruma olarak kalır.
+ - DS18B20 bağlantıları J4.18, J7 ve J10 (bölüm 7). Pil kapasite testi
+   de diğer DUT testleri gibi J6'dan yapılır.
+ - J5 ön panel BNC ölçüm çıkışı, yalnızca donanım. J6.2 (DUT +, K1
+   öncesi) → R136 5,1 kΩ → BNC merkez. BNC gövde → R135 100 Ω ∥ C91
+   100 nF ∥ D18/D19 (SS14, ters paralel) → F3 FSMD010-1206-R PTC → GND.
+   MCU bu hattı okumaz. Ayrıntılar mekanik rehberin 8. bölümünde.
+
+Yardımcı besleme (J1):
+ - J1.1 pozitif uç, D1 (10A10) ve F1 (2 A gecikmeli) üzerinden
+   /20V'a gider. D1'in anodu J1.1, katodu F1 tarafında. J1.2 kart
+   GND'sine doğrudan bağlı. Ters polaritede D1 besleme akımını
+   bloke eder. Doğru polaritede diyot düşümü ve ısınması ölçülecek.
+ - J1 DC INPUT, dahili Mean Well LRS-50-24'ün DC çıkışından beslenir.
+   V+ J1.1, V− J1.2. F1 sonrasında /20V hattında C3 100 µF 50 V
+   elektrolitik, C16/C45 10 µF ve C20/C49 100 nF var. D1, C3'ü ters
+   polariteden de korur. Panel ve isteğe bağlı harici DC kablajı için mekanik rehberin
+   7. bölümüne bak.
+ - U6 TPS54302 → 5 V, U17 TPS54302 → 12 V, U3 AP2112K → 3,3 V.
+   OPA2197, fanlar ve röle bobini 12 V'ta. ESP32-C3 SuperMini ve USB
+   şarj yolu 5 V'ta. "20V SENSE" yardımcı beslemeyi ölçer.
+ - TPS54302 için üreticinin önerilen VIN üst sınırı 28 V. LRS-50-24'ün
+   çıkış potu 28,8 V'a kadar çıkabilir; 24 V'ta bırak. Kaynağın ayarı, toleransı, açılış tepesi ve yükteki dibi ölçülecek.
+   Yardımcı besleme alt eşiği, 12 V hattının ve gate sürüşünün marjıyla
+   belirlenecek. Harici test kaynağının J6'daki 30 V sınırı ayrı.
+ - USB şarj U16 SY6280, R60 = 6,8 kΩ ile nominal 1 A. PA15 yalnızca
+   etkinleştirir. Varsayılan kapalı. Şarj, fanlar ve ESP darbe akımı
+   birlikteyken yardımcı besleme doğrulanacak.
+ - CH340G'nin VCC ve V3 pinleri kaydedilmiş şemada 3,3 V'ta. PC veri
+   bağlantısı USART1, ESP bağlantısı USART4 üzerinden bağımsız.
+ - Karar (29.11.2026), şemaya henüz eklenmedi: USB-B PC bağlantısı iki
+   6N137 ile izole edilecek. CH340G PC'nin VBUS'undan 5 V'ta çalışacak;
+   USB GND kart GND'sinden ayrılacak. Devre mekanik rehberin 9.
+   bölümünde. Optokuplör yolu sinyali terslemez, USART1 ayarları
+   değişmez. 6N137 gecikmesi (~75 ns) 115200 baud için önemsiz.
+   PC bağlı değilken CH340G tarafı enerjisizdir ve PB7 (RX) pull-up ile
+   boşta high kalır; bu durumda gelen veri yoktur, hata sayılmaz.
+
+-------------------------------------------------------------------------------
+2. MCU, PİNLER VE ÇEVRE BİRİMLERİ
+-------------------------------------------------------------------------------
+
+ Pin  Port        Görev                        Bağlantı / seviye
+ ---  ----------  ---------------------------  --------------------------------
+ 8/9  PF0/PF1     HSE                          Y2, 8 MHz
+ 10   PF2/NRST    Donanım reseti                SW3, J8.4
+ 11   PA0         USART4_TX AF4                R85 → ESP GPIO20 (RX)
+ 12   PA1         USART4_RX AF4                R86 ← ESP GPIO21 (TX)
+ 13   PA2         DUT SENSE, GPIO giriş        HIGH = TPSI3052 EN komutu
+ 14   PA3         LOAD VOLTAGE, ADC1_IN3       K1 sonrası gerilim
+ 15   PA4         20V SENSE, ADC1_IN4          Yardımcı besleme
+ 17   PA6         BUZZER1, TIM16_CH1 PWM      Q4 → BZ1
+ 18   PA7         BUZZER2, TIM14_CH1 PWM      Q6 → BZ2
+ 19   PB0         STATUS LED                  D13, HIGH = yanar
+ 20   PB1         POLARITY_OK, EXTI1          U14, düşen kenar = ters algılama
+ 22   PB10        FAN CONTROL 2               Q2 → J3 FAN2, HIGH = aç
+ 23   PB11        DS18B20 DQ, open-drain      J4.18, J7.1 ve J10.1
+ 24   PB12        OUT CONTROL                 HIGH = açma isteği, reset LOW
+ 25   PB13        Encoder A, EXTI13           Aktif LOW
+ 26   PB14        Encoder B, EXTI14           Aktif LOW
+ 27   PB15        Encoder SW, EXTI15          Aktif LOW
+ 30   PC6         DAC CONTROL                 HIGH = kelepçe, reset HIGH
+ 31   PC7         Panel butonu, EXTI7         J4.13, aktif HIGH, 10 kΩ pull-down
+ 33   PA11        I2C2_SCL                    J4.5, ADS'ler ve DAC
+ 34   PA12        I2C2_SDA                    J4.7, ADS'ler ve DAC
+ 35   PA13        SWDIO                       J8.2
+ 36   PA14        SWCLK                       J8.3
+ 37   PA15        USB CHARGE                  HIGH = etkin, reset LOW
+ 43   PB4         TACT1, TIM3_CH1 capture     J2.1, FAN1 tach
+ 44   PB5         TACT2, TIM3_CH2 capture     J3.1, FAN2 tach
+ 45   PB6         USART1_TX                   CH340G RXD
+ 46   PB7         USART1_RX                   CH340G TXD
+ 47   PB8         RELAY CONTROL               HIGH = bobin enerjili, reset LOW
+ 48   PB9         FAN CONTROL 1               Q5 → J2 FAN1, HIGH = aç
+
+ - J2/J3: pin 1 tach, pin 2 +12 V, pin 3 anahtarlanan fan dönüşü.
+ - J8 PROGRAM PINS (Molex 5 pin): 1 +3,3 V, 2 SWDIO, 3 SWCLK, 4 NRST,
+   5 GND.
+ - J9 ESP32 EXTRA PINS, ESP32-C3'ün GPIO0–GPIO10 uçlarını dışarı verir.
+   GPIO2, GPIO8 ve GPIO9 açılış (strapping) pinleri. Bu uçlara bağlanan
+   devre açılıştaki seviyelerini değiştirmemeli.
+ - Ek STM32 pin konnektörü kaldırıldı. Boş GPIO'lara bağlı özellik veya
+   ADS ALERT/RDY kesmesi tanımlama. İki ADS'nin ALERT/RDY ucu MCU'ya gitmiyor.
+ - HSE 8 MHz, PLL M=1 / N=16 / R=2 ile 64 MHz hedef. Flash gecikmesini
+   besleme/clock ayarına göre CubeMX ile doğrula. HSE arızasında güvenli
+   çıkış seviyelerini koru. HSI16 yedek modunda saat, UART ve timer
+   ayarlarını yeniden doğrulamadan yükü etkinleştirme.
+ - VREF+ harici 3,3 V (FB3). VREFBUF kapalı. PB15 encoder için
+   UCPD dead-battery pull-down'ı devre dışı bırakılmalı. CubeMX'in
+   ürettiği ilgili HAL_SYSCFG_StrobeDBattpinsConfig çağrısını koru.
+ - I2C2 kernel saati PCLK. ES0418, I2C 2.11.2 ve 2.11.6: sahte BERR
+   durumunda bayrağı temizle; geçerli aktarım gereksiz kesilmesin.
+   APB/I2C saat oranı için errata koşulunu kontrol et. APB bölücüsü 1.
+ - I2C adresleri (7 bit): U9 0x48, U21 0x49. MCP4725'in A0 pini GND;
+   adresi sipariş edilen varyanttan doğrula. Panel LCD için PCF8574
+   takılırsa adresi ve bus hızını modülden doğrula. Standart 100 kHz
+   PCF8574 ile aynı bus 100 kHz kullanır. Panelde J4.1 (+3,3 V) LCD
+   ve I2C modülü lojik beslemesi, J4.3 (+5 V) arka ışık beslemesidir.
+   Modül üzerindeki 4,7 kΩ I2C pull-up'lar 3,3 V'a taşındı. Karttaki
+   R110/R111 ile paralel kaldıklarında hat başına yaklaşık 2,35 kΩ
+   oluşur. ADS/DAC örnekleme bütçesinde LCD trafik süresi var.
+ - IWDG'yi başlat ve ölçüm/kontrol döngüsü sağlıklı ilerlediğinde besle.
+   Watchdog ve brownout sonrasında yük kendiliğinden açılmasın.
+
+-------------------------------------------------------------------------------
+3. AÇILIŞ VE KULLANICI DURUŞU
+-------------------------------------------------------------------------------
+
+1. GPIO çıkış modundan önce PB12=LOW, PB8=LOW, PC6=HIGH ve PA15=LOW
+   hazırla. Fan, LED ve PWM çıkışları güvenli başlangıç seviyelerinde.
+2. ADC1 kalibrasyonunu yap. Kalibrasyon kaydını ve zorunlu sensörleri
+   kontrol et. DAC çıkışını sıfırla. DAC EEPROM'unda başlangıç kodu 0
+   olmalı; programlama/serviste doğrula. Her açılışta EEPROM yazma.
+3. K1 açıkken U23 ve ADS2 kararlı olduktan sonra AIN2 ile J6'yı oku.
+   Geçerli ve doğru polaritede 1–30 V, sağlıklı yardımcı besleme ve
+   kullanıcı başlatma isteği varsa K1'i çek. Kontak oturunca K1 sonrası
+   LOAD VOLTAGE ve POLARITY_OK'u doğrula.
+4. PB12=HIGH yap, DUT SENSE'i kontrol et. Sürücü ve MOSFET'ler için
+   ölçülmüş yerleşme süresini bekle. Bu süre boyunca PC6=HIGH ve DAC=0.
+5. Akım hedefi sıfırdayken AIN3/AIN1 ile F2 yolunu doğrula (bölüm 4).
+   Ardından PC6=LOW yap ve akımı sıfırdan hedefe rampala.
+
+Örnek, 12 V kaynak ve 3 A hedef: AIN2 K1 açıkken +12 V okur → K1 çekilir
+→ K1 sonrası gerilim/polarite doğrulanır → U10/U22 açılır → F2 yolu
+doğrulanır → akım 3 A'e rampalanır. −12 V, 0 V veya +40 V ile açılış doğrulanmaz; K1 açık kalır.
+
+Normal durdurma: PC6=HIGH ve DAC=0 → iki şöntten taze örnekle sıfır
+akımı doğrula → PB12=LOW ile U10/U22'yi kapat → PB8=LOW ile K1'i bırak.
+Şönt akımı ayrılan sürede düşmezse bölüm 6'daki arıza sırasına geç.
+
+-------------------------------------------------------------------------------
+4. ÖLÇÜM VE SETPOINT
+-------------------------------------------------------------------------------
+
+U9 ADS1115 #1 (0x48), Kelvin akım ölçümü:
+ - MUX 000: AIN0−AIN1 = AR0−AR1, U7 şöntü R18 || R116.
+ - MUX 011: AIN2−AIN3 = AR2−AR3, U8 şöntü R19 || R117.
+ - Şönt başına 0,05 Ω nominal. PGA ±0,512 V (100), 15,625 µV/LSB,
+   yaklaşık 0,3125 mA/LSB. Ölçek kanal kazancı ve sıfır ofsetiyle
+   düzeltilir. Toplam = I1 + I2. 6 A/kanal analog ölçek örneğidir.
+ - NT1–NT4 Kelvin bağlantılarıdır. Akım paylaşımını iki şöntten izle.
+
+U21 ADS1115 #2 (0x49), giriş gerilimleri:
+ - AIN0: K1 sonrası LOAD VOLTAGE, PA3 ile aynı düğüm.
+ - AIN1: VLINE DIV, F2 sonrasındaki VCC LINE.
+ - AIN2: DUT PRE SENSE, K1 öncesindeki J6.2, TLP222A (U23) üzerinden.
+   U23 ADS2 VDD ile açılır, kart enerjisizken ölçüm kolunu ayırır.
+ - AIN3: F2 IN DIV, U10 drain ile F2 giriş kontağı arasındaki düğüm.
+   R133 47 kΩ ve R134 3,3 kΩ (%0,1) bölücüsünden, R108/C78 filtresiyle
+   okunur.
+ - Dört giriş tek uçlu okunur. Her girişin kendi 22 nF GND filtresi var.
+   AIN0/AIN1 arasındaki C76 ve AIN2/AIN3 arasındaki C80 kaldırıldı.
+ - Tek uçlu MUX sırası AIN0=100, AIN1=101, AIN2=110, AIN3=111.
+   LOAD VOLTAGE, VLINE ve F2 IN DIV için nominal k = 3,3 / (47 + 3,3) = 0,065606.
+   PGA ±2,048 V (010) için 62,5 µV/LSB, yaklaşık 0,953 mV/LSB DUT
+   ölçeğinde. Bu PGA ile bölücülü kanallar yaklaşık 31,2 V'ta doyar.
+   Doyum bir geçersiz/üst sınır olayıdır.
+ - AIN2 için şemadaki R130=150 kΩ, R131=10 kΩ, R132=4,7 kΩ ile nominal
+   V_AIN2 = 0,31305 × V_ADS2_VDD + 0,02087 × V_DUT. Besleme 3,3 V iken
+   0 V yaklaşık 1,03 V, ±30 V yaklaşık 0,41–1,66 V. J6 boşta R129 ve
+   bölücünün ofseti ölçülür. AIN2 ofseti ve eğimi ayrıca kalibre edilir.
+ - ±60 V yanlış bağlantı hedefi, mevcut ölçüm kolunda doğrulanmış
+   değildir. 220 kΩ R130 ve daha yüksek bloklama gerilimli PhotoMOS
+   değerlendirilmiş adaylardır. Şemadaki U23 ve R130 yukarıdaki gibidir.
+   30 V üzeri DUT, yük etkinleştirme için geçersizdir.
+ - F2 açık devre kontrolü: K1 ve U10/U22 etkinleştikten ve düğümler
+   yerleştikten sonra, yük hedefi sıfırdayken AIN3 (F2 öncesi) ve AIN1
+   (F2 sonrası) için taze ölçümler al. AIN3'te geçerli kaynak gerilimi
+   varken AIN1 sıfıra yakın kalıyorsa “F2 / sigorta yolu açık” bildir
+   ve yükü etkinleştirme. Bu ölçüm sigorta kontağını ve bağlantısını da
+   kapsar. İki taraf da düşükse açılmayan koruma yolu, kaynak düşüşü
+   veya geçersiz örnek olasılığını değerlendir. Karar eşikleri ve
+   yerleşme süresi prototipte ölçülecek. K1 açıkken kaynak varlığını
+   AIN2'den oku.
+
+STM32 ADC:
+ - HAL_ADCEx_Calibration_Start çağrısını ADC ölçümlerinden önce çalıştır.
+   VREFINT ile VDDA'yı uygun örnekleme süresinde ölç. Gerçekçi olmayan
+   VDDA değeri ölçüm hatasıdır.
+ - PA3 = LOAD VOLTAGE. PA4 = /20V, R112 100 kΩ / R113 12 kΩ, nominal
+   k=0,10714. Ham değeri VDDA, bölücü katsayısı ve kalibrasyonla çevir.
+   PA3, K1 çekiliyken hızlı üst sınır izlemede kullanılabilir; analog
+   RC ve yazılım tepki süresini tezgâhta ölç.
+
+Örnekleme:
+ - Single-shot modda her MUX değişiminde yeni dönüşüm başlat. Dönüşüm
+   bitişi için OS bitini kullan. İki ADS paralel başlatılabilir, aynı
+   ADS'deki kanallar ardışık okunur. Her sonuca zaman damgası ver.
+ - Ölçüm doygun, eski veya geçersizse kontrol hesabına katma. Güç ve
+   korumada gerilim/akım örneklerinin zaman farkını sınırlandır. Darbe
+   kenarları taramalar arasına düşebilir. LCD, ses ve UART yüzünden
+   örnekleme aralığının uzamasını engelle.
+
+Akım setpoint'i:
+ - U2 MCP4725 → R2 22 kΩ / R4 2,2 kΩ → Q1 kelepçe → U4 OPA2197.
+   DAC beslemesi 3,3 V nominal, bölücü oranı 0,09091. Tam skala
+   yaklaşık 300 mV, ideal kanal başına 6 A. Bu bir analog ölçek,
+   cihazın akım/güç/ısıl sınırları bölüm 5 ve 6'da uygulanır.
+ - İki yük MOSFET'i (U7/U8 IRFP260N) tek setpoint'i paylaşır. 220 kΩ
+   op-amp geri beslemesi, gate sürüşü ve sıcaklık ideal ölçeğe hata
+   ekler. Başlama kodu ve eğimi ölç. Taze toplam akımla yavaş düzeltme
+   yap, iki kanalın akım paylaşımını ayrı izle. Doyumda düzeltme
+   integralini biriktirme. Dijital döngünün hızını prototipte ayarla.
+
+-------------------------------------------------------------------------------
+5. TEST MODLARI VE GERİLİM DÜŞÜŞÜ
+-------------------------------------------------------------------------------
+
+ - CC: akım hedefini korur. Akım, güç, sıcaklık ve MOSFET SOA sınırları
+   isteğin üstüne çıkarılmasını engeller.
+ - CV: ayarlanan gerilimi tutmak için çekilen akımı değiştirir. Kaynak
+   gerilimi hedefin altındaysa akım talebini azaltır.
+ - CP: I_hedef = P_hedef / V_DUT. Bölmeden önce gerilimin geçerli ve alt
+   çalışma sınırının üzerinde olduğunu doğrula. Akımı ayrıca sınırla.
+ - Pil kapasite testi: NiMH, Li-ion ve LiPo profilleri. Başlatmadan önce
+   kimyayı, seri hücre sayısını, akımı ve kesme gerilimini onaylat.
+   Alt eşiğe inince deşarjı bitir. Seri pakette toplam gerilim, tek tek
+   hücreleri göstermez. Taze ölçümlerle mAh, Wh ve süreyi hesapla.
+ - Gerilim düşüşü, profil ayarı: "Testi bitir" veya "Sonraki darbeyi
+   bekle". Pil testinde bitir. Darbe testinde 0 V, normal bekleme
+   aralığı olabilir. Akımın kesildiği doğrulanırsa K1 çekili kalabilir;
+   U10/U22 kapalı ve akım hedefi sıfır kalır.
+ - Darbe geri gelince ve test hâlâ etkinse geçerli gerilim/polariteyi
+   doğrula, U10/U22'yi aç, yerleşme sonrası akımı sıfırdan rampala.
+   K1 bırakılmışsa tam açılış sırasını çalıştır. Alt çalışma eşiği,
+   yeniden başlama histerezisi ve kararlılık süresi testle belirlenir.
+ - Örnek: 30 V bir dakika → 0 V → yeniden 30 V. Bekleme modunda test
+   aynı oturumda devam eder. Kullanıcı durdurursa yeni darbeyi
+   etkinleştirme. İlk darbede K1 ve akım rampası nedeniyle gecikme var.
+ - 1 V, doğru bağlanmış DUT'u tanıma hedefidir. Regüle edilebilen en
+   düşük gerilim, ayarlanan akıma göre prototipte ölçülür.
+
+
+CC Akım Senaryosu (planlanan):
+ - Menü → Yük Modu → Akım Senaryosu. Kullanıcı her adım için akım
+   hedefi ve süre girer, senaryoyu gözden geçirip açıkça başlatır.
+   Örnek: 4 A / 1 s → 3 A / 10 s → 0 A / 0,5 s.
+ - Zaman damgasıyla ilerle. Bekleme çağrısı kullanmadan mevcut CC
+   döngüsüne hedef gönder. 0 A adımında akım hedefini sıfırla,
+   profil çalışmaya devam eder. Normal adım geçişleri K1'i çevrimlemez.
+ - Ekranda adım numarası, kalan süre, hedef ve ölçülen akımı göster.
+   Kullanıcı durdurursa veya koruma tetiklenirse senaryoyu sonlandır
+   ve mevcut kapatma sırasına geç. Son adımda akım güvenli şekilde
+   sıfırlanır. Tekrar sayısı ve döngü tercihi arayüzle belirlenecek.
+ - Azami adım sayısı, asgari süre, akım rampası, zamanlama hatası ve
+   ölçüm bant genişliği prototipte doğrulanacak. Bellek bütçesini ilk
+   tam derlemede senaryo adım tabloları ve arayüzüyle birlikte ölç.
+
+-------------------------------------------------------------------------------
+6. KORUMALAR VE KRİTİK ARIZA
+-------------------------------------------------------------------------------
+
+ - Ters polarite: K1 açıkken AIN2 üzerinden açılışı engelle. K1
+   çekiliyken U14 ve U11, TPSI3052 EN'i donanımdan kesebilir. PB1
+   düşen kenarından firmware de güvenli çıkışları uygular.
+ - Aşırı gerilim, akım, güç, sıcaklık, kanal dengesizliği, fan durması,
+   yardımcı besleme düşmesi ve zorunlu ölçüm kaybını değerlendir.
+   1–30 V DUT hedef aralığı, 10 A ve yaklaşık 150–160 W tasarım hedefleri.
+   Nihai sınırlar kanal akımı, IRFP260N DC SOA, soğutucu, kablo,
+   konnektör ve test sonuçlarına göre belirlenir. Eski sabitleri taşıma.
+ - Kısa devre veya kritik arıza: PC6=HIGH ile akım hedefini sıfırla,
+   PB12=LOW ile U10/U22'yi hemen kapat. GPIO, DAC/I2C ve arayüz
+   işlemlerini beklemez. Sağlıklı seri MOSFET çifti, yük MOSFET'lerinden
+   biri kısa devre olsa bile ana akımı kesebilir.
+ - Taze iki şönt ölçümüyle kesmeyi doğrula. Akım sıfır bandına inerse K1
+   akımsız bırakılır. Akım sürerse veya kritik durumda kısa doğrulama
+   süresinde kesildiği doğrulanamazsa K1 son çaredir. Acil fiziksel
+   ayırma kararı verildiği anda PB8=LOW uygula. F2, kullanıcı, ekran
+   ve buzzer komutları PB8'i geciktirmesin.
+ - K1 acil ayırmasına gidildiğinde arızayı kilitle, iki buzzer ile
+   sabit güçlü alarmı başlat ve ekranda "DUT güç kaynağını hemen ayırın"
+   göster. Kontak bırakma süresinden sonra şöntleri tekrar kontrol et.
+   Sıfır akım mekanik kontak geri bildirimi yerine geçmez. DC arıza
+   akımında kontak kapasitesi ve F2'nin açma süresi ayrıca sınırlayıcıdır.
+ - Ters polarite, aşırı gerilim ve kritik ölçüm kaybı darbe bekleme
+   modunu keser. Kullanıcı onayı ve geçerli ölçümle ancak güvenli bir
+   başlangıç yapılabilir. Reset/watchdog sonrasında otomatik yük verme.
+ - Ani yardımcı enerji kesilmesinde yazılımın normal kapatma sırasını
+   tamamlayacağı varsayılmaz. Testte K1 ve her iki VGS zamanlamasını ölç.
+
+-------------------------------------------------------------------------------
+7. SICAKLIK, FANLAR, ARAYÜZ VE HABERLEŞME
+-------------------------------------------------------------------------------
+
+ - DS18B20, PB11 üzerinde tek 1-Wire ağı. J4.18, J7 ve J10 için üç
+   şematik bağlantı var. Her kolda 4,7 kΩ pull-up (R39, R83, R101) ve
+   100 Ω seri direnç (R41, R84, R102) var. Pull-up'lar paralel kaldığı
+   için hattın toplam pull-up'ı yaklaşık 1,57 kΩ. Takılı sensörleri ROM search ile bul. ROM
+   kimliklerine göre soğutucu/ortam rolleri atanır. Tüm sensörlerin
+   dönüşümü engellemeden zamanlanır. Scratchpad'i Match ROM ve CRC ile
+   oku. Zorunlu soğutucu sensörü geçersizse yükü kapat.
+ - FAN1: J2, PB9, PB4 capture. FAN2: J3, PB10, PB5 capture. Low-side
+   anahtarlama nedeniyle tach ölçümü için aç/kapa kullan. Fan kalkış
+   süresini dikkate al. Gerçek darbe/devir oranını fanla doğrula.
+   İki darbe/devir olduğu doğrulanırsa RPM = 30 × f_tach.
+ - Ön panel kısa basış, test sırasında durdurur. Boştayken uzun basış
+   menüyü açar. Panel butonu PC7 ve encoder butonu PB15 ayrı girişler.
+   Türkçe/English seçimi ortak arayüz koduyla çalışır. Türkçe karakterleri
+   takılacak LCD'de doğrula. LCD güncellemelerini parça parça gönder.
+ - Sabit bildirim ve alarm biplerini kullanıcı değiştiremez. İki pasif
+   piezo 5 V'ta ve ayrı PWM timer'larında. Melodi boşta veya testte
+   menüden isteğe bağlı dinlenir; en düşük öncelikte ve beklemesiz
+   çalışır. Her uyarı bipi melodiyi keser. K1 acil ayırması sabit alarmı
+   iki buzzer ile, sürücülerin izin verdiği tam seviyede çalar.
+ - CH340G üzerinden USART1, ESP32-C3 üzerinden USART4. BLE/Wi-Fi ESP32'de
+   çalışır. STM32 seri komutları, ölçümleri ve test durumunu taşır.
+   Uzaktan ayar/başlatma komutu yerel güvenlik koşullarından geçer.
+   Yerel durdurma ve acil koruma haberleşme tamponlarını beklemez.
+   Protokol ve bağlantı kesildiğinde testin davranışı belirlenecek.
+
+-------------------------------------------------------------------------------
+8. KALİBRASYON VE KAYIT
+-------------------------------------------------------------------------------
+
+ - Referans multimetre ve akım sınırlı kaynakla doğrula. K1 açık ve yük
+   kapalıyken iki şöntün sıfır ofsetini ölç. Sıfır bandını gürültü ve
+   sıcaklık değişimine göre belirle.
+ - Gerilim kalibrasyonu: J6 üzerinde örneğin 2 V ve 25 V kullan.
+   K1 açıkken AIN2 ofset/eğim kalibrasyonu yap. LOAD VOLTAGE, PA3,
+   F2 IN DIV ve VLINE'ı eriştikleri düğümlerde ayrı kalibre et.
+   AIN3 için K1 ve U10/U22 iletimde olmalı. AIN1 kalibrasyonunda F2
+   yolu da sağlam olmalı. Kalibrasyon yük hedefini
+   sıfırda tutabilir. K1 ve MOSFET durumunu test prosedüründe belirt.
+ - Akımda iki referans noktasıyla toplamı doğrula. Kanal kazancını ayrı
+   ayarlayacaksan her kanal için bağımsız referans kullan. Düşük ve
+   yüksek uçta sapma, dengesizlik ve DAC başlangıç kodunu kaydet.
+ - Flash ayar yapısı sürüm, CRC, kanal katsayıları, sensör ROM/rolleri,
+   dil ve profil ayarlarını içerir. Ayrılacak alan linker'da tanımlanır.
+   128 KiB Flash'ın son 2 KiB sayfası 0x0801F800'de. 4 KiB ayrılırsa
+   son iki sayfa kullanılır. Yazma/silme ayrıntıları ST errata ve
+   linker ile doğrulanır. Flash işlemlerini yük kapalıyken planla.
+ - Saatler süren test için mAh ve Wh toplamını her örnekte güncelle.
+   Ayrıntılı kayıt gerekiyorsa tamponlu PC/ESP32 aktarımı düşünülür.
+
+-------------------------------------------------------------------------------
+9. BELLEK BÜTÇESİ
+-------------------------------------------------------------------------------
+
+ - Eski ELV1, STM32G030F6 ve 32 KiB Flash kullanıyor. Depodaki kaynak,
+   CubeIDE'nin GNU araçlarıyla yeniden derlendi. -O0 derlemesi
+   26.364 bayt (%80,46), -Os derlemesi 16.668 bayt (%50,87) Flash
+   kullandı. Linker'ın statik RAM ve ayrılmış heap/stack toplamı
+   iki derlemede de 2.216 bayt. Bunlar revizyon ölçümü değildir.
+ - Revizyondaki STM32G071CBT6'da 128 KiB Flash ve 36 KiB SRAM var
+   (SRAM paritesi etkinse 32 KiB kullanılabilir). Notaya 4 bayt
+   ayrılırsa 10 × 200 nota 8.000 bayt Flash tutar. 100 mesajın iki
+   dildeki kopyaları, mesaj başına ortalama 25 baytta yaklaşık
+   5.000 bayt metin tutar. İki örnek sürücü ve menü kodunu içermez.
+ - 2–3 saatlik ölçümde mAh ve Wh değerlerini örnek geldikçe topla.
+   Bütün ölçümleri RAM'de saklamaya gerek yok. Ayrıntılı kayıt
+   istenirse ESP32/PC'ye aktarım ayrı değerlendirilir.
+ - Revizyonun tahmini toplamı: 50–82 KiB Flash, 7–14 KiB RAM.
+   128 KiB Flash'ta 46–78 KiB, 36 KiB RAM'de 22–29 KiB boş kalır.
+   Bu planlama tahmini CC/CV/CP, korumalar, darbe ve pil kapasite
+   testleri, Türkçe/İngilizce menü, melodiler ve PC/ESP32 seri
+   haberleşmesini içerir. Wi-Fi ve BLE ESP32 üzerinde çalışır.
+ - Planlama hedefi 80 KiB Flash ve 14 KiB RAM. Bu seviyede 48 KiB
+   Flash ve 22 KiB RAM boş kalır. Flash'ta ayar ve kalibrasyon için
+   4 KiB ayrılırsa uygulamaya kalan Flash payı 44 KiB olur.
+ - Bellek bütçesi daralırsa ilk çıkarılacak özellik, cihazdaki
+   isteğe bağlı melodi çalar ve nota tablolarıdır. Melodiler bu
+   durumda yalnızca PC bağlantısı üzerinden PC uygulamasında
+   çalınabilir. Cihazdaki sabit uyarı ve acil alarm bipleri korunur.
+ - Revizyon derlendiğinde linker haritasından Flash, .data, .bss ve
+   ayrılmış kalibrasyon/ayar alanını kontrol et. Koruma, ölçüm,
+   haberleşme ve ses birlikte çalışırken en yüksek stack kullanımını
+   ayrıca ölç.
+
+
+-------------------------------------------------------------------------------
+10. PROTOTİP DOĞRULAMASI
+-------------------------------------------------------------------------------
+
+[ ] J1 DC besleme polaritesi, F1 ve D1 tepkisi, giriş sınırı ve panel
+    kablajını doğrula. 5 V/12 V hatlarını fan, USB şarj ve kablosuz
+    yükle birlikte ölç.
+[ ] J6 ön ölçümünde boş giriş, +1 V, doğru ve ters polarite, 30 V üstü,
+    kart enerjisiz ve K1 açık durumlarını akım sınırlı kaynakla ölç.
+    ±60 V hedefi için ölçüm kolunu ve açık K1 dahil ilgili parçaları
+    ayrı doğrula. K1 çekiliyken korunacak düğümleri ayrıca değerlendir.
+[ ] Her iki VGS'yi ortak source'a göre ölç. Açılış, normal kapatma,
+    ani besleme kesilmesi ve acil ayırma sırasında zamanlamayı doğrula.
+    K1 bobin komutu ile fiziksel bırakma arasındaki farkı ölç.
+[ ] Yük kapatma arızası ve geçersiz şönt ölçümünü akım sınırlı
+    düzenekte test et. K1'in akımsız açılmasıyla acil son kesmeyi
+    ayrı doğrula. Alarm, uyarı ve reset sonrası kilidi dene.
+[ ] Akım paylaşımı, uzun süreli şönt sıcaklığı, kapalı kasa soğutma
+    ve MOSFET SOA kontrollerinden sonra limitleri kesinleştir.
+[ ] USB-B izolasyonu: PC bağlıyken iki yönlü iletişimi dene. PC
+    çıkarılınca PB7'nin high kaldığını, kart GND ile USB-B GND arasında
+    açık devre (MΩ seviyesi) olduğunu ölç.
+[ ] J5 BNC: J6'ya bilinen bir gerilim ver, 1 MΩ osiloskopla BNC'yi oku
+    (beklenen oran yaklaşık 0,995). Kart enerjisizken BNC gövdesi ile
+    GND arasında yaklaşık 102–115 Ω ölç (R135 + F3).
+[ ] Gerilim basamaklarıyla darbe bekleme, durdurma komutu, yeniden
+    rampa ve koruma önceliklerini dene. Menü, LCD, melodi ve UART
+    çalışırken örnekleme gecikmesini ölç.
+
+Teknik kaynaklar:
+ - KiCad şeması ve bu incelemede dışa aktarılan netlist.
+ - ST STM32G071x8/xB DS12232: https://www.st.com/resource/en/datasheet/stm32g071cb.pdf
+ - ST ES0418: https://www.st.com/resource/en/errata_sheet/dm00463881-stm32g071xx-device-errata-stmicroelectronics.pdf
+ - TI ADS1115: https://www.ti.com/lit/ds/symlink/ads1115.pdf
+ - TI TPSI3052: https://www.ti.com/lit/ds/symlink/tpsi3052.pdf
+ - TI TPS54302: https://www.ti.com/lit/ds/symlink/tps54302.pdf
+ - TI PCF8574: https://www.ti.com/lit/ds/symlink/pcf8574.pdf

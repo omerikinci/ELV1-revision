@@ -12,29 +12,27 @@
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U"
-			(at -12.7 16.002 0)
+			(at 0 20.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left bottom)
 			)
 		)
 		(property "Value" "ESP32-C3_SUPERMINI_TH"
-			(at -12.7 -20.32 0)
+			(at 0 17.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left bottom)
 			)
 		)
 		(property "Footprint" "ESP32_C3_SuperMini:MODULE_ESP32-C3_SUPERMINI_TH"
-			(at 0 0 0)
+			(at 0 -12.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -42,11 +40,11 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left bottom)
+				(justify right bottom)
 			)
 		)
-		(property "Datasheet" "https://snapeda.s3.us-east-1.amazonaws.com/datasheets/esp32-c3_datasheet_en_2_3.pdf"
-			(at 0 0 0)
+		(property "Datasheet" "https://documentation.espressif.com/esp32-c3_datasheet_en.pdf"
+			(at 0 -12.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -54,11 +52,11 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left bottom)
+				(justify right bottom)
 			)
 		)
-		(property "Description" ""
-			(at 0 0 0)
+		(property "Description" "ESP32-C3 SuperMini development board, ESP32-C3FN4 (RISC-V 160MHz, 4MB flash), Wi-Fi 802.11b/g/n, BLE 5, USB-C, ceramic antenna, 22.52x18mm, 2 rows 1x08 P2.54mm, row spacing 15.24mm"
+			(at 0 -12.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -66,10 +64,11 @@
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right bottom)
 			)
 		)
-		(property "DATASHEET_URL" "https://snapeda.s3.us-east-1.amazonaws.com/datasheets/esp32-c3_datasheet_en_2_3.pdf"
-			(at 0 0 0)
+		(property "MANUFACTURER" "Nologo"
+			(at 0 -12.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -77,11 +76,11 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left bottom)
+				(justify right bottom)
 			)
 		)
-		(property "DESCRIPTION" "Super tiny ESP32-C3 board"
-			(at 0 0 0)
+		(property "MPN" "ESP32-C3 SuperMini"
+			(at 0 -12.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -89,11 +88,11 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left bottom)
+				(justify right bottom)
 			)
 		)
-		(property "MANUFACTURER" "Espressif Systems"
-			(at 0 0 0)
+		(property "SOURCE_URL" "https://www.nologo.tech/product/esp32/esp32c3/esp32c3supermini/esp32C3SuperMini.html"
+			(at 0 -12.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -101,43 +100,7 @@
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left bottom)
-			)
-		)
-		(property "MPN" "ESP32-C3 SuperMini_TH"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "SOURCE_URL" "https://www.snapeda.com/parts/ESP32-C3%20SuperMini_TH/Espressif+Systems/view-part/"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "STANDARD" "IPC-7351B"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
+				(justify right bottom)
 			)
 		)
 		(property "ki_locked" ""
@@ -163,7 +126,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -17.78 5.08 0)
+				(at -17.78 10.16 0)
 				(length 5.08)
 				(name "GPIO0"
 					(effects
@@ -181,7 +144,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -17.78 2.54 0)
+				(at -17.78 7.62 0)
 				(length 5.08)
 				(name "GPIO1"
 					(effects
@@ -199,7 +162,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -17.78 0 0)
+				(at -17.78 5.08 0)
 				(length 5.08)
 				(name "GPIO2"
 					(effects
@@ -217,7 +180,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -17.78 -2.54 0)
+				(at -17.78 2.54 0)
 				(length 5.08)
 				(name "GPIO3"
 					(effects
@@ -253,7 +216,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -17.78 -5.08 0)
+				(at -17.78 0 0)
 				(length 5.08)
 				(name "GPIO4"
 					(effects
@@ -271,7 +234,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -17.78 -7.62 0)
+				(at -17.78 -2.54 0)
 				(length 5.08)
 				(name "GPIO5"
 					(effects
@@ -307,7 +270,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at -17.78 -10.16 0)
+				(at -17.78 -5.08 0)
 				(length 5.08)
 				(name "GPIO6"
 					(effects
@@ -325,7 +288,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 17.78 5.08 180)
+				(at -17.78 -7.62 0)
 				(length 5.08)
 				(name "GPIO7"
 					(effects
@@ -343,7 +306,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 17.78 2.54 180)
+				(at -17.78 -10.16 0)
 				(length 5.08)
 				(name "GPIO8"
 					(effects
@@ -361,7 +324,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 17.78 0 180)
+				(at -17.78 -12.7 0)
 				(length 5.08)
 				(name "GPIO9"
 					(effects
@@ -379,7 +342,7 @@
 				)
 			)
 			(pin bidirectional line
-				(at 17.78 -2.54 180)
+				(at -17.78 -15.24 0)
 				(length 5.08)
 				(name "GPIO10"
 					(effects

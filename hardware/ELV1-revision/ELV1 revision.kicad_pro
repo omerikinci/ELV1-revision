@@ -60,11 +60,11 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.0,
+          "min_clearance": 0.6,
           "min_island_area": 10.0,
           "min_thickness": 0.25,
-          "pad_connection": 1,
-          "remove_islands": 0,
+          "pad_connection": 2,
+          "remove_islands": 1,
           "thermal_relief_gap": 0.5,
           "thermal_relief_spoke_width": 0.5
         }
@@ -741,8 +741,8 @@
       "group_symbols": true,
       "include_excluded_from_bom": true,
       "name": "",
-      "sort_asc": true,
-      "sort_field": "Value"
+      "sort_asc": false,
+      "sort_field": "${QUANTITY}"
     },
     "bus_aliases": {},
     "connection_grid_size": 50.0,
@@ -793,7 +793,7 @@
         "uuid": "a1d40612-f2bd-4e83-b9b3-fa72862cc7a8"
       }
     ],
-    "used_designators": "#FLG1-6,#PWR5,#PWR11,#PWR13,#PWR18,#PWR24,#PWR26-27,#PWR44,#PWR46-48,#PWR50-59,#PWR76,#PWR113,#PWR118,#PWR121-122,#PWR130-131,#PWR137-141,#PWR144,C3,C6,C83-91,D1-2,D4-6,D18-19,F3-4,J5,J7-11,JP2-3,K1-3,Q3,Q7-8,R20-21,R38,R40,R42,R83-99,R101-102,R118-119,R135-136,U1,U5,U11,U13-14,U18",
+    "used_designators": "#FLG1-9,#FLG12-13,#FLG22,#FLG28,#FLG30,#FLG32,#PWR1-189,#PWR206-207,#PWR221,#PWR223,BZ1-2,C1-77,C80,C83-99,D1-28,D31,D34,F1-6,FB1-4,FB6,H1-4,J1-14,J99,JP2-3,K1-3,L1-2,NT1-4,Q1-9,R1-124,R135-161,R176-177,SW1,TP1-27,TP29-30,U1-19,U24-30,Y1-2",
     "variants": []
   },
   "sheets": [

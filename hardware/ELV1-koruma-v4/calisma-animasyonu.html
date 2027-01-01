@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ELV1-koruma-v4.2 — TLV1811DBVR Çalışma Animasyonu</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground, #e5e7eb);
+    font-size: 13px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card {
+    background: var(--card, #18181b);
+    border: 1px solid var(--border, #27272a);
+    border-radius: var(--radius, 10px);
+    padding: 14px 16px;
+  }
+
+  /* Controls Row */
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border, #3f3f46);
+    background: var(--secondary, #27272a);
+    color: var(--foreground, #f4f4f5);
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .btn:hover { border-color: var(--primary, #3b82f6); }
+  .btn.active {
+    background: var(--primary, #3b82f6);
+    color: var(--primary-foreground, #ffffff);
+    border-color: var(--primary, #3b82f6);
+  }
+  .btn.danger.active {
+    background: var(--destructive, #ef4444);
+    border-color: var(--destructive, #ef4444);
+    color: #fff;
+  }
+  .btn.warn.active {
+    background: var(--warning, #f59e0b);
+    border-color: var(--warning, #f59e0b);
+    color: #111;
+  }
+  .btn.play {
+    margin-left: auto;
+    border-color: var(--info, #38bdf8);
+    color: var(--info, #38bdf8);
+    background: transparent;
+  }
+  .btn.play.running {
+    background: var(--info, #38bdf8);
+    color: #0b1120;
+  }
+
+  /* Slider row */
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border, #27272a);
+    flex-wrap: wrap;
+  }
+  .slider-label {
+    font-size: 12px;
+    color: var(--muted-foreground, #a1a1aa);
+    white-space: nowrap;
+  }
+  .slider-wrap {
+    flex: 1;
+    min-width: 180px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  input[type="range"] {
+    flex: 1;
+    accent-color: var(--primary, #3b82f6);
+    cursor: pointer;
+    height: 6px;
+  }
+  .val-pill {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+    font-size: 13px;
+    font-weight: 700;
+    min-width: 78px;
+    text-align: center;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--code-background, #09090b);
+    border: 1px solid var(--border, #3f3f46);
+  }
+
+  /* Narrative Banner */
+  .story {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border, #27272a);
+    background: var(--secondary, #202024);
+    font-size: 12.5px;
+    min-height: 62px;
+  }
+  .story-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+  .story strong { font-weight: 600; }
+
+  /* Circuit SVG */
+  .svg-box {
+    width: 100%;
+    overflow: hidden;
+    padding: 10px 12px;
+  }
+  svg.circuit {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+  .wire {
+    fill: none;
+    stroke: var(--muted-foreground, #71717a);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .wire-bias { stroke: var(--info, #38bdf8); stroke-width: 1.8; }
+
+  .flow {
+    fill: none;
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    stroke-dasharray: 5 11;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .flow.on { opacity: 0.95; }
+  .flow-fwd { animation: dash-fwd 0.75s linear infinite; }
+  .flow-slow { animation-duration: 1.4s; }
+
+  @keyframes dash-fwd { to { stroke-dashoffset: -32; } }
+
+  .comp-body {
+    fill: var(--card, #18181b);
+    stroke: var(--foreground, #d4d4d8);
+    stroke-width: 1.8;
+  }
+  .comp-label {
+    fill: var(--foreground, #e4e4e7);
+    font-size: 10.5px;
+    font-weight: 600;
+    font-family: var(--font-mono, monospace);
+  }
+  .comp-sub {
+    fill: var(--muted-foreground, #a1a1aa);
+    font-size: 9.2px;
+    font-family: var(--font-mono, monospace);
+  }
+  .badge-rect {
+    fill: var(--code-background, #09090b);
+    stroke: var(--border, #3f3f46);
+    stroke-width: 1.2;
+    rx: 5;
+  }
+  .badge-txt {
+    font-family: var(--font-mono, monospace);
+    font-size: 10.5px;
+    font-weight: 700;
+    fill: var(--foreground, #f4f4f5);
+  }
+
+  /* Shift Scale */
+  .gauge-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .gauge-title h3 { font-size: 12.5px; font-weight: 600; }
+  .gauge-title span { font-size: 11px; color: var(--muted-foreground, #a1a1aa); }
+
+  .scale-track {
+    position: relative;
+    height: 48px;
+    border-radius: 8px;
+    background: var(--code-background, #09090b);
+    border: 1px solid var(--border, #27272a);
+    overflow: hidden;
+  }
+  .zone-danger {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    background: color-mix(in srgb, var(--destructive, #ef4444) 24%, transparent);
+    border-right: 1.5px dashed var(--destructive, #ef4444);
+  }
+  .zone-safe-low {
+    position: absolute;
+    top: 0; bottom: 0;
+    background: color-mix(in srgb, var(--warning, #f59e0b) 11%, transparent);
+  }
+  .zone-safe-hi {
+    position: absolute;
+    top: 0; bottom: 0;
+    background: color-mix(in srgb, var(--success, #22c55e) 14%, transparent);
+  }
+  .ref-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: var(--info, #38bdf8);
+    z-index: 2;
+  }
+  .marker {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-family: var(--font-mono, monospace);
+    font-size: 10.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    z-index: 3;
+    transition: left 0.18s ease-out;
+  }
+  .m-va {
+    top: 28%;
+    background: var(--secondary, #27272a);
+    color: var(--warning, #fbbf24);
+    border: 1px solid var(--warning, #f59e0b);
+  }
+  .m-vinp {
+    top: 74%;
+    background: var(--primary, #3b82f6);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.22);
+  }
+  .scale-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono, monospace);
+    font-size: 10px;
+    color: var(--muted-foreground, #a1a1aa);
+    margin-top: 4px;
+  }
+
+  /* Bottom Metrics */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 560px) {
+    .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .metric {
+    background: var(--card, #18181b);
+    border: 1px solid var(--border, #27272a);
+    border-radius: var(--radius, 8px);
+    padding: 8px 10px;
+  }
+  .metric .k { font-size: 10.5px; color: var(--muted-foreground, #a1a1aa); }
+  .metric .v {
+    font-family: var(--font-mono, monospace);
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .c-ok { color: var(--success, #22c55e); }
+  .c-bad { color: var(--destructive, #ef4444); }
+  .c-warn { color: var(--warning, #f59e0b); }
+  .c-info { color: var(--info, #38bdf8); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- Controls Card -->
+  <div class="card">
+    <div class="presets">
+      <button class="btn active" data-sc="pos12">+12V Normal</button>
+      <button class="btn" data-sc="zero">0V Boşta</button>
+      <button class="btn danger" data-sc="neg045">−0.45V Düşük Ters</button>
+      <button class="btn danger" data-sc="neg40">−40V Ters Polarite</button>
+      <button class="btn warn" data-sc="unpowered">Fiş Çekili (+40V)</button>
+      <button class="btn play" id="btnPlay">▶ Turu Oynat</button>
+    </div>
+
+    <div class="slider-row">
+      <span class="slider-label">Giriş Voltajı (J11):</span>
+      <div class="slider-wrap">
+        <input type="range" id="vSlider" min="-100" max="100" step="1" value="62" />
+        <span class="val-pill" id="vReadout">+12.0 V</span>
+      </div>
+      <button class="btn" id="btnPwr" title="Kartın +3.3V beslemesini aç/kapat">+3.3V: AÇIK</button>
+    </div>
+  </div>
+
+  <!-- Live Narrative -->
+  <div class="story" id="storyBox">
+    <div class="story-dot" id="storyDot"></div>
+    <div id="storyText"></div>
+  </div>
+
+  <!-- Clean Zero-Crossing Animated Circuit SVG -->
+  <div class="card svg-box">
+    <svg class="circuit" viewBox="0 0 696 292" xmlns="http://www.w3.org/2000/svg">
+      <!-- +3.3V rail for R158 (top) -->
+      <text x="304" y="18" class="comp-label" text-anchor="middle" id="lblVdd1">+3.3V</text>
+      <line x1="304" y1="22" x2="304" y2="38" class="wire wire-bias" />
+
+      <!-- Input Node X -> R155 -> Node A -->
+      <line x1="56" y1="126" x2="96" y2="126" class="wire" />
+      <line x1="152" y1="126" x2="226" y2="126" class="wire" />
+
+      <!-- Node A down to D25 & D35 antiparallel clamp -->
+      <line x1="184" y1="126" x2="184" y2="154" class="wire" />
+      <line x1="158" y1="154" x2="210" y2="154" class="wire" />
+      <line x1="158" y1="154" x2="158" y2="176" class="wire" />
+      <line x1="158" y1="202" x2="158" y2="232" class="wire" />
+      <line x1="210" y1="154" x2="210" y2="176" class="wire" />
+      <line x1="210" y1="202" x2="210" y2="232" class="wire" />
+      <line x1="158" y1="232" x2="210" y2="232" class="wire" />
+      <line x1="184" y1="232" x2="184" y2="256" class="wire" />
+      <!-- GND under D25/D35 -->
+      <line x1="172" y1="256" x2="196" y2="256" class="wire" />
+      <line x1="177" y1="261" x2="191" y2="261" class="wire" />
+      <line x1="181" y1="266" x2="187" y2="266" class="wire" />
+      <text x="184" y="279" class="comp-sub" text-anchor="middle">GND</text>
+
+      <!-- R88 -> IN+ -->
+      <line x1="280" y1="126" x2="386" y2="126" class="wire" />
+
+      <!-- R158 bottom wire to IN+ -->
+      <line x1="304" y1="84" x2="304" y2="126" class="wire wire-bias" />
+
+      <!-- R161 (Hysteresis) routed CLEANLY OVER TOP of U29 (no wire crossings!) -->
+      <path d="M 498 144 L 498 48 L 456 48" class="wire" id="wHystR" />
+      <path d="M 400 48 L 352 48 L 352 126" class="wire" id="wHystL" />
+
+      <!-- R166 / R167 (IN- reference divider) routed CLEANLY BELOW-LEFT of U29 -->
+      <!-- +3.3V -> R166 -> IN- node (352, 162) -> U29.IN- (386, 162) -->
+      <text x="278" y="166" class="comp-label" text-anchor="end" id="lblVdd2">+3.3V</text>
+      <line x1="282" y1="162" x2="294" y2="162" class="wire wire-bias" />
+      <line x1="342" y1="162" x2="386" y2="162" class="wire wire-bias" />
+      <!-- IN- node (358, 162) down through R167 to GND -->
+      <line x1="358" y1="162" x2="358" y2="186" class="wire wire-bias" />
+      <line x1="358" y1="232" x2="358" y2="256" class="wire" />
+      <!-- GND under R167 -->
+      <line x1="346" y1="256" x2="370" y2="256" class="wire" />
+      <line x1="351" y1="261" x2="365" y2="261" class="wire" />
+      <line x1="355" y1="266" x2="361" y2="266" class="wire" />
+      <text x="358" y="279" class="comp-sub" text-anchor="middle">GND</text>
+
+      <!-- Comparator OUT -> D27 (top) & R89 (bottom) -->
+      <line x1="478" y1="144" x2="522" y2="144" class="wire" id="wOutMain" />
+      <path d="M 522 144 L 522 96 L 546 96" class="wire" id="wOutTop" />
+      <line x1="574" y1="96" x2="608" y2="96" class="wire" id="wDutEn" />
+      <path d="M 522 144 L 522 188 L 538 188" class="wire" id="wOutBot" />
+      <line x1="586" y1="188" x2="608" y2="188" class="wire" id="wPolOk" />
+
+      <!-- === ANIMATED CURRENT FLOW OVERLAYS === -->
+      <!-- Positive clamp: X -> R155 -> D25 -> GND -->
+      <path d="M 56 126 L 184 126 L 184 154 L 158 154 L 158 232 L 184 232 L 184 254" class="flow flow-fwd" id="fPosClamp" stroke="var(--success, #22c55e)" />
+      <!-- Negative clamp: GND -> D35 -> R155 -> X -->
+      <path d="M 184 254 L 184 232 L 210 232 L 210 154 L 184 154 L 184 126 L 56 126" class="flow flow-fwd" id="fNegClamp" stroke="var(--destructive, #ef4444)" />
+      <!-- Positive lift pull-up: +3.3V -> R158 -> IN+ -> R88 -> Node A -->
+      <path d="M 304 24 L 304 126 L 186 126" class="flow flow-fwd flow-slow" id="fBias" stroke="var(--info, #38bdf8)" />
+      <!-- Unpowered tiny ESD current -->
+      <path d="M 184 126 L 384 126" class="flow flow-fwd flow-slow" id="fUnpow" stroke="var(--warning, #f59e0b)" />
+      <!-- D27 pulling DUT EN LOW -->
+      <path d="M 608 96 L 522 96 L 522 144 L 480 144" class="flow flow-fwd" id="fPullDown" stroke="var(--destructive, #ef4444)" />
+
+      <!-- === COMPONENTS === -->
+      <!-- J11 Input -->
+      <rect x="8" y="106" width="48" height="40" rx="7" class="comp-body" />
+      <text x="32" y="123" class="comp-label" text-anchor="middle">J11</text>
+      <text x="32" y="137" class="comp-sub" text-anchor="middle">DUT+</text>
+
+      <!-- R155 (47K) -->
+      <rect x="96" y="116" width="56" height="20" rx="3" class="comp-body" />
+      <text x="124" y="109" class="comp-label" text-anchor="middle">R155</text>
+      <text x="124" y="130" class="comp-sub" text-anchor="middle">47K</text>
+
+      <!-- D25 (clamps +V to GND) -->
+      <polygon points="148,176 168,176 158,200" class="comp-body" id="symD25" />
+      <line x1="148" y1="200" x2="168" y2="200" stroke="var(--foreground, #d4d4d8)" stroke-width="2" />
+      <text x="120" y="186" class="comp-label" text-anchor="middle">D25</text>
+      <text x="120" y="198" class="comp-sub" text-anchor="middle">+Kelepçe</text>
+
+      <!-- D35 (clamps -V to GND) -->
+      <polygon points="200,200 220,200 210,176" class="comp-body" id="symD35" />
+      <line x1="200" y1="176" x2="220" y2="176" stroke="var(--foreground, #d4d4d8)" stroke-width="2" />
+      <text x="247" y="186" class="comp-label" text-anchor="middle">D35</text>
+      <text x="247" y="198" class="comp-sub" text-anchor="middle">−Kelepçe</text>
+
+      <!-- R88 (150K) -->
+      <rect x="226" y="116" width="54" height="20" rx="3" class="comp-body" />
+      <text x="253" y="109" class="comp-label" text-anchor="middle">R88</text>
+      <text x="253" y="130" class="comp-sub" text-anchor="middle">150K</text>
+
+      <!-- R158 (511K vertical) -->
+      <rect x="294" y="38" width="20" height="46" rx="3" class="comp-body" />
+      <text x="288" y="57" class="comp-label" text-anchor="end">R158</text>
+      <text x="288" y="70" class="comp-sub" text-anchor="end">511K</text>
+
+      <!-- R161 (6.8M horizontal on top feedback) -->
+      <rect x="400" y="38" width="56" height="20" rx="3" class="comp-body" />
+      <text x="428" y="52" class="comp-sub" text-anchor="middle">6.8M</text>
+      <text x="428" y="31" class="comp-label" text-anchor="middle">R161 (Histerezis)</text>
+
+      <!-- R166 (47K horizontal) & R167 (15K vertical) -->
+      <rect x="294" y="152" width="48" height="20" rx="3" class="comp-body" />
+      <text x="318" y="146" class="comp-label" text-anchor="middle">R166</text>
+      <text x="318" y="166" class="comp-sub" text-anchor="middle">47K</text>
+
+      <rect x="348" y="186" width="20" height="46" rx="3" class="comp-body" />
+      <text x="341" y="206" class="comp-label" text-anchor="end">R167</text>
+      <text x="341" y="219" class="comp-sub" text-anchor="end">15K</text>
+
+      <!-- U29 Comparator Triangle -->
+      <polygon points="386,104 386,184 478,144" class="comp-body" id="symU29" />
+      <text x="394" y="131" class="comp-label" style="font-size:13px">+</text>
+      <text x="395" y="167" class="comp-label" style="font-size:14px">−</text>
+      <text x="422" y="141" class="comp-label" text-anchor="middle">U29</text>
+      <text x="422" y="153" class="comp-sub" text-anchor="middle">TLV1811</text>
+
+      <!-- D27 (Wired-AND: Anode right=DUT EN, Cathode left=OUT) -->
+      <polygon points="574,86 574,106 546,96" class="comp-body" id="symD27" />
+      <line x1="546" y1="86" x2="546" y2="106" stroke="var(--foreground, #d4d4d8)" stroke-width="2" />
+      <text x="560" y="79" class="comp-label" text-anchor="middle">D27</text>
+
+      <!-- R89 (100R) -->
+      <rect x="538" y="178" width="48" height="20" rx="3" class="comp-body" />
+      <text x="562" y="172" class="comp-label" text-anchor="middle">R89</text>
+      <text x="562" y="192" class="comp-sub" text-anchor="middle">100R</text>
+
+      <!-- Output Destination Boxes -->
+      <rect x="608" y="72" width="80" height="48" rx="7" class="comp-body" id="boxMos" />
+      <text x="648" y="88" class="comp-label" text-anchor="middle">DUT EN</text>
+      <text x="648" y="101" class="comp-sub" text-anchor="middle">TPSI3052</text>
+      <text x="648" y="114" class="badge-txt" text-anchor="middle" id="txtMos">SERBEST</text>
+
+      <rect x="608" y="165" width="80" height="46" rx="7" class="comp-body" id="boxMcu" />
+      <text x="648" y="182" class="comp-label" text-anchor="middle">STM32 PB1</text>
+      <text x="648" y="194" class="comp-sub" text-anchor="middle">POLARITY_OK</text>
+      <text x="648" y="206" class="badge-txt" text-anchor="middle" id="txtMcu">HIGH</text>
+
+      <!-- Junction Dots -->
+      <circle cx="184" cy="126" r="3.5" fill="var(--foreground, #e4e4e7)" />
+      <circle cx="304" cy="126" r="3.5" fill="var(--foreground, #e4e4e7)" />
+      <circle cx="352" cy="126" r="3.5" fill="var(--foreground, #e4e4e7)" />
+      <circle cx="358" cy="162" r="3.5" fill="var(--info, #38bdf8)" />
+      <circle cx="498" cy="144" r="3.5" fill="var(--foreground, #e4e4e7)" />
+      <circle cx="522" cy="144" r="3.5" fill="var(--foreground, #e4e4e7)" />
+
+      <!-- Live Voltage Badges (zero overlap!) -->
+      <g transform="translate(148, 70)">
+        <rect x="0" y="0" width="72" height="25" class="badge-rect" />
+        <text x="36" y="10" class="comp-sub" text-anchor="middle" style="font-size:8.5px">Node A</text>
+        <text x="36" y="21" class="badge-txt" text-anchor="middle" id="tNodeA">+537mV</text>
+      </g>
+      <g transform="translate(362, 74)">
+        <rect x="0" y="0" width="72" height="25" class="badge-rect" />
+        <text x="36" y="10" class="comp-sub" text-anchor="middle" style="font-size:8.5px">IN+ (Pin 3)</text>
+        <text x="36" y="21" class="badge-txt" text-anchor="middle" id="tInP">+1200mV</text>
+      </g>
+      <g transform="translate(388, 198)">
+        <rect x="0" y="0" width="74" height="25" class="badge-rect" />
+        <text x="37" y="10" class="comp-sub" text-anchor="middle" style="font-size:8.5px">IN− (Eşik)</text>
+        <text x="37" y="21" class="badge-txt" text-anchor="middle" id="tInM">+798mV</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- The "Aha!" Positive Shift Gauge -->
+  <div class="card">
+    <div class="gauge-title">
+      <h3>Neden R88 + R158 Var? — Pozitif Kaydırma Göstergesi</h3>
+      <span id="gaugeHint">IN+ eşik çizgisinin (+798 mV) sağındaysa ÇIKIŞ = HIGH</span>
+    </div>
+    <div class="scale-track" id="scaleTrack">
+      <div class="zone-danger" style="width: 26.09%;" title="TI faz terslenmesi tehlike bölgesi (< -200mV)"></div>
+      <div class="zone-safe-low" id="zLow" style="left: 26.09%; width: 37.87%;"></div>
+      <div class="zone-safe-hi" id="zHi" style="left: 63.96%; width: 36.04%;"></div>
+      <div class="ref-line" id="refLine" style="left: 63.96%;"></div>
+
+      <div class="marker m-va" id="mVa" style="left: 59%;">Node A: +537 mV</div>
+      <div class="marker m-vinp" id="mVinp" style="left: 86%;">IN+: +1200 mV</div>
+    </div>
+    <div class="scale-ticks">
+      <span>−800 mV (Tehlike)</span>
+      <span style="color: var(--destructive, #ef4444);">−200 mV TI Sınırı</span>
+      <span>0 mV</span>
+      <span style="color: var(--info, #38bdf8);" id="tickRef">+798 mV Eşik (IN−)</span>
+      <span>+1500 mV</span>
+    </div>
+  </div>
+
+  <!-- Live Electrical Telemetry -->
+  <div class="metrics">
+    <div class="metric">
+      <div class="k">R155 Akım / Güç</div>
+      <div class="v" id="mR155">0.24 mA / 2.8 mW</div>
+    </div>
+    <div class="metric">
+      <div class="k">Kelepçe Diyot</div>
+      <div class="v" id="mDiode">D25 İletimde</div>
+    </div>
+    <div class="metric">
+      <div class="k">U29 Çıkış / DUT EN</div>
+      <div class="v" id="mOut">HIGH / Serbest</div>
+    </div>
+    <div class="metric">
+      <div class="k">TI −200 mV Güvenlik Payı</div>
+      <div class="v" id="mMargin">+1400 mV</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const R155 = 47e3;
+  const R88  = 150e3;
+  const R158 = 511e3;
+  const R161 = 6.8e6;
+  const R166 = 47e3;
+  const R167 = 15e3;
+
+  const nVt = 1.75 * 0.02569;
+  const Is = 1e-3 / Math.exp(0.60 / nVt);
+  function diodeI(V) {
+    if (V >= 0) return Is * (Math.exp(Math.min(V / nVt, 50)) - 1);
+    return -25e-9 * (1 - Math.exp(Math.max(V / nVt, -50)));
+  }
+
+  function solveCircuit(Vx, vdd, prevOutHigh) {
+    const Vref = vdd * R167 / (R166 + R167);
+    const Gp = 1 / R88 + 1 / R158 + 1 / R161;
+
+    function solveForOut(Vout) {
+      let lo = -1.2, hi = 1.2;
+      for (let i = 0; i < 50; i++) {
+        const mid = 0.5 * (lo + hi);
+        let Vinp = (mid / R88 + vdd / R158 + Vout / R161) / Gp;
+        if (vdd < 0.1) {
+          if (Vinp > 0.35) Vinp = 0.35;
+          if (Vinp < -0.35) Vinp = -0.35;
+        }
+        const f = (mid - Vx) / R155 + (mid - Vinp) / R88 + diodeI(mid) - diodeI(-mid);
+        if (f > 0) hi = mid; else lo = mid;
+      }
+      const VA = 0.5 * (lo + hi);
+      let Vinp = (VA / R88 + vdd / R158 + Vout / R161) / Gp;
+      let iEsd = 0;
+      if (vdd < 0.1) {
+        if (Vinp > 0.35) { iEsd = (VA - 0.35) / R88; Vinp = 0.35; }
+        else if (Vinp < -0.35) { iEsd = (VA + 0.35) / R88; Vinp = -0.35; }
+      }
+      return { VA, Vinp, iEsd };
+    }
+
+    if (vdd < 2.4) {
+      const s = solveForOut(0);
+      return { ...s, Vref, outHigh: false, unpowered: true };
+    }
+
+    let outHigh = prevOutHigh;
+    let s = solveForOut(outHigh ? vdd : 0);
+    if (outHigh && s.Vinp < Vref) {
+      outHigh = false;
+      s = solveForOut(0);
+    } else if (!outHigh && s.Vinp > Vref) {
+      outHigh = true;
+      s = solveForOut(vdd);
+    }
+    return { ...s, Vref, outHigh, unpowered: false };
+  }
+
+  function sliderToV(s) {
+    const sign = Math.sign(s);
+    const a = Math.abs(s);
+    if (a <= 40) return sign * (a * 0.03);
+    const t = (a - 40) / 60;
+    return sign * (1.2 + 38.8 * t * t);
+  }
+  function vToSlider(v) {
+    const sign = Math.sign(v);
+    const a = Math.abs(v);
+    if (a <= 1.2) return Math.round(sign * (a / 0.03));
+    const t = Math.sqrt((a - 1.2) / 38.8);
+    return Math.round(sign * (40 + 60 * t));
+  }
+
+  let state = { Vx: 12.0, vdd: 3.3, outHigh: true, playing: false, playIdx: 0, timer: null };
+
+  const $ = id => document.getElementById(id);
+  const presets = document.querySelectorAll('.presets .btn[data-sc]');
+  const slider = $('vSlider');
+
+  function pctOnScale(mv, clampPill = false) {
+    const p = ((Math.max(-790, Math.min(1490, mv)) + 800) / 2300) * 100;
+    return clampPill ? Math.max(12, Math.min(88, p)) : p;
+  }
+
+  function render() {
+    const r = solveCircuit(state.Vx, state.vdd, state.outHigh);
+    state.outHigh = r.outHigh;
+
+    const vStr = (state.Vx >= 0 ? '+' : '−') + (Math.abs(state.Vx) < 2 ? Math.abs(state.Vx).toFixed(2) : Math.abs(state.Vx).toFixed(1)) + ' V';
+    $('vReadout').textContent = vStr;
+    $('vReadout').style.color = state.Vx < -0.35 ? 'var(--destructive, #ef4444)' : (state.Vx >= 0 ? 'var(--success, #22c55e)' : 'var(--warning, #f59e0b)');
+    $('btnPwr').textContent = r.unpowered ? '+3.3V: FİŞ ÇEKİLİ' : '+3.3V: AÇIK';
+    $('btnPwr').classList.toggle('warn', r.unpowered);
+    $('btnPwr').classList.toggle('active', r.unpowered);
+
+    const vaMv = r.VA * 1000;
+    const vinpMv = r.Vinp * 1000;
+    const vrefMv = r.Vref * 1000;
+    $('tNodeA').textContent = (vaMv >= 0 ? '+' : '−') + Math.abs(vaMv).toFixed(0) + 'mV';
+    $('tInP').textContent = (vinpMv >= 0 ? '+' : '−') + Math.abs(vinpMv).toFixed(0) + 'mV';
+    $('tInM').textContent = '+' + vrefMv.toFixed(0) + 'mV';
+    $('lblVdd1').textContent = r.unpowered ? '0V' : '+3.3V';
+    $('lblVdd2').textContent = r.unpowered ? '0V' : '+3.3V';
+
+    const iR155 = (state.Vx - r.VA) / R155;
+    const pR155 = iR155 * iR155 * R155 * 1000;
+    const iD25 = diodeI(r.VA);
+    const iD35 = diodeI(-r.VA);
+
+    const d25On = iD25 > 10e-6;
+    const d35On = iD35 > 10e-6;
+    $('symD25').setAttribute('fill', d25On ? 'color-mix(in srgb, var(--success, #22c55e) 35%, transparent)' : 'var(--card, #18181b)');
+    $('symD25').setAttribute('stroke', d25On ? 'var(--success, #22c55e)' : 'var(--foreground, #d4d4d8)');
+    $('symD35').setAttribute('fill', d35On ? 'color-mix(in srgb, var(--destructive, #ef4444) 35%, transparent)' : 'var(--card, #18181b)');
+    $('symD35').setAttribute('stroke', d35On ? 'var(--destructive, #ef4444)' : 'var(--foreground, #d4d4d8)');
+
+    $('fPosClamp').classList.toggle('on', d25On);
+    $('fNegClamp').classList.toggle('on', d35On);
+    $('fBias').classList.toggle('on', !r.unpowered);
+    $('fUnpow').classList.toggle('on', r.unpowered && Math.abs(r.VA) > 0.36);
+
+    const d27Pulling = !r.unpowered && !r.outHigh;
+    $('fPullDown').classList.toggle('on', d27Pulling);
+    $('symD27').setAttribute('fill', d27Pulling ? 'color-mix(in srgb, var(--destructive, #ef4444) 35%, transparent)' : 'var(--card, #18181b)');
+    $('symD27').setAttribute('stroke', d27Pulling ? 'var(--destructive, #ef4444)' : 'var(--foreground, #d4d4d8)');
+
+    const outColor = r.unpowered ? 'var(--muted-foreground, #71717a)' : (r.outHigh ? 'var(--success, #22c55e)' : 'var(--destructive, #ef4444)');
+    ['wOutMain', 'wOutTop', 'wOutBot', 'wPolOk', 'wHystR', 'wHystL'].forEach(id => {
+      $(id).style.stroke = outColor;
+    });
+    $('wDutEn').style.stroke = d27Pulling ? 'var(--destructive, #ef4444)' : (r.unpowered ? 'var(--muted-foreground, #71717a)' : 'var(--success, #22c55e)');
+
+    $('boxMos').style.stroke = d27Pulling ? 'var(--destructive, #ef4444)' : (r.unpowered ? 'var(--warning, #f59e0b)' : 'var(--success, #22c55e)');
+    $('boxMcu').style.stroke = outColor;
+    $('txtMos').textContent = r.unpowered ? 'KAPALI (0V)' : (r.outHigh ? 'SERBEST' : 'KESİLDİ!');
+    $('txtMos').style.fill = r.unpowered ? 'var(--warning, #f59e0b)' : (r.outHigh ? 'var(--success, #22c55e)' : 'var(--destructive, #ef4444)');
+    $('txtMcu').textContent = r.unpowered ? '0V' : (r.outHigh ? 'HIGH (3.3V)' : 'LOW (0V)');
+    $('txtMcu').style.fill = outColor;
+
+    const refPct = pctOnScale(vrefMv, false);
+    $('refLine').style.left = refPct + '%';
+    $('zLow').style.width = Math.max(0, refPct - 26.09) + '%';
+    $('zHi').style.left = refPct + '%';
+    $('zHi').style.width = Math.max(0, 100 - refPct) + '%';
+    $('tickRef').textContent = r.unpowered ? '0 mV (Fiş Çekili)' : `+${vrefMv.toFixed(0)} mV Eşik (IN−)`;
+
+    $('mVa').style.left = pctOnScale(vaMv, true) + '%';
+    $('mVa').textContent = `Node A: ${vaMv >= 0 ? '+' : '−'}${Math.abs(vaMv).toFixed(0)} mV`;
+    $('mVinp').style.left = pctOnScale(vinpMv, true) + '%';
+    $('mVinp').textContent = `IN+: ${vinpMv >= 0 ? '+' : '−'}${Math.abs(vinpMv).toFixed(0)} mV`;
+    $('mVinp').style.background = r.unpowered ? 'var(--warning, #f59e0b)' : (r.outHigh ? 'var(--success, #22c55e)' : 'var(--destructive, #ef4444)');
+    $('mVinp').style.color = r.unpowered ? '#111' : '#fff';
+
+    $('mR155').textContent = `${Math.abs(iR155 * 1000).toFixed(2)} mA / ${pR155.toFixed(1)} mW`;
+    $('mR155').className = 'v ' + (pR155 > 80 ? 'c-warn' : 'c-info');
+
+    if (d25On) {
+      $('mDiode').textContent = 'D25 İletimde (+Kelepçe)';
+      $('mDiode').className = 'v c-ok';
+    } else if (d35On) {
+      $('mDiode').textContent = 'D35 İletimde (−Kelepçe)';
+      $('mDiode').className = 'v c-bad';
+    } else {
+      $('mDiode').textContent = 'İkisi de Kapalı (Doğrusal)';
+      $('mDiode').className = 'v c-info';
+    }
+
+    if (r.unpowered) {
+      const iBack = Math.abs(r.iEsd * 1e6) + Math.max(0, r.Vinp / R158 * 1e6);
+      $('mOut').textContent = `Geri Besleme: ${iBack.toFixed(1)} µA`;
+      $('mOut').className = 'v c-warn';
+      $('mMargin').textContent = `ESD ≤ ${(Math.abs(r.VA)/R88*1e6).toFixed(1)} µA (<<10mA)`;
+      $('mMargin').className = 'v c-ok';
+    } else {
+      $('mOut').textContent = r.outHigh ? 'HIGH / MOSFET Serbest' : 'LOW / MOSFET KESİLDİ';
+      $('mOut').className = 'v ' + (r.outHigh ? 'c-ok' : 'c-bad');
+      const margin = vinpMv - (-200);
+      $('mMargin').textContent = `+${margin.toFixed(0)} mV (Güvenli)`;
+      $('mMargin').className = 'v c-ok';
+    }
+
+    let dotColor = 'var(--success, #22c55e)';
+    let msg = '';
+    if (r.unpowered) {
+      dotColor = 'var(--warning, #f59e0b)';
+      msg = `<strong>Fiş Çekili Güvenlik:</strong> Kartta +3.3V yokken dışarıdan ${vStr} bağlandı. <strong>${state.Vx >= 0 ? 'D25' : 'D35'}</strong> tüm fazla voltajı doğrudan <strong>GND</strong>'ye akıtarak Node A'yı ${vaMv >= 0 ? '+' : '−'}${Math.abs(vaMv).toFixed(0)} mV'ta tutar. <strong>R88 (150K)</strong> çipe giden akımı sadece <strong>${(Math.abs(r.VA)/R88*1e6).toFixed(1)} µA</strong>'de sınırlar — kart beslenmez ve bozulmaz.`;
+    } else if (!r.outHigh) {
+      dotColor = 'var(--destructive, #ef4444)';
+      if (state.Vx < -1.0) {
+        msg = `<strong>Yüksek Ters Polarite (${vStr}) — ANINDA KESME:</strong> D35 Node A'yı <strong>${vaMv.toFixed(0)} mV</strong>'a kelepçeler. R158 (511K) bunu yukarı taşıyıp <strong>IN+ = +${vinpMv.toFixed(0)} mV</strong> yapar (TI'nın −200 mV sınırına hiç yaklaşmaz!). IN+ (${vinpMv.toFixed(0)} mV) &lt; Eşik (${vrefMv.toFixed(0)} mV) olduğu için <strong>U29 = LOW</strong> olur, <strong>D27</strong> MOSFET sürücüyü yere çekip <strong>~4 µs</strong>'de yükü keser!`;
+      } else {
+        msg = `<strong>Düşük Voltaj Ters Polarite (${vStr}) — Eski PC817 Bunu Kaçırıyordu!</strong> D35 henüz tam iletime geçmeden bile Node A (${vaMv.toFixed(0)} mV) düştü; <strong>IN+ (+${vinpMv.toFixed(0)} mV)</strong> eşik çizgisinin (+${vrefMv.toFixed(0)} mV) altına indi. <strong>U29</strong> anında <strong>LOW</strong> verip D27 üzerinden MOSFET'i kesti! (Bırakması için −0.32 V üstüne çıkmalı — 98 mV histerezis.)`;
+      }
+    } else if (Math.abs(state.Vx) < 0.35) {
+      dotColor = 'var(--info, #38bdf8)';
+      msg = `<strong>0 V / Boşta Çalışma:</strong> Girişte gerilim yok (${vStr}). R158 (511K) pull-up'ı IN+ pinini <strong>+${vinpMv.toFixed(0)} mV</strong> seviyesinde tutar — eşik (+${vrefMv.toFixed(0)} mV) üstünde kaldığı için <strong>U29 = HIGH</strong> olur. Açılışta dahili POR 200 µs LOW bekler, ardından kilitlenmeden güvenle serbest bırakır.`;
+    } else {
+      dotColor = 'var(--success, #22c55e)';
+      msg = `<strong>Normal Çalışma (${vStr}):</strong> R155 akımı sınırlar, <strong>D25</strong> Node A'yı <strong>+${vaMv.toFixed(0)} mV</strong>'ta kelepçeler (40 V olsa bile geçmez!). R88 + R158 bunu <strong>IN+ = +${vinpMv.toFixed(0)} mV</strong>'a taşır. Eşiğin (+${vrefMv.toFixed(0)} mV) üstünde olduğu için <strong>U29 = HIGH</strong>, D27 devreden çekilir ve MOSFET normal çalışır.`;
+    }
+    $('storyDot').style.background = dotColor;
+    $('storyText').innerHTML = msg;
+  }
+
+  const scenarios = {
+    pos12:     { Vx: 12.0,  vdd: 3.3, forceOut: true },
+    zero:      { Vx: 0.0,   vdd: 3.3, forceOut: true },
+    neg045:    { Vx: -0.45, vdd: 3.3, forceOut: true },
+    neg40:     { Vx: -40.0, vdd: 3.3, forceOut: true },
+    unpowered: { Vx: 40.0,  vdd: 0.0, forceOut: false },
+  };
+  const scOrder = ['pos12', 'zero', 'neg045', 'neg40', 'unpowered'];
+
+  function applyScenario(key) {
+    const sc = scenarios[key];
+    state.Vx = sc.Vx;
+    state.vdd = sc.vdd;
+    if (sc.forceOut !== undefined) state.outHigh = sc.forceOut;
+    slider.value = vToSlider(state.Vx);
+    presets.forEach(b => b.classList.toggle('active', b.dataset.sc === key));
+    render();
+  }
+
+  presets.forEach(b => {
+    b.addEventListener('click', () => {
+      stopPlay();
+      applyScenario(b.dataset.sc);
+    });
+  });
+
+  slider.addEventListener('input', () => {
+    stopPlay();
+    presets.forEach(b => b.classList.remove('active'));
+    state.Vx = sliderToV(Number(slider.value));
+    render();
+  });
+
+  $('btnPwr').addEventListener('click', () => {
+    stopPlay();
+    presets.forEach(b => b.classList.remove('active'));
+    state.vdd = state.vdd > 1 ? 0.0 : 3.3;
+    if (state.vdd > 1) state.outHigh = false;
+    render();
+  });
+
+  function stopPlay() {
+    if (state.timer) { clearInterval(state.timer); state.timer = null; }
+    state.playing = false;
+    $('btnPlay').classList.remove('running');
+    $('btnPlay').textContent = '▶ Turu Oynat';
+  }
+
+  $('btnPlay').addEventListener('click', () => {
+    if (state.playing) { stopPlay(); return; }
+    state.playing = true;
+    state.playIdx = 0;
+    $('btnPlay').classList.add('running');
+    $('btnPlay').textContent = '❚❚ Durdur';
+    applyScenario(scOrder[state.playIdx]);
+    state.timer = setInterval(() => {
+      state.playIdx = (state.playIdx + 1) % scOrder.length;
+      applyScenario(scOrder[state.playIdx]);
+    }, 3400);
+  });
+
+  applyScenario('pos12');
+})();
+</script>
+</body>
+</html>
